@@ -4,6 +4,7 @@ extends Node
 ## Command-line options (after `--`):
 ##   --map=res://data/maps/map_01.json      start this mission at once, without the menu
 ##   --rivals=easy,normal,hard              a skirmish there against these computer players
+##   --chapter=meadow                       this mission of the campaign; --story=1 keeps its story open
 ##   --menu=1 --page=1                      with --screenshot: a page of the menu
 ##   --bandits=1  --fog=1  --seed=5  --me=normal   its rules; a computer also plays the first village
 ##   --locale=en                            interface language (default pl)
@@ -38,6 +39,7 @@ static var _next_view := {}  # and what was on the screen then, see _view()
 ## A demo that goes from one scene to the next meets the same command line there.
 static var _picture_taken := false
 static var _started := false  # the command line counts only for the first scene
+static var _page := -1  # of the menu that comes next, -1 for its first screen
 
 
 func _ready() -> void:
@@ -57,7 +59,9 @@ func _ready() -> void:
 	var path: String = _args.get("map", "")
 	if path == "" and _args.has("screenshot") and not (_args.has("menu") or _args.has("net")):
 		path = DEFAULT_MAP
-	if _next == null and path != "" and not _started and not _args.has("net"):
+	if _next == null and _args.has("chapter") and not _started:
+		_next = Campaign.setup_for(_args["chapter"])
+	elif _next == null and path != "" and not _started and not _args.has("net"):
 		_next = _setup_from_args(path)
 	_started = true
 	if _next != null:
@@ -73,7 +77,10 @@ func _ready() -> void:
 		add_child(TitleScene.new())
 	add_child(menu)
 	if _args.has("page"):
-		menu.open(int(_args["page"]))
+		_page = int(_args["page"])
+	if _page >= 0:
+		menu.open(_page)
+		_page = -1
 	if _args.has("net"):
 		_hide_from_mouse()
 		load("res://scripts/debug/net_demo.gd").meet(self, menu, _args)
@@ -252,7 +259,9 @@ func _start(setup: MatchSetup, state := {}, view := {}) -> void:
 	hud.again_wanted.connect(func(): _play(setup))
 	hud.maps_wanted.connect(func():
 		_save(SaveFile.AUTO)
+		_page = MapMenu.Page.CAMPAIGN if world.finished and setup.is_campaign() else -1
 		_play(null))
+	hud.mission_wanted.connect(func(id): _play(Campaign.setup_for(id)))
 	hud.save_wanted.connect(func(): _save())
 	hud.load_wanted.connect(func(): _load())
 	world.game_over.connect(func(_won):
@@ -260,6 +269,11 @@ func _start(setup: MatchSetup, state := {}, view := {}) -> void:
 			SaveFile.remove(SaveFile.AUTO))  # nothing left to go on with
 	if not view.is_empty():
 		_set_view(view)
+	if world.quest != null:
+		if state.is_empty() and (not _args.has("screenshot") or _args.has("story")):
+			hud.tell_beginning()
+		else:
+			hud.say_again()
 	_saved_at = world.time
 	world.unit_spawned.connect(_on_unit_spawned)
 

@@ -1,0 +1,596 @@
+{
+ "map": "res://data/maps/map_10.json",
+ "brief_key": "C7_BRIEF",
+ "story": [
+  {
+   "who": "housewife",
+   "key": "C7_STORY_1"
+  },
+  {
+   "who": "rider",
+   "key": "C7_STORY_2"
+  },
+  {
+   "who": "housewife",
+   "key": "C7_STORY_3"
+  }
+ ],
+ "start": {
+  "milk": 80,
+  "honey": 20
+ },
+ "gifts": [
+  {
+   "if": "kept",
+   "kind": "milk",
+   "count": 60
+  },
+  {
+   "if": "kept",
+   "kind": "honey",
+   "count": 20
+  }
+ ],
+ "stands": "barn",
+ "raids": {
+  "first": 1000000,
+  "guards": 3,
+  "reinforce": 60
+ },
+ "with": [
+  {
+   "type": "building",
+   "id": "hunters_hut",
+   "cell": [
+    76,
+    132
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "warriors_hut",
+   "cell": [
+    73,
+    144
+   ],
+   "front": "FAR_LEFT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "apiary",
+   "cell": [
+    86,
+    138
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    80,
+    141
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 0,
+   "cell": [
+    80,
+    136
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 0,
+   "cell": [
+    76,
+    142
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "javelineer",
+   "owner": 0,
+   "cell": [
+    81,
+    138
+   ],
+   "name": "HERO_RIDER_NAME",
+   "in_story": true
+  },
+  {
+   "if": "returned",
+   "type": "unit",
+   "id": "swordsman",
+   "owner": 0,
+   "cell": [
+    82,
+    139
+   ]
+  },
+  {
+   "if": "returned",
+   "type": "unit",
+   "id": "shieldbearer",
+   "owner": 0,
+   "cell": [
+    82,
+    140
+   ]
+  },
+  {
+   "if": "returned",
+   "type": "unit",
+   "id": "healer",
+   "owner": 0,
+   "cell": [
+    81,
+    141
+   ]
+  },
+  {
+   "type": "decor",
+   "visual": "fallen_log",
+   "cell": [
+    99,
+    115
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "fallen_log",
+   "cell": [
+    112,
+    99
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "fallen_log",
+   "cell": [
+    111,
+    128
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "fallen_log",
+   "cell": [
+    127,
+    115
+   ],
+   "size": [
+    1,
+    1
+   ],
+   "blocks": true
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    97,
+    112
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    96,
+    115
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    113,
+    96
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    115,
+    100
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    111,
+    97
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    114,
+    129
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    111,
+    125
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    129,
+    112
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    126,
+    113
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    129,
+    116
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    126,
+    117
+   ],
+   "ai": "guard"
+  }
+ ],
+ "places": {
+  "nw": {
+   "cell": [
+    98,
+    114
+   ],
+   "mark": [
+    99,
+    115
+   ],
+   "radius": 4.0,
+   "seconds": 6,
+   "stage": 1,
+   "fire": true,
+   "key": "C7_NW",
+   "ours_key": "C7_LIT",
+   "lost_key": "C7_OUT"
+  },
+  "ne": {
+   "cell": [
+    113,
+    98
+   ],
+   "mark": [
+    112,
+    99
+   ],
+   "radius": 4.0,
+   "seconds": 6,
+   "stage": 1,
+   "fire": true,
+   "key": "C7_NE",
+   "ours_key": "C7_LIT",
+   "lost_key": "C7_OUT"
+  },
+  "sw": {
+   "cell": [
+    112,
+    127
+   ],
+   "mark": [
+    111,
+    128
+   ],
+   "radius": 4.0,
+   "seconds": 6,
+   "stage": 1,
+   "fire": true,
+   "key": "C7_SW",
+   "ours_key": "C7_LIT",
+   "lost_key": "C7_OUT"
+  },
+  "se": {
+   "cell": [
+    127,
+    114
+   ],
+   "mark": [
+    127,
+    115
+   ],
+   "radius": 4.0,
+   "seconds": 6,
+   "stage": 1,
+   "fire": true,
+   "key": "C7_SE",
+   "ours_key": "C7_LIT",
+   "lost_key": "C7_OUT"
+  }
+ },
+ "stages": [
+  {
+   "say": {
+    "who": "housewife",
+    "key": "C7_SAY_1"
+   },
+   "goals": [
+    {
+     "kind": "stock",
+     "key": "C7_MILK",
+     "tip": "C7_TIP_MILK",
+     "id": "milk",
+     "count": 220,
+     "spend": true
+    },
+    {
+     "kind": "stock",
+     "key": "C7_HONEY",
+     "tip": "C7_TIP_HONEY",
+     "id": "honey",
+     "count": 60,
+     "spend": true
+    }
+   ],
+   "raids": [
+    {
+     "after": 75,
+     "from": [
+      112,
+      104
+     ],
+     "size": 3
+    },
+    {
+     "after": 140,
+     "from": [
+      112,
+      104
+     ],
+     "size": 4,
+     "archers": 1
+    },
+    {
+     "after": 205,
+     "from": [
+      110,
+      122
+     ],
+     "size": 5,
+     "archers": 1
+    }
+   ],
+   "more": {
+    "after": 270,
+    "every": 75,
+    "from": [
+     [
+      112,
+      104
+     ],
+     [
+      110,
+      122
+     ]
+    ],
+    "size": 5,
+    "archers": 1
+   }
+  },
+  {
+   "say": {
+    "who": "bard",
+    "key": "C7_SAY_2"
+   },
+   "goals": [
+    {
+     "kind": "take",
+     "key": "C7_LIGHT",
+     "tip": "C7_TIP_LIGHT",
+     "places": [
+      "nw",
+      "ne",
+      "sw",
+      "se"
+     ],
+     "count": 4
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "chief",
+    "key": "C7_SAY_3"
+   },
+   "goals": [
+    {
+     "kind": "keep",
+     "key": "C7_KEEP",
+     "tip": "C7_TIP_KEEP",
+     "places": [
+      "nw",
+      "ne",
+      "sw",
+      "se"
+     ],
+     "of": 3,
+     "count": 100
+    }
+   ],
+   "raids": [
+    {
+     "after": 6,
+     "from": [
+      131,
+      101
+     ],
+     "size": 3,
+     "archers": 1,
+     "to": "se",
+     "key": "C7_TO_SE"
+    },
+    {
+     "after": 26,
+     "from": [
+      121,
+      88
+     ],
+     "size": 3,
+     "archers": 1,
+     "to": "ne",
+     "key": "C7_TO_NE"
+    },
+    {
+     "after": 48,
+     "from": [
+      120,
+      137
+     ],
+     "size": 4,
+     "archers": 1,
+     "to": "sw",
+     "key": "C7_TO_SW"
+    },
+    {
+     "after": 52,
+     "from": [
+      90,
+      96
+     ],
+     "size": 3,
+     "to": "nw",
+     "if": "kept",
+     "key": "C7_TO_NW"
+    },
+    {
+     "after": 72,
+     "from": [
+      131,
+      101
+     ],
+     "size": 4,
+     "archers": 1,
+     "to": "se",
+     "key": "C7_TO_SE"
+    },
+    {
+     "after": 80,
+     "from": [
+      121,
+      88
+     ],
+     "size": 4,
+     "archers": 1,
+     "to": "ne",
+     "key": "C7_TO_NE"
+    }
+   ],
+   "more": {
+    "after": 115,
+    "every": 45,
+    "from": [
+     [
+      90,
+      96
+     ],
+     [
+      120,
+      137
+     ],
+     [
+      131,
+      101
+     ],
+     [
+      121,
+      88
+     ]
+    ],
+    "to": [
+     "nw",
+     "sw",
+     "se",
+     "ne"
+    ],
+    "size": 4,
+    "archers": 1,
+    "key": "C7_AGAIN"
+   }
+  }
+ ],
+ "ending": [
+  {
+   "who": "housewife",
+   "key": "C7_END_1"
+  },
+  {
+   "who": "chief",
+   "key": "C7_END_2"
+  },
+  {
+   "who": "rider",
+   "key": "C7_END_3"
+  }
+ ]
+}

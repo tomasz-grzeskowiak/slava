@@ -54,7 +54,7 @@ func build() -> void:
 ## Puts on the clothes of the unit's trade; the face stays the same.
 func dress() -> void:
 	figure.dress(unit.visual_id, unit.face_id)
-	size = FIGURE_SCALE * figure.height()
+	size = FIGURE_SCALE * figure.height() * unit.def.stature
 	figure.scale = Vector2(size, size)
 
 
@@ -87,6 +87,12 @@ func promoted() -> void:
 	self_flash(true)
 	_proud = true
 	OrderMarker.spawn(unit.world.effects, unit.position, true)
+
+
+func change_side() -> void:
+	figure.side = unit.owner_id
+	dress()
+	_proud = true
 
 
 func self_flash(on: bool) -> void:

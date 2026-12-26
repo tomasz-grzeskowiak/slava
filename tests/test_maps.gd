@@ -173,3 +173,17 @@ func test_camera_stays_on_the_map() -> void:
 		check(area.encloses(Rect2(middle - half, half * 2.0)), "the map fills the screen near %s" % corner)
 	check_eq(RtsCamera.inside(area.get_center(), area, half), area.get_center(), "it does not move without need")
 	check_eq(RtsCamera.inside(Vector2.ZERO, area, area.size), area.get_center(), "a small map stays in the middle of a large screen")
+
+
+## A browser needs long for every command, so a whole bridge far away must not cost anything.
+func test_bridges_are_drawn_in_short_parts() -> void:
+	for path in ["res://data/maps/map_03.json", "res://data/maps/map_08.json", "res://data/maps/map_01.json"]:
+		var bridges := Bridges.new(MapData.load_file(path))
+		add_node(bridges)
+		check(bridges.get_child_count() > 0, "%s has bridges" % path)
+		for part: Bridges.Part in bridges.get_children():
+			var box := Rect2(part.points[0], Vector2.ZERO)
+			for p in part.points:
+				box = box.expand(p)
+			check(box.size.length() < 700.0, "a part is not longer than a small piece of the screen: %s" % box)
+			check(part.corners.size() % 3 == 0 and part.colours.size() == part.points.size(), "whole triangles, each corner with a colour")

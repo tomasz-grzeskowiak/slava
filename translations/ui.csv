@@ -14,12 +14,12 @@ UNIT_BANDIT,Zbój,Bandit
 UNIT_BANDIT_ARCHER,Zbój z łukiem,Bandit archer
 ROLE_COW,Pasie się i daje mleko w oborze.,Grazes and gives milk at the barn.
 ROLE_WOODCUTTER,"Buduje, naprawia i walczy siekierą.","Builds, repairs and fights with an axe."
-ROLE_AXEMAN,"Walczy toporem w każdej ręce. Co trzeci cios zadaje oboma i trafia dwóch wrogów.","Fights with an axe in each hand. Every third blow uses both and hits two enemies."
+ROLE_AXEMAN,Walczy toporem w każdej ręce. Co trzeci cios zadaje oboma i trafia dwóch wrogów.,Fights with an axe in each hand. Every third blow uses both and hits two enemies.
 ROLE_CARPENTER,Buduje i naprawia dwa razy szybciej niż drwal.,Builds and repairs twice as fast as a woodcutter.
 ROLE_ARCHER,Strzela z dystansu.,Shoots from a distance.
 ROLE_HUNTER,"Zastawia pułapki, a jego zwierzę uderza dwa razy mocniej niż u innych.","Sets traps, and the animal of a hunter strikes twice as hard as with others."
-ROLE_MARKSMAN,"Strzela najdalej, a na dystans trafia mocniej niż łucznik.","Shoots farthest and hits harder from a distance than an archer."
-ROLE_FALCON,"Widzi daleko i co kilka sekund sam atakuje wroga.","Sees far and strikes at an enemy by itself every few seconds."
+ROLE_MARKSMAN,"Strzela najdalej, a na dystans trafia mocniej niż łucznik.",Shoots farthest and hits harder from a distance than an archer.
+ROLE_FALCON,Widzi daleko i co kilka sekund sam atakuje wroga.,Sees far and strikes at an enemy by itself every few seconds.
 ROLE_BANDIT,Napada na stada i osady.,Raids herds and villages.
 BUILDING_BARN,Obora,Barn
 BUILDING_WOODCUTTERS_HUT,Leśna chata,Forest hut
@@ -56,7 +56,7 @@ HUD_ATTACK_TIP,"Potem kliknij wroga albo jego budynek. Kliknięcie w teren: idą
 HUD_AIMING,LPM na wrogu: atakuj · LPM na terenie: natarcie w to miejsce · PPM lub Esc: koniec,LMB on an enemy: attack · LMB on the ground: charge there · RMB or Esc: done
 HUD_TARGETS,Cele: %s,Targets: %s
 HUD_TRAP,Zastaw pułapki,Set traps
-HUD_TRAP_TIP,"Pułapka rani i zatrzymuje pierwszego wroga, który w nią wejdzie. Czwarta zastępuje najstarszą.","A trap hurts and holds the first enemy who steps in. A fourth one replaces the oldest."
+HUD_TRAP_TIP,"Pułapka rani i zatrzymuje pierwszego wroga, który w nią wejdzie. Czwarta zastępuje najstarszą.",A trap hurts and holds the first enemy who steps in. A fourth one replaces the oldest.
 HUD_TRAPPING,Wskaż miejsca na pułapki (zostało: %d) · PPM lub Esc: koniec,Choose spots for traps (left: %d) · RMB or Esc: done
 TRAP_SNAPPED,Pułapka!,Trapped!
 HUD_SELECTED_MANY,Zaznaczono: %d,Selected: %d
@@ -65,7 +65,7 @@ HUD_LEVEL,Poziom %d,Level %d
 HUD_PROMOTE_TITLE,Awans:,Promote:
 HUD_PROMOTE,%s · %d miodu,%s · %d honey
 DECIMAL_MARK,",",.
-HUD_FLOWERS,"Kwitnące pola w zasięgu: %d · miód na minutę: %s","Cells in bloom nearby: %d · honey per minute: %s"
+HUD_FLOWERS,Kwitnące pola w zasięgu: %d · miód na minutę: %s,Cells in bloom nearby: %d · honey per minute: %s
 HUD_HINT,LPM: zaznacz · PPM: idź / atakuj / buduj · WSAD: kamera · kółko: zoom · F1: wszystkie klawisze,LMB: select · RMB: move / attack / build · WASD: camera · wheel: zoom · F1: all keys
 ERR_NO_MILK,Za mało mleka.,Not enough milk.
 ERR_NO_HONEY,Za mało miodu.,Not enough honey.
@@ -83,8 +83,8 @@ HUD_ROAD,Droga,Road
 HUD_ROAD_TIP,"Drwale ułożą drogę tam, gdzie ją narysujesz. Ludzie chodzą po niej o 40% szybciej, zbóje też. Nie kosztuje mleka, ale trawa na niej nie rośnie.","Woodcutters lay a road where you draw it. People walk 40% faster on it, bandits too. It costs no milk, but no grass grows on it."
 HUD_PAVING,Przeciągnij LPM: droga · PPM na drodze: usuń · PPM obok lub Esc: koniec,Drag LMB: road · RMB on a road: remove · RMB elsewhere or Esc: done
 HUD_TURN,Obróć (R),Turn (R)
-HUD_TURN_TIP,"Obraca budynek przodem do następnej strony, przy której jest droga.","Turns the front of the building to the next side that has a road."
-HUD_TURN_FREE_TIP,"Obraca budynek przodem do następnej strony, jednej z czterech.","Turns the front of the building to the next of its four sides."
+HUD_TURN_TIP,"Obraca budynek przodem do następnej strony, przy której jest droga.",Turns the front of the building to the next side that has a road.
+HUD_TURN_FREE_TIP,"Obraca budynek przodem do następnej strony, jednej z czterech.",Turns the front of the building to the next of its four sides.
 HUD_UNDER_CONSTRUCTION,Budowa: %d%%,Under construction: %d%%
 HUD_PLACING,Wybierz miejsce: LPM stawia · R obraca · PPM lub Esc anuluje,Choose a place: LMB builds · R turns · RMB or Esc cancels
 HUD_PLACING_APIARY,Kwitnące pola: %d · miód na minutę: %s · R obraca · PPM lub Esc anuluje,Flowers: %d · honey per minute: %s · R turns · RMB or Esc cancels
@@ -93,7 +93,7 @@ HUD_OBJECTIVE,Cel,Objective
 HUD_NEXT_RAID,Następny napad za %d:%02d,Next raid in %d:%02d
 HUD_RAIDERS,Zbóje w napadzie: %d,Raiders on the move: %d
 HUD_PAUSED,PAUZA,PAUSED
-HUD_HERD,Stado: %d krów · Ludzie: %d,Herd: %d cows · People: %d
+HUD_HERD,Krowy: %d · Ludzie: %d,Cows: %d · People: %d
 STATE_ATTACKING,Cel ataku: %s (%d / %d),Attacking: %s (%d / %d)
 STATE_BUILDING,Buduje: %s,Building: %s
 STATE_REPAIRING,Naprawia: %s,Repairing: %s
@@ -101,7 +101,7 @@ STATE_MOVING,W drodze,On the way
 STATE_ROAD,Buduje drogę,Laying a road
 STATE_TRAP,Zastawia pułapki,Setting traps
 STATE_FETCH,Przywołuje: %s,Calling: %s
-OBJ_MEADOW_01,"Obroń stado i zniszcz obóz zbójów za rzeką.","Protect the herd and destroy the bandit camp across the river."
+OBJ_MEADOW_01,Obroń stado i zniszcz obóz zbójów za rzeką.,Protect the herd and destroy the bandit camp across the river.
 ERR_NOT_BUILT,Budynek nie jest jeszcze ukończony.,This building is not finished yet.
 ERR_CANNOT_PLACE,Tu nie można budować.,You cannot build here.
 ERR_SOMEBODY_THERE,Ktoś tu stoi.,Somebody is standing here.
@@ -155,7 +155,7 @@ MAP_10,Wyspa Kupały,Kupala's Island
 MAP_10_SUB,Osiem polan,Eight clearings
 MAP_10_BRIEF,"Każda polana ma własne wyjście na wspólny trakt. Rozstaw ludzi na sąsiednich polanach, by zachować drogę odwrotu.",Every clearing has its own way to the common road. Post people in the clearings nearby to keep a way back.
 OBJ_CAMP,Obroń stado i zniszcz obóz zbójów.,Protect the herd and destroy the bandit camp.
-MENU_CHOOSE,"Wybierz krainę, w której powstanie osada",Choose the land for your village
+MENU_CHOOSE,"Każda kraina jest otwarta od razu. Wygrywasz, gdy spłonie obóz zbójów.",Every land is open from the start. You win when the bandit camp burns.
 MENU_SMALL_MAP,%s (mała mapa na próbę),%s (a small map to try things out)
 HUD_STAY,Gram dalej,Keep playing
 END_MAPS,Wybór mapy,Choose a map
@@ -176,7 +176,7 @@ HUD_COME_DOWN,Zejdź z wieży,Come down
 HUD_COME_DOWN_TIP,Osoba z wieży schodzi na ziemię.,The person in the tower climbs down.
 HUD_TAKE_DOWN,Rozbierz,Take down
 HUD_TAKE_DOWN_TIP,"Usuwa tę część. Wraca połowa mleka, a całe, gdy nie jest jeszcze gotowa.","Removes this piece. Half of the milk comes back, or all of it if it is not finished yet."
-HUD_TOWER_EMPTY,"Wieża jest pusta. Zaznacz człowieka i kliknij ją PPM.",The tower is empty. Select a person and right-click it.
+HUD_TOWER_EMPTY,Wieża jest pusta. Zaznacz człowieka i kliknij ją PPM.,The tower is empty. Select a person and right-click it.
 HUD_TOWER_GUEST,Na wieży: %s (%s),In the tower: %s (%s)
 STATE_ENTER,Wchodzi na wieżę,Climbing the tower
 STATE_ON_TOWER,Stoi na wieży,Standing in the tower
@@ -333,7 +333,6 @@ SIDE_VILLAGE_0,Dębowa Osada,Oak Hamlet
 SIDE_VILLAGE_1,Lisia Góra,Fox Hill
 SIDE_VILLAGE_2,Wilczy Jar,Wolf Glen
 SIDE_VILLAGE_3,Krucza Dolina,Raven Dale
-MENU_MISSIONS,Misje,Missions
 MENU_SKIRMISH,Potyczka,Skirmish
 MENU_SKIRMISH_HINT,"Inne wioski rozbudowują się tak jak Ty. Wygrywa ten, kto zostanie. Wybierz krainę.",Other villages grow just as yours does. The last one standing wins. Choose a land.
 MENU_NO_RIVAL,Dodaj co najmniej jednego przeciwnika.,Add at least one opponent.
@@ -395,12 +394,11 @@ MENU_SAVE,Zapisz grę (F5),Save the game (F5)
 MENU_LOAD,Wczytaj zapis (F9),Load the save (F9)
 MENU_VOLUME_SOUNDS,Dźwięki,Sounds
 MENU_VOLUME_MUSIC,Muzyka,Music
-WEB_ANIMALS,"Zwierzęta są jeszcze w drodze: %d","The animals are still on their way: %d"
-WEB_GAME,"Wioska się budzi…","The village is waking up…"
+WEB_ANIMALS,Zwierzęta są jeszcze w drodze: %d,The animals are still on their way: %d
+WEB_GAME,Wioska się budzi…,The village is waking up…
 MENU_FULL_SCREEN,Pełny ekran,Full screen
 MENU_LEAVE_NOTE,Przy wyjściu gra zapisuje się sama i czeka w menu.,"When you leave, the game saves itself and waits in the menu."
 MENU_LEAVE_NET,"Gdy wyjdziesz, Twoją wioskę poprowadzi komputer.","When you leave, a computer leads your village."
-MENU_MISSION,misja,mission
 MENU_RESUME_AUTO,Wróć do gry: %s · %s · %d:%02d,Go on: %s · %s · %d:%02d
 MENU_RESUME_QUICK,Wczytaj zapis: %s · %s · %d:%02d,Load the save: %s · %s · %d:%02d
 END_AND_MORE, i jeszcze %d, and %d more
@@ -459,4 +457,248 @@ MENU_SCENERY_TIP,"Ptaki, dym, chmury, ślady i bogatsza łąka. Wyłącz na sła
 MENU_ADVICE_TIP,"Krótka rada w ramce celu, co warto teraz zrobić.",A short hint under the goal about what to do now.
 MENU_BACK,Wróć,Back
 MENU_QUIT,Wyjdź z gry,Quit
-MENU_MOTTO,"Mlekiem i miodem","Milk and honey"
+MENU_MOTTO,Mlekiem i miodem,Milk and honey
+HERO_BARD,Gęślarz,The gusli player
+HERO_HOUSEWIFE,Gospodyni,The housewife
+HERO_HERBWOMAN,Zielarka,The herbalist
+HERO_HUNTER,Łowca w wilczej skórze,The hunter in a wolfskin
+HERO_RIDER,Konny z włócznią,The rider with a spear
+MENU_CAMPAIGN,Kampania,Campaign
+MENU_SCENARIOS,Scenariusze,Scenarios
+MENU_SCENARIO,scenariusz,scenario
+CAMPAIGN_TITLE,Dolina Siedmiu Łąk,The Valley of Seven Meadows
+CAMPAIGN_INTRO,"Siedem łąk, siedem kurhanów i więcej krów niż wojowników. Od kilku zim ktoś wynosi z kurhanów bursztyn. Usiądź przy ogniu, opowiem Ci, jak to się zaczęło.","Seven meadows, seven barrows and more cows than warriors. For some winters now, somebody has been carrying the amber out of the barrows. Sit down by the fire and I will tell you how it began."
+CAMPAIGN_NUMBER,Misja %d,Mission %d
+CAMPAIGN_DONE,ukończona,done
+CAMPAIGN_LOCKED,Najpierw wygraj poprzednią misję.,Win the mission before it first.
+CAMPAIGN_PARTY,Idą z Tobą:,They come with you:
+CAMPAIGN_WHO_GOES,Kto idzie dalej? Wybierz do trzech osób.,Who goes on? Choose up to three people.
+CAMPAIGN_WHO_GOES_TIP,"Zachowają imię, twarz, awans i przedmiot. Reszta zostaje pilnować tej wsi.","They keep their name, face, promotion and artefact. The others stay to guard this village."
+CAMPAIGN_NEXT,Następna misja: %s,Next mission: %s
+STORY_NEXT,Dalej,Next
+STORY_START,Do dzieła,To work
+STORY_SKIP,Pomiń,Skip
+END_RETRY,Spróbuj jeszcze raz,Try again
+QUEST_LOST_BUILDING,"Obora spłonęła, a z nią zapasy całej wsi.","The barn has burned down, and the stores of the whole village with it."
+QUEST_LOST_COWS,Przepadło zbyt wiele krów. Dolina zostanie bez mleka.,Too many cows are lost. The valley will have no milk.
+C1_BRIEF,"Trzy krowy, dwoje drwali i jedna łuczniczka. Naucz się prowadzić osadę i odeprzyj dwa pierwsze napady.","Three cows, two woodcutters and one archer. Learn to lead a village and beat off the first two raids."
+C1_STORY_1,"Na skraju doliny leży Łąka nad rzeką. Mieszka tu Witomir, który zbuduje wszystko, jeśli mu się nie przeszkadza. Mieszka Miłka, która mu przeszkadza. I Dobrawa, która nigdy nie chybia, gdy nikt nie patrzy.","At the edge of the valley lies the Meadow by the river. Witomir lives here, who can build anything if nobody disturbs him. So does Miłka, who disturbs him. And Dobrawa, who never misses when nobody is watching."
+C1_STORY_2,"Dość śpiewania, bo ktoś nas słucha. Zbóje rozbili obóz za rzeką i od wczoraj liczą nasze krowy. Krowy są trzy, więc długo im to nie zajmie. Bierzmy się do roboty.","Enough singing, somebody is listening. Bandits have pitched their camp across the river and have been counting our cows since yesterday. There are three, so it will not take them long. Let us get to work."
+C1_SAY_1,"Mleko płaci tu za wszystko, a mleko daje krowa. Kliknij oborę i dokup czwartą. Paść się będzie sama, jest mądrzejsza od niejednego drwala.","Milk pays for everything here, and milk comes from cows. Click the barn and buy a fourth one. She will graze by herself, she is wiser than many a woodcutter."
+C1_COWS,Miej cztery krowy,Have four cows
+C1_TIP_COWS,kliknij oborę i wybierz krowę. Kosztuje 25 mleka.,click the barn and choose a cow. It costs 25 milk.
+C1_SAY_2,"Łucznicy chcą mieszkać w Zagrodzie, a do Zagrody trzeba dojść suchą nogą. Niech drwale przedłużą drogę o pięć pól, a dom postawią frontem do niej.","Archers want to live in a homestead, and a homestead wants a dry way to its door. Let the woodcutters lay five more cells of road and build the house with its front to it."
+C1_ROAD,Połóż pięć pól drogi,Lay five cells of road
+C1_TIP_ROAD,"zaznacz drwali (N), wybierz „Droga” i przeciągnij myszą po trawie.","select the woodcutters (N), choose “Road” and drag the mouse over the grass."
+C1_HUT,Postaw Zagrodę przy drodze,Build a homestead by the road
+C1_TIP_HUT,"zaznacz drwala, wybierz Zagrodę i kliknij miejsce przy drodze. R obraca dom.","select a woodcutter, choose the homestead and click a place by the road. R turns the house."
+C1_SAY_3,"Byłem nad rzeką. Zbóje skończyli liczyć krowy i ostrzą topory. Zwerbuj łuczników, zanim znajdą bród. Czworo wystarczy, jeśli nie będą stać każdy gdzie indziej.","I have been to the river. The bandits have finished counting the cows and are sharpening their axes. Recruit archers before they find the ford. Four are enough, if they do not each stand somewhere else."
+C1_ARMY,Miej czworo łuczników,Have four archers
+C1_TIP_ARMY,kliknij Zagrodę i zwerbuj łuczników. Każdy kosztuje 45 mleka.,click the homestead and recruit archers. Each of them costs 45 milk.
+C1_SAY_4,"Idą! Najpierw dwóch na zwiady, za nimi reszta. Zaznacz łuczników, naciśnij F i kliknij przy krowach. Po nie tu przyszli.","They are coming! First two scouts, then the rest. Select the archers, press F and click beside the cows. That is what they have come for."
+C1_REPEL,Odeprzyj dwa napady,Beat off two raids
+C1_TIP_REPEL,"zaznacz łuczników, naciśnij F i kliknij przy krowach. Sami ruszą na każdego, kto podejdzie.","select the archers, press F and click beside the cows. They will go for anybody who comes near."
+C1_END_1,"Uciekali tak, że jeden zgubił łapcie, a drugi worek. Łapcie oddamy, jeśli ładnie poprosi. Krowy całe, mleko nie skwaśniało. Dobra robota.",They ran so fast that one lost his shoes and another a sack. The shoes he can have back if he asks nicely. The cows are well and the milk has not turned sour. Good work.
+C1_END_2,"W worku był bursztyn. Nie z rzeki: na każdym kawałku wyryto znak przodków, a takie kładzie się tylko do kurhanu. Na worku ktoś wyszył słońce na czerwonym tle. Zbóje nie kopią sami z siebie. Ktoś im za to płaci.","There was amber in the sack. Not from the river: every piece bears the mark of the ancestors, and such pieces are laid only in a barrow. On the sack somebody has stitched a sun on a red ground. Bandits do not dig for pleasure. Somebody pays them."
+C2_BRIEF,Zbóje uprowadzili pięć krów. Wyszkol pastuszka i przyprowadź do domu co najmniej trzy.,Bandits have driven off five cows. Train a shepherd and bring at least three of them home.
+C2_STORY_1,"W Mlecznej Dolinie rano nie zadzwonił żaden dzwonek. Zniknęło pięć najlepszych krów. Dwie z nich zbóje trzymają przy starym bożku i od świtu kłócą się, która jest ładniejsza.","In Milk Valley no bell rang this morning. The five best cows are gone. Two of them the bandits keep by the old idol, and since dawn they have been quarrelling about which one is prettier."
+C2_STORY_2,"Księżna, to oczywiste. Ale krowa nie pójdzie za toporem, pójdzie za pastuszkiem. Zwerbujmy go, dajmy mu kogoś do ochrony i sprowadźmy je do domu.","Duchess, that is obvious. But a cow does not follow an axe, she follows a shepherd. Let us recruit one, give him somebody to guard him, and bring them home."
+C2_SAY_1,"Pastuszek mieszka w Zagrodzie, razem z łucznikami. Postaw też drugą oborę, bo w jednej mieszczą się cztery krowy, a ja z piątą spać nie będę.","A shepherd lives in the homestead, together with the archers. Build a second barn too: one has room for four cows, and I will not sleep beside the fifth."
+C2_HUT,Postaw Zagrodę,Build a homestead
+C2_TIP_HUT,drwalem postaw Zagrodę przy drodze.,let a woodcutter build a homestead by the road.
+C2_SHEPHERD,Zwerbuj pastuszka,Recruit a shepherd
+C2_TIP_SHEPHERD,kliknij Zagrodę i zwerbuj pastuszka.,click the homestead and recruit a shepherd.
+C2_BARN,Miej dwie obory,Have two barns
+C2_TIP_BARN,drwalem postaw drugą oborę. Nie musi stać przy drodze.,let a woodcutter build a second barn. It does not need a road.
+C2_SAY_2,"Pszczoły mówią, że za oborą kwitnie łąka. Postaw tam pasiekę: kto spróbuje miodu, ten awansuje. A pastuszka nie puszczaj samego. Kij nosi tylko po to, żeby się na nim oprzeć.",The bees say that a meadow is in flower behind the barn. Build an apiary there: whoever tastes the honey is promoted. And do not let the shepherd go alone. He carries that staff only to lean on it.
+C2_APIARY,Postaw pasiekę na kwiatach,Build an apiary among flowers
+C2_TIP_APIARY,drwalem postaw pasiekę na kwiatach przy wsi. Miód zbiera się sam.,let a woodcutter build an apiary on the flowers by the village. The honey comes by itself.
+C2_PROMOTE,Daj komuś awans,Promote somebody
+C2_TIP_PROMOTE,"gdy uzbierasz miód, zaznacz kogoś i wybierz jego awans.","when there is enough honey, select somebody and choose a promotion."
+C2_RESCUE,Sprowadź do obory uprowadzone krowy,Bring the stolen cows to a barn
+C2_TIP_RESCUE,"zaznacz pastuszka i kliknij krowę prawym. Są pod świętym dębem, przy bożku na wschód od wsi i koło obozu.","select the shepherd and right-click a cow. They are under the sacred oak, by the idol east of the village and near the camp."
+C2_COW_1,"Wędrowniczki nikt nie ukradł. Sama poszła pod święty dąb, bo rośnie tam jej ulubiona kępa trawy. Jutro pójdzie znowu.","Nobody stole Rambler. She went to the sacred oak by herself, because her favourite tuft of grass grows there. Tomorrow she will go again."
+C2_COW_2,"Księżna w domu! Mówiłam, że najładniejsza. Nawet zbóje upletli jej wianek.",Duchess is home! I told you she was the prettiest. Even the bandits have made her a wreath.
+C2_COW_3,"Królewna wróciła. Też ładna, tylko nie mówcie Księżnej.","Princess is back. She is pretty too, but do not tell Duchess."
+C2_COW_4,Rogata przyszła spod samego obozu. Na lewym rogu ma czyjąś czapkę.,Big Horn has come from the very gate of the camp. There is somebody's cap on her left horn.
+C2_COW_5,"Zadziora! O niej będzie osobna pieśń. Zbóje wyglądali, jakby im ulżyło.",Brawler! She will have a song of her own. The bandits looked relieved.
+C2_END_1,"W ich szałasie stała skrzynia: bursztyn z trzech kurhanów i kij z nacięciami. Każde nacięcie to jedna noc. Ostatnie wypada jutro, a obok wyryto kłos.","There was a chest in their hut: amber from three barrows and a stick with notches. Every notch is a night. The last one is tomorrow, and next to it somebody has carved an ear of rye."
+C2_END_2,"Kłos to Złote Łany. Jutro po zmroku pójdą tam wszyscy naraz. Ruszamy na skróty, przez żyto. Gospodyni prosiła, żeby nie deptać.","The ear of rye means the Golden Fields. Tomorrow after dusk they will all go there at once. We take the short way, through the rye. The housewife asks you not to trample it."
+COW_DUCHESS,Księżna,Duchess
+COW_PRINCESS,Królewna,Princess
+COW_BIG_HORN,Rogata,Big Horn
+COW_BRAWLER,Zadziora,Brawler
+C3_BRIEF,"Wieś na rozstaju dróg, bez jednego płotu. Masz czas do zmroku. Potem wytrzymaj do świtu.","A village at a crossroads, without a single fence. You have until dusk. Then hold out until dawn."
+C3_STORY_1,"Złote Łany leżą tam, gdzie zbiegają się cztery drogi. Przy każdej paliły się dziś ogniska. Tym razem nie idą po krowy. Idą po całą wieś.",The Golden Fields lie where four roads meet. Fires were burning by every one of them today. This time they are not coming for the cows. They are coming for the whole village.
+C3_STORY_2,"Do zmroku zostało trochę dnia, a do świtu jedna noc. Znam o takich nocach wiele pieśni. Te wesołe zaczynają się od wieży i płotu.","There is a little of the day left until dusk, and one night until dawn. I know many songs about such nights. The cheerful ones begin with a tower and a fence."
+C3_SAY_1,"Krowy wydojone, miód w dzbanach, chaty stoją. Mleko wydaj na ludzi i na wieżę, a miód na awanse. Ja zamknę kury.","The cows are milked, the honey is in its jars, the houses stand. Spend the milk on people and on a tower, and the honey on promotions. I will shut in the hens."
+C3_DUSK_IN,Zmrok za %d:%02d,Dusk in %d:%02d
+C3_TOWER,Wieża strażnicza z łucznikiem,A watchtower with an archer in it
+C3_TIP_TOWER,"postaw wieżę przy oborze, zaznacz łucznika i kliknij ją prawym.","build a watchtower by the barn, select an archer and right-click it."
+C3_ARMY,Miej ośmioro wojowników,Have eight fighters
+C3_TIP_ARMY,werbuj w Zagrodzie i w Chacie wojów. Drwale się nie liczą.,recruit in the homestead and in the warriors' hut. Woodcutters do not count.
+C3_TIP_WALL,zostało mleko? Palisada zatrzyma ich pod Twoją wieżą.,is there milk left? A palisade will hold them under your tower.
+C3_SAY_2,"Ściemnia się. Słyszę ich na zachodniej drodze, a to dopiero początek. Trzymaj ludzi razem przy oborze. Jeśli ona spłonie, nie będzie czego bronić.","It is getting dark. I hear them on the western road, and that is only the beginning. Keep your people together by the barn. If it burns, there will be nothing left to defend."
+C3_DAWN_IN,Świt za %d:%02d,Dawn in %d:%02d
+C3_HOLD,Obroń oborę do świtu,Defend the barn until dawn
+C3_TIP_HOLD,trzymaj wojsko w środku wsi i wracaj tam po każdym napadzie.,keep the army in the middle of the village and go back there after every raid.
+C3_FROM_WEST,Zbóje na zachodniej drodze!,Bandits on the western road!
+C3_FROM_EAST,Zbóje na wschodniej drodze!,Bandits on the eastern road!
+C3_FROM_NORTH,Zbóje na północnej drodze! Niosą pochodnie.,Bandits on the northern road! They carry torches.
+C3_FROM_SOUTH,Zbóje na południowej drodze!,Bandits on the southern road!
+C3_END_1,"Świt! Obora stoi, żyto stoi, a kury nawet się nie obudziły. Tylko ktoś jedzie drogą. Konno i wcale się nie spieszy.","Dawn! The barn stands, the rye stands, and the hens did not even wake up. But somebody is coming down the road. On a horse, and in no hurry at all."
+C3_END_2,"Piękna obrona. Szkoda takiej wsi, gdy wokół tylu zbójów. W Dębowym Grodzie umiemy zapewnić ludziom spokój. Za bursztyn. Zastanówcie się, póki macie nad czym.","A fine defence. It would be a pity about such a village, with so many bandits around. In the Oak Stronghold we know how to keep people safe. For amber. Think about it, while you still have something to think about."
+C3_END_3,"Odjechał. Na czerwonej tarczy miał słońce, takie samo jak na worku znad rzeki. Teraz wiemy, komu zbóje noszą bursztyn. A ich ślady prowadzą do Wilczych Jarów.","He has ridden off. There was a sun on his red shield, the same as on the sack from the river. Now we know to whom the bandits carry the amber. And their tracks lead to the Wolf Ravines."
+HERO_WITCH,Wiedźma z mokradeł,The witch of the marshes
+HERO_DOMOWIK,Domowik,The house spirit
+HERO_CHIEF,"Dzierżykraj, wódz Dębowego Grodu","Dzierżykraj, chief of the Oak Stronghold"
+HERO_RIDER_NAME,Ratibor,Ratibor
+CHIEF_NAME,Dzierżykraj,Dzierżykraj
+COW_RAMBLER,Wędrowniczka,Rambler
+UNIT_CHIEFTAIN,Wódz,Chief
+ROLE_CHIEFTAIN,Ogłusza tarczą i tnie kilka osób naraz.,Stuns with his shield and cuts several people at once.
+STATE_CAPTIVE,Czeka na ratunek,Waiting to be rescued
+STATE_BEATEN,Poddaje się,Gives up
+MSG_FREED,Wolni i idą z nami: %s,"Free, and coming with us: %s"
+MSG_PLACE_OURS,%s jest w naszych rękach!,%s is in our hands!
+MSG_PLACE_LOST,%s stracone!,%s is lost!
+MSG_CART_OURS,Wóz z bursztynem jest nasz!,The cart of amber is ours!
+MSG_CART_LOST,Zbóje odbili wóz!,The bandits have taken the cart back!
+MSG_CART_GONE,Wóz z bursztynem dojechał do grodu.,A cart of amber has reached the stronghold.
+MSG_WOUNDED,%s ledwo stoi i schodzi z pola walki.,%s can hardly stand and leaves the field.
+MSG_YIELDS,%s rzuca miecz!,%s throws down his sword!
+QUEST_LOST_CARTS,Bursztyn dojechał do Dębowego Grodu. Już go nie dogonimy.,The amber has reached the Oak Stronghold. We will not catch it any more.
+QUEST_SHOW,"Kliknij, żeby zobaczyć to miejsce.",Click to see the place.
+CAMPAIGN_TO_THE_END,Do końca doszli:,They have come to the end:
+C4_BRIEF,Bez obory i bez chat: garstka ludzi i dwa wilki. Uwolnij kopaczy i spal obóz.,No barn and no houses: a handful of people and two wolves. Free the diggers and burn the camp.
+C4_STORY_1,"Śladem bursztynu doszliśmy do Wilczych Jarów. Ściany wysokie, echo piękne. Śpiewałem tu kiedyś i jedna pieśń wróciła do mnie trzy razy. Dopiero za trzecim nie fałszowałem.","The trail of the amber has led us to the Wolf Ravines. High walls, a beautiful echo. I sang here once, and one song came back to me three times. Only the third time was I in tune."
+C4_STORY_2,"Zbóje trzymają tu ludzi z okolicznych wsi i każą im rozkopywać kurhany. Obory nie postawimy, nie ma czasu ani krów. Jest nas garstka i dwa moje wilki. Wilki są grzeczne. Dla mnie.","The bandits keep people from the villages here and make them dig up barrows. We will not build a barn, there is no time and there are no cows. We are a handful, with two wolves of mine. The wolves are gentle. With me."
+C4_SAY_1,"Pierwsza grupa jest przy źródle, na wschód stąd. Zaznacz łucznika i kliknij wilka prawym, pójdzie z nim. A potem po cichu. To znaczy szybko.","The first group is by the spring, east of here. Select an archer and right-click a wolf, it will go along. And then quietly. That is to say, quickly."
+C4_SPRING,Uwolnij kopaczy przy źródle,Free the diggers by the spring
+C4_TIP_SPRING,"idź na wschód, do źródła. Pokonaj strażników i podejdź do ludzi, sami się przyłączą.","go east, to the spring. Beat the guards and walk up to the people, they will join you."
+C4_FREE_1,"Nareszcie ktoś bez łopaty! Kazali mi leczyć odciski kopaczy. Leczyłam, ale z obrzydzeniem. Teraz poleczę Was.","At last, somebody without a spade! They made me treat the blisters of the diggers. I did, with disgust. Now I will look after you."
+C4_SAY_2,"Kopali tam, gdzie leżą przodkowie. Pozostali są w ślepym jarze na północy i przy zrujnowanej wieży za nim. Macie miód? Awansujcie kogoś, zanim się scukrzy.",They were digging where the ancestors lie. The others are in the blind ravine to the north and by the ruined tower beyond it. Have you got honey? Promote somebody before it turns to sugar.
+C4_RAVINE,Uwolnij ludzi ze ślepego jaru,Free the people in the blind ravine
+C4_TIP_RAVINE,"do jaru wchodzi się od góry, przez wschodni most. Kliknij ten cel, żeby zobaczyć miejsce.","the way into the ravine is from above, over the eastern bridge. Click this goal to see the place."
+C4_RUIN,Uwolnij ludzi przy zrujnowanej wieży,Free the people by the ruined tower
+C4_TIP_RUIN,wieża stoi na zachód od jaru. Zielarka leczy rannych między walkami.,the tower stands west of the ravine. The herbalist heals the wounded between the fights.
+C4_PATROL,Patrol zbójów idzie po Waszych śladach!,A patrol of bandits is on your trail!
+C4_FREE_2,"Słychać ich było z daleka. Śpiewali, żeby nie zasnąć przy kopaniu. Fałszowali strasznie. Wzruszyłem się.","You could hear them from afar. They sang, so as not to fall asleep while digging. Terribly out of tune. I was moved."
+C4_FREE_3,"Siedzieli pod wieżą i zakładali się, kto przyjdzie pierwszy: my czy wilki. Wygrali wszyscy.","They sat under the tower and took bets on who would come first, we or the wolves. Everybody won."
+C4_SAY_3,"Nikt już dla nich nie kopie. Został obóz za palisadą, na zachód od wieży. Uwaga na strzelców przy bramie. Palisadę też da się rozebrać, jeśli ładnie poprosić toporem.","Nobody digs for them any more. What is left is the camp behind its palisade, west of the tower. Mind the archers by the gate. A palisade can be taken apart too, if you ask nicely with an axe."
+C4_CAMP,Spal obóz zbójów,Burn the bandit camp
+C4_TIP_CAMP,"najpierw wieże przy bramie, potem obóz. Zaznacz wszystkich i kliknij cel prawym.","first the towers by the gate, then the camp. Select everybody and right-click the target."
+C4_END_1,"Rozkopali sześć kurhanów i wywieźli z nich cały bursztyn. Siódmego nikt nie ruszył. Leży na Mokradłach Welesa i ludzie mówią, że coś w nim chrapie.","They have dug up six barrows and carted all the amber away. Nobody has touched the seventh. It lies in the Marshes of Veles, and people say that something snores in it."
+C4_END_2,Koleiny prowadzą prosto do Dębowego Grodu. Jeden wóz skręcił jednak na mokradła. Ktoś zgubił drogę. Albo odwagę.,The wheel tracks lead straight to the Oak Stronghold. But one cart has turned off into the marshes. Somebody has lost his way. Or his nerve.
+C4_END_3,"Czyli idziemy tam, gdzie chrapie. Kopacze idą z nami, byle nie musieli kopać. Łopaty oddali bez żalu.","So we go where the snoring is. The diggers are coming with us, as long as they need not dig. They gave up their spades without regret."
+C5_BRIEF,"Odbij wóz z bursztynem, doprowadź go do siódmego kurhanu i utrzymaj wzgórze. Na końcu czeka Cię wybór.","Take the cart of amber, bring it to the seventh barrow and hold the hill. A choice is waiting for you at the end."
+C5_STORY_1,"Siódmy kurhan jest mój. To znaczy pilnuję go. To znaczy mieszkam obok i nikt inny nie chciał. Owszem, chrapie. Ale tylko wtedy, gdy przodkom czegoś brakuje.","The seventh barrow is mine. That is, I guard it. That is, I live next door and nobody else wanted to. Yes, it snores. But only when the ancestors miss something."
+C5_STORY_2,"Brakuje im bursztynu. Jeden wóz ugrzązł na północy mokradeł i stoi tam od wczoraj. Woźnica uciekł. Twierdzi, że bagno się z niego śmiało.",They miss their amber. One cart got stuck in the north of the marshes and has been standing there since yesterday. The driver ran away. He says the bog was laughing at him.
+C5_STORY_3,"To nie bagno, to ja. Odbijcie ten wóz i przywieźcie go pod kurhan. Ja tymczasem nastawię kociołek.","That was not the bog, that was me. Take that cart and bring it to the barrow. I will put the kettle on in the meantime."
+C5_SAY_1,"Najpierw zbierzcie wojsko. I weźcie zielarkę, mieszka w Leśnej chacie razem z drwalami. Ja leczę tylko żaby, bo żaby nie marudzą.","First gather an army. And take a herbalist, she lives in the forest hut together with the woodcutters. I only heal frogs, because frogs do not complain."
+C5_ARMY,Miej ośmioro wojowników,Have eight fighters
+C5_TIP_ARMY,werbuj w Zagrodzie i w Chacie wojów. Drwale się nie liczą.,recruit in the homestead and in the warriors' hut. Woodcutters do not count.
+C5_HERB,Zwerbuj zielarkę,Recruit a herbalist
+C5_TIP_HERB,kliknij Leśną chatę i zwerbuj zielarkę.,click the forest hut and recruit a herbalist.
+C5_SAY_2,"Wóz stoi daleko na północy, za długim mostem. Przegońcie straż i postójcie przy nim. Potoczy się do kurhanu sam, byle ktoś z Was szedł obok. Nie pytajcie jak, koła są mi coś winne.","The cart stands far in the north, across the long bridge. Drive the guards away and stand beside it. It will roll to the barrow by itself, as long as one of you walks along. Do not ask how, the wheels owe me something."
+C5_CART,Doprowadź wóz z bursztynem do kurhanu,Bring the cart of amber to the barrow
+C5_TIP_CART,przy wozie nie może być żadnego wroga. Idźcie obok niego i odpędzajcie zbójów.,there must be no enemy near the cart. Walk beside it and drive the bandits off.
+C5_AFTER_CART,Zbóje gonią wóz!,Bandits are after the cart!
+C5_SAY_3,"Wóz dojechał i chrapanie ucichło. Za to zbóje wrzeszczą z dwóch stron naraz. Utrzymajcie kurhan, aż Wiedźma skończy mruczeć.","The cart has arrived and the snoring has stopped. The bandits, though, are yelling from two sides at once. Hold the barrow until the witch has finished muttering."
+C5_KEEP,Utrzymaj kurhan,Hold the barrow
+C5_TIP_KEEP,"zostań w kręgu przy kurhanie. Czas płynie tylko wtedy, gdy krąg jest Wasz.",stay in the ring by the barrow. Time counts only while the ring is yours.
+C5_MOUND,Kurhan,The barrow
+C5_MOUND_OURS,%s jest nasz. Trzymajcie krąg!,%s is ours. Hold the ring!
+C5_MOUND_LOST,%s stracony! Wróćcie do kręgu.,%s is lost! Go back to the ring.
+C5_FROM_EAST,Zbóje idą wschodnim mostem!,Bandits are coming over the eastern bridge!
+C5_FROM_NORTH,Zbóje idą północnym mostem!,Bandits are coming over the northern bridge!
+C5_AGAIN,Zbóje idą na kurhan jeszcze raz!,The bandits are coming for the barrow again!
+C5_END_1,"Słyszycie? Nic. Pierwsza cicha noc od siedmiu zim. Zbóje uciekli, a jeden nawet przeprosił kurhan.","Do you hear? Nothing. The first quiet night in seven winters. The bandits have run away, and one of them even apologised to the barrow."
+C5_END_2,"A na wozie leży góra bursztynu. Dość, żeby cała wieś przeżyła zimę bez trosk. Albo żeby przodkowie spali spokojnie.",And on the cart lies a mountain of amber. Enough for the whole village to live through the winter without a care. Or for the ancestors to sleep in peace.
+C5_ASK,"No właśnie. Mogę go zakopać tam, gdzie jego miejsce. Mogę też odwrócić się i niczego nie widzieć. Umiem jedno i drugie. Co robimy?",Exactly. I can bury it where it belongs. I can also turn round and see nothing. I am good at both. What shall we do?
+C5_GIVE,Oddajmy bursztyn przodkom,Let us give the amber back to the ancestors
+C5_GIVE_MORE,W następnych misjach ludzie z doliny przyjdą Ci pomóc.,In the next missions people of the valley will come to help you.
+C5_TAKE,Zatrzymajmy bursztyn dla wsi,Let us keep the amber for the village
+C5_TAKE_MORE,"Następne misje zaczniesz z większym zapasem mleka i miodu, ale wrogów będzie więcej.","You will begin the next missions with more milk and honey, but there will be more enemies."
+C5_GIVEN,"Dobrze. Kurhan już wie. Wieści chodzą u nas pieszo, ale ludzie lubią pomagać tym, którzy oddają.","Good. The barrow knows already. News travels on foot here, but people like to help those who give back."
+C5_TAKEN,"Jak chcecie. Przodkowie poczekają, mają wprawę. Tylko że błyszczący wóz widać z daleka i nie tylko ja mam oczy.","As you wish. The ancestors will wait, they have practice. Only, a shining cart can be seen from afar, and I am not the only one with eyes."
+C5_END_3,"Zwiadowcy wrócili z gór. Wódz grodu każe zwieźć resztę łupu, zanim śnieg zasypie Przełęcz Peruna. Sześć wozów. Zdążymy, jeśli nikt nie będzie szukał rękawic.","The scouts are back from the mountains. The chief of the stronghold wants the rest of the loot brought in before snow closes the Pass of Perun. Six carts. We will make it, if nobody starts looking for gloves."
+C6_BRIEF,Sześć wozów z bursztynem jedzie dwiema drogami przez góry. Zatrzymaj co najmniej cztery.,Six carts of amber are coming down two roads through the mountains. Stop at least four.
+C6_STORY_1,"Przełęcz Peruna. Śnieg po kolana, dwie drogi i trzy przesmyki między nimi. Zjedzie tędy sześć wozów. Jeśli miną nas trzy, wódz będzie miał za co kupić drugą dolinę.","The Pass of Perun. Snow up to the knees, two roads and three gaps between them. Six carts will come down here. If three get past us, the chief will be able to pay for a second valley."
+C6_STORY_2,"A ja przyjechałem w worku z kaszą. Jestem Domowik. Pilnuję pieca, soli i dobrych rad. Pieca tu nie ma, sól zamarzła, więc zostały Wam dobre rady.","And I came in a sack of groats. I am the house spirit. I look after the stove, the salt and good advice. There is no stove here and the salt is frozen, so good advice is what you get."
+C6_STORY_GIVEN,"Oddaliście bursztyn, więc dwoje ludzi z mokradeł poszło z Wami. Jedno rzuca oszczepem, drugie leczy. Marudzi tylko to drugie.","You gave the amber back, so two people from the marshes have gone with you. One throws javelins, the other heals. Only the second one complains."
+C6_STORY_TAKEN,"Bursztyn z mokradeł zamieniłem na mleko i miód. Zbóje też już o nim wiedzą. Nie patrzcie tak na mnie, ja tylko liczyłem.","I have turned the amber from the marshes into milk and honey. The bandits have heard of it too. Do not look at me like that, I only did the counting."
+C6_SAY_1,"Pierwszy wóz pojedzie lewą drogą, tą przy naszej wsi. Rada pierwsza: zwerbujcie ludzi, póki ciepło. Dobrze, póki w ogóle.","The first cart will take the left road, the one by our village. First piece of advice: recruit people while it is warm. All right, while you can."
+C6_FIRST_IN,Pierwszy wóz za %d:%02d,The first cart in %d:%02d
+C6_ARMY,Miej dziewięcioro wojowników,Have nine fighters
+C6_TIP_ARMY,"werbuj w Zagrodzie i w Chacie wojów, a miód wydaj na awanse.","recruit in the homestead and in the warriors' hut, and spend the honey on promotions."
+C6_TIP_WAIT,"ustaw wojsko przy lewej drodze, na północ od wsi.","put the army by the left road, north of the village."
+C6_SAY_2,"Jadą! Raz lewą drogą, raz prawą. Na prawą przejdziecie przesmykami. Rada druga: wóz jest Wasz, gdy straży już nie ma, a ktoś postoi przy nim trzy uderzenia serca.","They are coming! Now down the left road, now down the right one. The gaps take you across. Second piece of advice: a cart is yours when its guards are gone and somebody stands beside it for three heartbeats."
+C6_STOP,Zatrzymaj wozy z bursztynem,Stop the carts of amber
+C6_TIP_STOP,"kliknij ten cel, żeby zobaczyć wóz. Kilkoro ludzi zostaw przy oborze.",click this goal to see the cart. Leave a few people by the barn.
+C6_ON_LEFT,Wóz na lewej drodze!,A cart on the left road!
+C6_ON_RIGHT,Wóz na prawej drodze!,A cart on the right road!
+C6_END_1,"Cztery wozy! Policzyłem dwa razy, bo w rękawicach źle się liczy. Rada trzecia: odwróćcie się powoli. Ktoś za Wami stoi.","Four carts! I counted twice, because it is hard to count in gloves. Third piece of advice: turn round slowly. Somebody is standing behind you."
+C6_END_2,"To ja, ten z tarczą ze słońcem. Moja wieś leżała za tą przełęczą. Dwie zimy temu nie miała czym zapłacić za spokój i wódz kazał ją spalić. A potem zaproponował mi służbę.","It is me, the one with the sun on his shield. My village lay behind this pass. Two winters ago it had nothing to pay for its peace with, and the chief had it burned. And then he offered me service."
+C6_END_3,"Dziś pierwszy raz widziałem, jak ktoś zatrzymuje jego wozy. Nie wiedziałem, że tak można. Tarczę wrzuciłem w śnieg, włócznię zachowałem. Na imię mi Ratibor. Przyjmiecie mnie?",Today I saw somebody stop his carts for the first time. I did not know that was possible. I have thrown the shield into the snow and kept the spear. My name is Ratibor. Will you have me?
+C6_END_4,"Przyjęliśmy. Nim zeszliśmy z gór, w dolinie nastało lato. Na Wyspie Kupały zbiera się dziś cała okolica. Zobaczymy, kto jest z nami.",We took him in. By the time we came down from the mountains it was summer in the valley. The whole country is gathering on Kupala's Island today. We shall see who is with us.
+C7_BRIEF,"Zbierz zapasy na ucztę, zapal cztery ogniska i nie daj ich zgasić.","Put stores aside for a feast, light four bonfires and do not let anybody put them out."
+C7_STORY_1,"Noc Kupały! Cztery ogniska, wianki na wodzie i uczta dla całej doliny. Od trzech lat nikt tu nie świętował, bo wódz kazał płacić za każdy ogień.","Kupala's Night! Four bonfires, wreaths on the water and a feast for the whole valley. Nobody has celebrated here for three years, because the chief wanted to be paid for every fire."
+C7_STORY_2,"Gdy zapłoną, zobaczą je z każdej łąki. Ludzie zrozumieją, że przestaliśmy się bać. Dzierżykraj też zrozumie. I przyśle kogoś z wiadrem.","When they burn, they will be seen from every meadow. People will understand that we are no longer afraid. So will Dzierżykraj. And he will send somebody with a bucket."
+C7_STORY_3,"Jak już przyślą wiadro, to niech będzie na mleko. Do roboty, ciasto samo się nie zagniecie.","If they do send a bucket, let it be for milk. To work, the dough will not knead itself."
+C7_SAY_1,"Na ucztę trzeba dwieście dwadzieścia mleka i sześćdziesiąt miodu. Sama przyjdę z chochlą i zabiorę. Zostawcie coś na wojsko, bo niektórzy goście przyjdą bez zaproszenia.","The feast needs two hundred and twenty of milk and sixty of honey. I will come with my ladle and take it myself. Keep something for the army, some guests will come without an invitation."
+C7_MILK,Odłóż mleko na ucztę,Put milk aside for the feast
+C7_TIP_MILK,"nie wydawaj wszystkiego. Gdy w zapasie będzie 220 mleka, trafi na stół.","do not spend it all. When there are 220 of milk in store, they go on the table."
+C7_HONEY,Odłóż miód na ucztę,Put honey aside for the feast
+C7_TIP_HONEY,pasieka zbiera miód sama. Druga na tych samych kwiatach przyspieszy sprawę.,the apiary gathers honey by itself. A second one on the same flowers makes it faster.
+C7_SAY_2,"Stoły się uginają, czas na ogień. Drewno leży przy czterech bożkach, tylko zbóje się przy nim grzeją. Na zimno, bo nie umieją rozpalić.","The tables are bending, it is time for fire. The wood lies by the four idols, only the bandits are warming themselves at it. Cold, because they cannot light it."
+C7_LIGHT,Zapal cztery ogniska,Light four bonfires
+C7_TIP_LIGHT,przegoń zbójów i postój chwilę w kręgu przy drewnie. Ogień zajmie się sam.,drive the bandits off and stand in the ring by the wood for a moment. The fire will catch.
+C7_SAY_3,"Ładne ogniska. Zgaście je, zanim zrobią to moi ludzie. Spokój w tej dolinie kosztuje, a Wy nie zapłaciliście ani bryłki.","Pretty bonfires. Put them out before my people do it. Peace in this valley has a price, and you have not paid a single lump."
+C7_KEEP,Utrzymaj co najmniej trzy ogniska,Keep at least three bonfires burning
+C7_TIP_KEEP,rozdziel wojsko między ogniska. Zgaszone możesz zapalić jeszcze raz.,divide the army between the fires. One that went out can be lit again.
+C7_NW,Północno-zachodnie ognisko,The north-western bonfire
+C7_NE,Północno-wschodnie ognisko,The north-eastern bonfire
+C7_SW,Południowo-zachodnie ognisko,The south-western bonfire
+C7_SE,Południowo-wschodnie ognisko,The south-eastern bonfire
+C7_LIT,%s płonie!,%s is burning!
+C7_OUT,%s zgasło!,%s has gone out!
+C7_TO_NW,Zbóje idą na północno-zachodnie ognisko!,Bandits are heading for the north-western bonfire!
+C7_TO_NE,Zbóje idą na północno-wschodnie ognisko!,Bandits are heading for the north-eastern bonfire!
+C7_TO_SW,Zbóje idą na południowo-zachodnie ognisko!,Bandits are heading for the south-western bonfire!
+C7_TO_SE,Zbóje idą na południowo-wschodnie ognisko!,Bandits are heading for the south-eastern bonfire!
+C7_AGAIN,Zbóje znowu idą na ogniska!,The bandits are coming for the bonfires again!
+C7_END_1,"Palą się! A z drugiego brzegu odpowiedziały następne. Naliczyłam dziewięć. Przypalił się tylko kołacz, ale to wina Gęślarza.","They are burning! And more have answered from the other shore. I counted nine. Only the festive loaf got burnt, and that is the gusli player's fault."
+C7_END_2,"Dziewięć ognisk to dziewięć wsi, które nie płacą. Dobrze, że świecicie. Łatwiej będzie do Was trafić.",Nine bonfires are nine villages that do not pay. How good of you to shine. It will be easier to find you.
+C7_END_3,"Nie trafi, jeśli my będziemy pierwsi. Gród ma cztery bramy, a ludzi Dzierżykraj ma najwyżej na dwie. Wiem, bo sam rozstawiałem straże.","He will not, if we are first. The stronghold has four gates, and Dzierżykraj has people for two at most. I know, because I used to post the guards."
+C8_BRIEF,"Zbierz wojsko, zdobądź dwie z czterech bram i pokonaj wodza. Koniec pieśni.","Gather an army, take two of the four gates and beat the chief. The end of the song."
+C8_STORY_1,"Dębowy Gród. Skały dookoła, cztery bramy i dwór, a w nim bursztyn z sześciu kurhanów. Na tę zwrotkę czekałem od Łąki nad rzeką. Struny już nastroiłem.","The Oak Stronghold. Rocks all around, four gates and a manor, and in it the amber of six barrows. I have been waiting for this verse since the Meadow by the river. I have already tuned my strings."
+C8_STORY_2,"Pójdę się rozejrzeć pod mury. Wy zbierzcie wojsko. Dzierżykraj będzie Wam przeszkadzał, nie lubi czekać na gości.","I will go and have a look at the walls. You gather the army. Dzierżykraj will try to stop you, he does not like waiting for guests."
+C8_STORY_GIVEN,"Kurhany dobrze Was wspominają, a dolina jeszcze lepiej. Gdy ruszycie na bramy, ludzie przyjdą. W grodzie też ubyło straży. Nie każdy chce walczyć z kimś, kto oddaje zmarłym.","The barrows speak well of you, and the valley even better. When you march on the gates, people will come. The stronghold has fewer guards, too. Not everybody wants to fight somebody who gives back to the dead."
+C8_STORY_TAKEN,"Spiżarnia pełna, to moja zasługa. Straży w grodzie też pełno, to już nie moja. Podobno wódz usłyszał, że macie jego bursztyn.","The larder is full, that is my doing. The stronghold is full of guards, that is not. It seems the chief has heard that you have his amber."
+C8_SAY_1,"Czternaścioro wojowników, w tym czworo po awansie. Tylu mieści się w dobrej pieśni i w niejednej bramie.","Fourteen fighters, four of them promoted. That is how many fit into a good song, and through many a gate."
+C8_ARMY,Miej czternaścioro wojowników,Have fourteen fighters
+C8_TIP_ARMY,brakuje miejsc? Postaw drugą Zagrodę albo Chatę wojów.,no room left? Build a second homestead or warriors' hut.
+C8_BEST,Miej czworo ludzi po awansie,Have four promoted people
+C8_TIP_BEST,zaznacz kogoś i wybierz jego awans. Płaci się miodem z pasieki.,select somebody and choose a promotion. It is paid for with honey from the apiary.
+C8_COMING,Załoga grodu idzie na osadę!,The garrison is marching on the village!
+C8_COMING_WEST,Załoga grodu idzie od zachodu! Niosą pochodnie.,The garrison is coming from the west! They carry torches.
+C8_SAY_2,"Wróciłem. Konia zostawiłem w lesie, on jeden nie ma tu nic na sumieniu. Dwie bramy wystarczą. Południowa jest najbliżej, zachodnia ma słabszą straż.","I am back. I left my horse in the forest, he is the only one here with a clean conscience. Two gates will do. The southern one is the nearest, the western one has the weaker guard."
+C8_GATES,Zdobądź dwie bramy,Take two gates
+C8_TIP_GATES,"pokonaj straż, zburz wieżę i postój chwilę przy bramie. Kilkoro ludzi zostaw przy oborze.","beat the guards, pull down the tower and stand by the gate for a moment. Leave a few people by the barn."
+C8_NORTH,Północna brama,The northern gate
+C8_WEST,Zachodnia brama,The western gate
+C8_SOUTH,Południowa brama,The southern gate
+C8_EAST,Wschodnia brama,The eastern gate
+C8_GATE_OURS,%s jest nasza i stoi otworem!,%s is ours and stands open!
+C8_SAY_3,"Ta dolina jest moja. Zapłaciłem za nią bogom, Waszym własnym bursztynem. Wejdźcie, jeśli macie odwagę. I wytrzyjcie buty.","This valley is mine. I have paid the gods for it, with your own amber. Come in, if you dare. And wipe your boots."
+C8_CHIEF,Pokonaj wodza przy dworze,Beat the chief by the manor
+C8_TIP_CHIEF,"wejdź z całym wojskiem i otoczcie wodza. Jego rany się nie goją, więc każdy szturm się liczy.","go in with the whole army and surround the chief. His wounds do not heal, so every storm counts."
+C8_HELP,Straż biegnie wodzowi na pomoc!,Guards are running to help the chief!
+C8_END_1,"Dość! Miecz leży, tarcza leży. Jak to możliwe? Przecież zapłaciłem bogom za tę dolinę.","Enough! The sword is down, the shield is down. How can this be? I have paid the gods for this valley."
+C8_END_2,"Widocznie nie wydali reszty. Zostaniesz żywy, bo umarli mają przez ciebie dość kłopotów. Ale dostaniesz łopatę.","It seems they did not give you any change. You will live, the dead have had enough trouble because of you. But you will get a spade."
+C8_END_3,"Patrzcie, kto stoi na podwórzu! Wędrowniczka! Znowu poszła, gdzie chciała. Zjadła wodzowi całe siano i chyba myśli o następnym dworze.","Look who is standing in the yard! Rambler! She has gone where she pleased again. She has eaten all the chief's hay, and I think she is considering another manor."
+C8_END_GIVEN,"Pierwszy wóz oddaliście sami i przodkowie to pamiętają. Resztę odniesie Dzierżykraj, bryłka po bryłce, do sześciu kurhanów. Dopilnuję, żeby pukał.","The first cart you gave back yourselves, and the ancestors remember it. Dzierżykraj will carry the rest, lump by lump, to the six barrows. I will see to it that he knocks."
+C8_END_TAKEN,"Dzierżykraj odniesie bursztyn do kurhanów, bryłka po bryłce. Dołóżcie do tego swój wóz z mokradeł. Ja się nie gniewam. Kurhan trochę, ale mu przejdzie.","Dzierżykraj will carry the amber back to the barrows, lump by lump. Add your cart from the marshes to it. I am not angry. The barrow is, a little, but it will get over it."
+C8_END_4,"Wracam za przełęcz. Zostały tam cztery ściany i studnia, a niejedna wieś zaczęła się od mniej. Bramy grodu zostawiam otwarte. Wszystkie cztery.","I am going back beyond the pass. There are four walls and a well left there, and many a village began with less. I am leaving the gates of the stronghold open. All four of them."
+C8_END_5,"I tak kończy się pieśń o Dolinie Siedmiu Łąk. Kurhany śpią, krowy się pasą, a mleko i miód płyną dalej. Kto nie wierzy, niech przyjdzie na Łąkę nad rzeką. Tylko proszę nie deptać żyta.","And so ends the song of the Valley of Seven Meadows. The barrows sleep, the cows graze, and the milk and honey flow on. Whoever does not believe it may come to the Meadow by the river. Only, please, do not trample the rye."

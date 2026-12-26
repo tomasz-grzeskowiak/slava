@@ -26,7 +26,7 @@ func setup(game_world: World, game_camera: RtsCamera) -> void:
 	world = game_world
 	camera = game_camera
 	_area = world.world_bounds()
-	_picture = world.map.small_picture(world.setup.is_skirmish())
+	_picture = world.map.small_picture(world.setup.is_skirmish() or (world.quest != null and world.quest.is_elsewhere()))
 	custom_minimum_size = Vector2(WIDTH, roundf(WIDTH * _area.size.y / _area.size.x))
 	clip_contents = true
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -105,6 +105,14 @@ func _draw() -> void:
 
 
 func _draw_marks() -> void:
+	if world.quest != null and not world.finished:
+		var beat := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.005)
+		for i in world.quest.goals().size():
+			if not world.quest.reached[i]:
+				for point in world.quest.where(world.quest.goals()[i]):
+					var at := _place(Iso.grid_to_world(point))
+					_marks.draw_arc(at, 6.5 + beat, 0.0, TAU, 20, INK, 4.0, true)
+					_marks.draw_arc(at, 6.5 + beat, 0.0, TAU, 20, Hud.AMBER, 2.0, true)
 	for place: Vector2 in _alarms:
 		var beat := fmod(_alarms[place], 0.8) / 0.8
 		_marks.draw_arc(place, 5.0 + 9.0 * (1.0 - beat), 0.0, TAU, 20, Color(FOES, beat), 2.0, true)

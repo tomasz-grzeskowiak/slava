@@ -25,6 +25,7 @@ static func _load() -> void:
 		_file.load(path)  # the first time there is none
 
 
-## Forgets what was read, so that the next question reads the file at `path`.
-static func reload() -> void:
+## Forgets what was read, so that the next question reads the file at `path`. (Not called "reload":
+## every script has a function of that name already, and it would set `path` back.)
+static func read_again() -> void:
 	_file = null

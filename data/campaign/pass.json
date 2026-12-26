@@ -1,0 +1,501 @@
+{
+ "map": "res://data/maps/map_04.json",
+ "brief_key": "C6_BRIEF",
+ "story": [
+  {
+   "who": "bard",
+   "key": "C6_STORY_1"
+  },
+  {
+   "who": "domowik",
+   "key": "C6_STORY_2"
+  },
+  {
+   "who": "witch",
+   "key": "C6_STORY_GIVEN",
+   "if": "returned"
+  },
+  {
+   "who": "domowik",
+   "key": "C6_STORY_TAKEN",
+   "if": "kept"
+  }
+ ],
+ "start": {
+  "milk": 110,
+  "honey": 30
+ },
+ "gifts": [
+  {
+   "if": "kept",
+   "kind": "milk",
+   "count": 90
+  },
+  {
+   "if": "kept",
+   "kind": "honey",
+   "count": 40
+  }
+ ],
+ "in_a_cart": {
+  "honey": 10,
+  "milk": 20
+ },
+ "stands": "barn",
+ "raids": {
+  "first": 1000000,
+  "guards": 3,
+  "reinforce": 60
+ },
+ "with": [
+  {
+   "type": "building",
+   "id": "hunters_hut",
+   "cell": [
+    77,
+    134
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "warriors_hut",
+   "cell": [
+    85,
+    134
+   ],
+   "front": "FAR_RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    79,
+    142
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 0,
+   "cell": [
+    80,
+    138
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 0,
+   "cell": [
+    81,
+    139
+   ]
+  },
+  {
+   "if": "returned",
+   "type": "unit",
+   "id": "javelineer",
+   "owner": 0,
+   "cell": [
+    82,
+    137
+   ]
+  },
+  {
+   "if": "returned",
+   "type": "unit",
+   "id": "healer",
+   "owner": 0,
+   "cell": [
+    83,
+    138
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "say": {
+    "who": "domowik",
+    "key": "C6_SAY_1"
+   },
+   "until": 110,
+   "until_key": "C6_FIRST_IN",
+   "tip": "C6_TIP_WAIT",
+   "goals": [
+    {
+     "kind": "fighters",
+     "key": "C6_ARMY",
+     "tip": "C6_TIP_ARMY",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "domowik",
+    "key": "C6_SAY_2"
+   },
+   "goals": [
+    {
+     "kind": "stop",
+     "key": "C6_STOP",
+     "tip": "C6_TIP_STOP",
+     "count": 4
+    }
+   ],
+   "convoys": [
+    {
+     "after": 2,
+     "cell": [
+      43,
+      70
+     ],
+     "way": [
+      [
+       55,
+       85
+      ],
+      [
+       70,
+       95
+      ],
+      [
+       75,
+       110
+      ],
+      [
+       90,
+       125
+      ],
+      [
+       100,
+       140
+      ],
+      [
+       115,
+       160
+      ],
+      [
+       130,
+       160
+      ],
+      [
+       145,
+       180
+      ],
+      [
+       150,
+       200
+      ]
+     ],
+     "size": 4,
+     "archers": 1,
+     "key": "C6_ON_LEFT"
+    },
+    {
+     "after": 50,
+     "cell": [
+      64,
+      22
+     ],
+     "way": [
+      [
+       90,
+       50
+      ],
+      [
+       100,
+       60
+      ],
+      [
+       110,
+       70
+      ],
+      [
+       120,
+       88
+      ],
+      [
+       135,
+       98
+      ],
+      [
+       150,
+       110
+      ],
+      [
+       160,
+       120
+      ],
+      [
+       165,
+       135
+      ],
+      [
+       180,
+       145
+      ],
+      [
+       192,
+       142
+      ]
+     ],
+     "size": 4,
+     "archers": 1,
+     "key": "C6_ON_RIGHT"
+    },
+    {
+     "after": 120,
+     "cell": [
+      43,
+      70
+     ],
+     "way": [
+      [
+       55,
+       85
+      ],
+      [
+       70,
+       95
+      ],
+      [
+       75,
+       110
+      ],
+      [
+       90,
+       125
+      ],
+      [
+       100,
+       140
+      ],
+      [
+       115,
+       160
+      ],
+      [
+       130,
+       160
+      ],
+      [
+       145,
+       180
+      ],
+      [
+       150,
+       200
+      ]
+     ],
+     "size": 5,
+     "archers": 2,
+     "key": "C6_ON_LEFT"
+    },
+    {
+     "after": 170,
+     "cell": [
+      64,
+      22
+     ],
+     "way": [
+      [
+       90,
+       50
+      ],
+      [
+       100,
+       60
+      ],
+      [
+       110,
+       70
+      ],
+      [
+       120,
+       88
+      ],
+      [
+       135,
+       98
+      ],
+      [
+       150,
+       110
+      ],
+      [
+       160,
+       120
+      ],
+      [
+       165,
+       135
+      ],
+      [
+       180,
+       145
+      ],
+      [
+       192,
+       142
+      ]
+     ],
+     "size": 6,
+     "archers": 2,
+     "key": "C6_ON_RIGHT"
+    },
+    {
+     "after": 235,
+     "cell": [
+      43,
+      70
+     ],
+     "way": [
+      [
+       55,
+       85
+      ],
+      [
+       70,
+       95
+      ],
+      [
+       75,
+       110
+      ],
+      [
+       90,
+       125
+      ],
+      [
+       100,
+       140
+      ],
+      [
+       115,
+       160
+      ],
+      [
+       130,
+       160
+      ],
+      [
+       145,
+       180
+      ],
+      [
+       150,
+       200
+      ]
+     ],
+     "size": 7,
+     "archers": 2,
+     "key": "C6_ON_LEFT"
+    },
+    {
+     "after": 275,
+     "cell": [
+      64,
+      22
+     ],
+     "way": [
+      [
+       90,
+       50
+      ],
+      [
+       100,
+       60
+      ],
+      [
+       110,
+       70
+      ],
+      [
+       120,
+       88
+      ],
+      [
+       135,
+       98
+      ],
+      [
+       150,
+       110
+      ],
+      [
+       160,
+       120
+      ],
+      [
+       165,
+       135
+      ],
+      [
+       180,
+       145
+      ],
+      [
+       192,
+       142
+      ]
+     ],
+     "size": 7,
+     "archers": 2,
+     "key": "C6_ON_RIGHT"
+    }
+   ],
+   "raids": [
+    {
+     "after": 85,
+     "from": [
+      109,
+      82
+     ],
+     "size": 3
+    },
+    {
+     "after": 150,
+     "from": [
+      109,
+      82
+     ],
+     "size": 3,
+     "archers": 1,
+     "if": "kept"
+    },
+    {
+     "after": 205,
+     "from": [
+      109,
+      82
+     ],
+     "size": 5,
+     "archers": 1
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "who": "domowik",
+   "key": "C6_END_1"
+  },
+  {
+   "who": "rider",
+   "key": "C6_END_2"
+  },
+  {
+   "who": "rider",
+   "key": "C6_END_3"
+  },
+  {
+   "who": "bard",
+   "key": "C6_END_4"
+  }
+ ]
+}

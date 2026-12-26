@@ -15,6 +15,11 @@ extends Resource
 ## List of faces in data/faces.json that a new person's face comes from.
 @export var face_pool := "village"
 @export var is_animal := false
+## How much larger than others these people are drawn.
+@export var stature := 1.0
+## A leader: gives up instead of dying when only this part of the health is left (0 = fights to
+## the end), and wounds do not heal.
+@export var yields := 0.0
 @export var max_hp := 40
 ## Speed in map cells per second.
 @export var speed := 2.0

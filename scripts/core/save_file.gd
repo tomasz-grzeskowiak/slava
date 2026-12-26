@@ -26,7 +26,7 @@ static func write(slot: String, world: World, view: Dictionary, wait := true) ->
 	var header := {
 		"version": NetGame.version(),
 		"title": world.map.title_key,
-		"skirmish": world.setup.is_skirmish(),
+		"kind": "MENU_SKIRMISH" if world.setup.is_skirmish() else ("MENU_CAMPAIGN" if world.setup.is_campaign() else "MENU_SCENARIO"),
 		"time": world.time,
 		"when": Time.get_unix_time_from_system(),
 	}

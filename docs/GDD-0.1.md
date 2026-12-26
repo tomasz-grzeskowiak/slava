@@ -4,7 +4,7 @@
 **Kierunek artystyczny:** malowany, baśniowy świat Słowian z cienkim ciemnym konturem (od 0.14; w 0.10–0.13 rysunek tuszem)
 **Silnik:** Godot 4.8, GDScript
 **Platforma startowa:** PC (Windows) i strona WWW (od 0.15), mysz i klawiatura; dla jednej osoby albo do czterech w sieci lokalnej
-**Wersja dokumentu:** 0.1, uzupełniona o stan prototypu 0.15.0 (26 grudnia 2026)
+**Wersja dokumentu:** 0.1, uzupełniona o stan prototypu 0.17.0 (26 grudnia 2026)
 
 ## Jak czytać ten dokument
 
@@ -701,31 +701,69 @@ Każdy etap kończy się grą, którą da się uruchomić, testami i zrzutami ek
 
 ---
 
-## 16. Fabuła i kampania: pierwsze propozycje
+## 16. Fabuła i kampania
 
-Wszystko w tej części to **[PROPOZYCJA]** do rozmowy.
+Kampania: **[USTALONE 2026-12-26]**, misje 1–3: **[ZROBIONE w 0.16, fabuła i trudność przyjęte przez Tomka]**, misje 4–8 z zakończeniem: **[ZROBIONE w 0.17, przyjęte przez Tomka]**.
 
 **Świat.** Dolina Siedmiu Łąk: kraina rzek, puszcz i pastwisk, w której ludzie, duchy i bogowie żyją obok siebie, choć nie zawsze w zgodzie. Od kilku zim w kurhanach giną bursztynowe dary dla przodków. Duchy zaczynają się budzić, a sąsiednie plemiona walczą o coraz mniejsze pastwiska.
 
 **Osada gracza.** Mała wieś nad rzeką. Ma oborę, kilka chat i więcej krów niż wojowników.
 
-**Główny motyw.** Ktoś okrada kurhany. Zbóje są tylko pierwszym znakiem większego problemu: wódz z sąsiedniego grodu zbiera bursztyn, żeby „kupić” przychylność bogów i wypędzić wszystkich z doliny. Gracz musi wybierać, czy oddać bursztyn bogom, przodkom, czy zatrzymać go dla siebie. To jest wątek „konsekwencji decyzji”.
+**Główny motyw.** Ktoś okrada kurhany. Zbóje są tylko pierwszym znakiem większego problemu: wódz z Dębowego Grodu (znak: słońce na czerwonym tle) zbiera bursztyn, żeby „kupić” przychylność bogów i wypędzić wszystkich z doliny. W piątej misji gracz wybiera, czy oddać bursztyn przodkom, czy zatrzymać go dla wsi. To jest wątek „konsekwencji decyzji”.
 
 **Humor.** Słowiański absurd w małych scenach: krowa, która uparcie wraca do jednej kępy przy świętym dębie, Domowik obrażony o niedolane mleko (trzeba mu postawić miskę, co kosztuje mleko i jest zabawną mini-decyzją), zbóje kłócący się o to, czyja krowa jest „ładniejsza”.
 
-**Szkic pierwszych misji:**
+**Jak działa kampania [ZROBIONE w 0.16]:**
 
-1. **Łąka nad rzeką** (MVP): obroń stado, rozbij obóz zbójów za rzeką.
-2. **Leszy nie lubi siekier:** drwal musi oczyścić drogę przez puszczę, ale ścinanie przy świętym gaju budzi Leszego. Można go przebłagać (miód) albo walczyć.
-3. **Brody we mgle:** wrogie plemię odcina pastwiska po drugiej stronie rzeki; pierwszy sokół i mgła wojny.
-4. **Kurhan:** wybór między bursztynem a spokojem przodków; pierwszy bóg-patron.
-5. **Noc Kupały:** misja nocna, światło ognisk, rusałki neutralne lub wrogie zależnie od wcześniejszych wyborów.
+- Menu: Kampania · Scenariusze · Potyczka · Gra w sieci. Scenariusze to dotychczasowe 11 misji z niezmienionymi zasadami i trudnością.
+- Misja składa się z etapów. Etap ma cele, wypowiedź jednego z bohaterów i własne napady. Etap kończy się, gdy cele są osiągnięte albo gdy minie jego czas. Cel raz osiągnięty zostaje osiągnięty.
+- Opowiadają malowani bohaterowie z paczki Tomka: gęślarz (narrator), gospodyni, zielarka, łowca w wilczej skórze i konny z włócznią. Od piątej misji dochodzą wiedźma z mokradeł, Domowik i Dzierżykraj, wódz Dębowego Grodu.
+- Po zwycięstwie gracz wybiera do trzech osób. Zachowują imię, twarz, awans, przedmiot i zwierzę. Kto poległ, ten nie wraca, nawet jako nowy rekrut.
+- Przegraną misję zaczyna się od nowa z tymi samymi trzema osobami.
+- Kliknięcie celu przesuwa kamerę do miejsca, o które w nim chodzi. To samo miejsce ma bursztynowy krąg na małej mapie.
+
+**Co doszło w 0.17 [ZROBIONE]:**
+
+- **Jeńcy:** czekają, aż w pobliżu nie będzie strażnika. Kto do nich podejdzie, temu dołączają do drużyny.
+- **Miejsca do zdobycia i utrzymania:** krąg na ziemi zapełnia się, gdy stoją w nim nasi, a nie ma wroga. Zdobyte miejsce ma chorągiew, bramę, która się otwiera, albo ognisko.
+- **Wóz z bursztynem:** jedzie, gdy obok idą jego ludzie, staje, gdy zostaje sam, i zmienia właściciela, gdy ktoś stanie przy nim bez wroga w pobliżu.
+- **Zapasy na ucztę:** mleko i miód odkłada się naprawdę, znikają ze spiżarni.
+- **Wódz:** ma większy krąg i zawsze widoczny pasek życia, jego rany się nie goją, a pokonany poddaje się i zostaje żywy.
+- **Decyzja:** pytania nie da się pominąć. Odpowiedź zmienia misje 6, 7 i 8 oraz zakończenie.
+
+**Misje:**
+
+| Nr | Misja | Na czym polega | Co wychodzi na jaw | Stan |
+|---|---|---|---|---|
+| 1 | Łąka nad rzeką | nauka: czwarta krowa, droga, Zagroda, czworo łuczników, dwa napady | w worku zbója jest bursztyn z kurhanu, a na worku słońce | ZROBIONE |
+| 2 | Mleczna Dolina | pastuszek sprowadza do domu trzy z pięciu uprowadzonych krów, po drodze pierwszy miód i awans | zbóje liczą noce do napadu na Złote Łany | ZROBIONE |
+| 3 | Złote Łany | wieś na rozstaju: przygotowania do zmroku, potem pięć napadów z czterech stron do świtu | konny z Dębowego Grodu proponuje „spokój za bursztyn” | ZROBIONE |
+| 4 | Wilcze Jary | bez obory i chat: garstka ludzi i dwa wilki uwalnia ośmioro kopaczy w trzech miejscach, a potem pali obóz | zbóje rozkopali sześć kurhanów z siedmiu, a ślady wozów prowadzą do Dębowego Grodu | ZROBIONE |
+| 5 | Mokradła Welesa | wojsko z zielarką, odbicie wozu z bursztynem, przewiezienie go do siódmego kurhanu i obrona wzgórza | **wybór:** oddać bursztyn przodkom albo zatrzymać go dla wsi | ZROBIONE |
+| 6 | Przełęcz Peruna | zima: sześć wozów jedzie dwiema drogami, trzeba zatrzymać cztery | konny odchodzi od wodza i dołącza; ma na imię Ratibor | ZROBIONE |
+| 7 | Wyspa Kupały | odłożenie mleka i miodu na ucztę, zapalenie czterech ognisk i utrzymanie trzech | odpowiadają ogniska dziewięciu wsi, dolina przestaje płacić | ZROBIONE |
+| 8 | Dębowy Gród | wojsko, dwie z czterech bram, a na końcu wódz Dzierżykraj przy swoim dworze | wódz sam odnosi bursztyn do kurhanów, a Wędrowniczka się znajduje | ZROBIONE |
+
+**Co zmienia wybór z piątej misji:**
+
+| | Bursztyn oddany przodkom | Bursztyn zatrzymany |
+|---|---|---|
+| Misje 6–8 | ludzie z doliny przychodzą pomóc | większy zapas mleka i miodu na początku, ale więcej wrogów |
+| Opowieść | „przodkowie to pamiętają” | „kurhan trochę się gniewa, ale mu przejdzie” |
+
+Oba warianty kończą się dobrze. „Zatrzymany” jest trudniejszy i gra mówi o tym przy przycisku.
+
+**Starsze pomysły, z których można czerpać [PROPOZYCJA]:** Leszy, który nie lubi siekier i którego można przebłagać miodem; brody we mgle; kurhan z wyborem między bursztynem a spokojem przodków; rusałki w noc Kupały.
 
 ---
 
-## 17. Ograniczenia prototypu 0.13 (stan na dziś)
+## 17. Ograniczenia prototypu 0.17 (stan na dziś)
 
-- Nowego wyglądu Tomek jeszcze nie oceniał. Działał dotąd na jednym komputerze (RTX 4070).
+- Opowieść ma jedno rozwidlenie, a zakończenia różnią się jedną wypowiedzią. Misje 6–8 mają te same cele po obu decyzjach.
+- Trudność kampanii ustawiły testy i prosty gracz sterowany skryptem (`tests/sim/campaign_sim.gd`), a przyjął ją Tomek. Nikt poza nim jeszcze w nią nie grał.
+- Bohaterowie opowieści to obrazy i tekst, nie mają głosu. Po mapie chodzi tylko dwóch: Ratibor i wódz, w strojach zwykłego oszczepnika i tarczownika, bo osobnych rysunków do ruchu nie ma.
+- Wóz z bursztynem jest jednym obrazkiem: jego koła się nie kręcą i nikt go nie ciągnie.
+- Gra działała dotąd na jednym komputerze (RTX 4070 i Intel UHD). Na baterii wersja w przeglądarce jest dużo wolniejsza: 29 klatek na sekundę w pierwszej misji i 19 w menu zamiast około 80.
 - Noc jest tylko widokiem: nikt nie śpi i nikt nie widzi gorzej. Nie ma deszczu ani burz, a śnieg na dachach ma jedną grubość.
 - Ptaki, pszczoły i motyle są ozdobą i niczego nie robią.
 - Gra w sieci jest sprawdzona do trzech okien na jednym komputerze, a nie na dwóch prawdziwych komputerach. Przez internet zadziała tylko z przekierowanym portem 24690. Zapora Windows może zapytać o zgodę. Wszyscy muszą mieć tę samą wersję.
@@ -733,10 +771,10 @@ Wszystko w tej części to **[PROPOZYCJA]** do rozmowy.
 - Komputerowy gracz widzi przez mgłę, nie stawia palisad ani pułapek, nie burzy i nie przenosi domów.
 - Potyczki sprawdziły komputery grające ze sobą i losowe rozkazy, a nie ludzie. Nie wiadomo, czy „zwykły” jest dla człowieka zwykły.
 - Dźwięki i pieśni policzył program. Strojenie i głośność są zmierzone, ale nikt nie ocenił ich uchem.
-- Misje mają odkrytą mapę, mgła jest tylko w potyczkach i w sieci.
+- Kampania i scenariusze mają odkrytą mapę, mgła jest tylko w potyczkach i w sieci.
 
 - Drzew nie można ściąć, a skał usunąć. Mapy są nowym rysunkiem według planu obrazów Tomka, a nie samymi obrazami: zniknęło kilka szczegółów, na przykład wiatrak, latarnia i schody w klifach.
-- W misjach na każdej mapie jest jeden obóz zbójów i ten sam plan napadów.
+- W scenariuszach na każdej mapie jest jeden obóz zbójów i ten sam plan napadów.
 - Na wieżę nikt się nie wspina krok po kroku: osoba znika pod drabiną i pojawia się na górze. Mieści się tam jedna osoba, a drwal może stamtąd tylko patrzeć.
 - Nikt nie ma drabin ani taranów: zbóje i nasi biją w palisadę tym, co mają w rękach. Na mury i domy stworzone są tylko pioruny.
 - Zbóje nie naprawiają palisady i wież, a łucznika, który spadł z wieży, nikt nie zastępuje.
@@ -756,4 +794,4 @@ Wszystko w tej części to **[PROPOZYCJA]** do rozmowy.
 - Gotowych postaci jest 80, więc w długiej grze i w potyczkach imiona i twarze się powtarzają.
 - Zbóje nie mają strategii: napady idą do najbliższej krowy, a straż tylko broni obozu.
 - Nagłówki mają czcionkę Bona Nova, a przyciski i zwykły tekst domyślną czcionkę Godota.
-- **[USTALONE 2026-12-26]** Trudność misji z wersji 0.11 zostaje. W 0.12 sprawdzona od nowa symulacją (`tests/sim/balance_sim.gd`), bez testów z ludźmi: 4 gry na każdej z 11 map dla każdej strategii, razem 44. Gracz bierny przegrywa zawsze. Kto atakuje od razu drwalami i łucznikami, wygrywa 3 gry, z chatą wojów 31. Kto przygotuje się do 5. minuty albo zacznie od pastuszka, wygrywa 39–44. Skrypt nie układa dróg, nie stawia pułapek ani palisad, nie celuje piorunami i nie przywołuje dzikich zwierząt.
+- **[USTALONE 2026-12-26]** Trudność scenariuszy (dawnych misji) z wersji 0.11 zostaje. W 0.12 sprawdzona od nowa symulacją (`tests/sim/balance_sim.gd`), bez testów z ludźmi: 4 gry na każdej z 11 map dla każdej strategii, razem 44. Gracz bierny przegrywa zawsze. Kto atakuje od razu drwalami i łucznikami, wygrywa 3 gry, z chatą wojów 31. Kto przygotuje się do 5. minuty albo zacznie od pastuszka, wygrywa 39–44. Skrypt nie układa dróg, nie stawia pułapek ani palisad, nie celuje piorunami i nie przywołuje dzikich zwierząt.

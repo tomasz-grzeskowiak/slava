@@ -13,6 +13,12 @@ var map_path := ""
 var seed_value := 698
 var bandits := true  # in a skirmish the camp of the bandits may stay out
 var fog := false
+## In a mission of the campaign: which one, the people who come along (Campaign.remember), the
+## faces of everybody whom the player has met on the way and what they have decided there.
+var chapter := ""
+var party: Array = []
+var known: Array = []
+var choices: Array = []
 ## One entry for each village: "side", "level" (or PERSON), "team", "name", "start" (which place of
 ## the map), "peer" (whose keyboard, in a game over the network).
 var seats: Array[Dictionary] = []
@@ -51,8 +57,13 @@ func is_skirmish() -> bool:
 	return mode == Mode.SKIRMISH
 
 
+func is_campaign() -> bool:
+	return chapter != ""
+
+
 func to_data() -> Dictionary:
-	return {"mode": mode, "map": map_path, "seed": seed_value, "bandits": bandits, "fog": fog, "seats": seats.duplicate(true)}
+	return {"mode": mode, "map": map_path, "seed": seed_value, "bandits": bandits, "fog": fog, "seats": seats.duplicate(true),
+		"chapter": chapter, "party": party.duplicate(true), "known": known.duplicate(), "choices": choices.duplicate()}
 
 
 static func from_data(data: Dictionary) -> MatchSetup:
@@ -62,5 +73,9 @@ static func from_data(data: Dictionary) -> MatchSetup:
 	setup.seed_value = int(data["seed"])
 	setup.bandits = data["bandits"]
 	setup.fog = data["fog"]
+	setup.chapter = data.get("chapter", "")
+	setup.party = (data.get("party", []) as Array).duplicate(true)
+	setup.known = (data.get("known", []) as Array).duplicate()
+	setup.choices = (data.get("choices", []) as Array).duplicate()
 	setup.seats.assign((data["seats"] as Array).duplicate(true))
 	return setup

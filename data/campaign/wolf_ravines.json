@@ -1,0 +1,395 @@
+{
+ "map": "res://data/maps/map_08.json",
+ "brief_key": "C4_BRIEF",
+ "story": [
+  {
+   "who": "bard",
+   "key": "C4_STORY_1"
+  },
+  {
+   "who": "hunter",
+   "key": "C4_STORY_2"
+  }
+ ],
+ "camera": [
+  119,
+  171
+ ],
+ "start": {
+  "milk": -60,
+  "honey": 45
+ },
+ "raids": {
+  "first": 1000000,
+  "guards": 3,
+  "reinforce": 60
+ },
+ "without": [
+  "village",
+  "cows of others"
+ ],
+ "with": [
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 0,
+   "cell": [
+    121,
+    170
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 0,
+   "cell": [
+    122,
+    171
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 0,
+   "cell": [
+    120,
+    172
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 0,
+   "cell": [
+    122,
+    173
+   ]
+  },
+  {
+   "type": "companion",
+   "id": "wolf",
+   "owner": 0,
+   "cell": [
+    118,
+    173
+   ]
+  },
+  {
+   "type": "companion",
+   "id": "wolf",
+   "owner": 0,
+   "cell": [
+    119,
+    174
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    140,
+    146
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    143,
+    145
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    138,
+    141
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    104,
+    95
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    104,
+    97
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    122,
+    100
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    123,
+    102
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    126,
+    103
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    125,
+    101
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    63,
+    77
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    62,
+    73
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    64,
+    80
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    58,
+    80
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    63,
+    79
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    41,
+    100
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    36,
+    100
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    39,
+    100
+   ],
+   "ai": "guard"
+  }
+ ],
+ "captives": [
+  {
+   "id": "spring",
+   "cell": [
+    139,
+    143
+   ],
+   "people": [
+    "spearman",
+    "herbalist"
+   ],
+   "say": {
+    "who": "herbwoman",
+    "key": "C4_FREE_1"
+   }
+  },
+  {
+   "id": "ravine",
+   "cell": [
+    128,
+    102
+   ],
+   "people": [
+    "warrior",
+    "archer",
+    "woodcutter"
+   ],
+   "say": {
+    "who": "bard",
+    "key": "C4_FREE_2"
+   }
+  },
+  {
+   "id": "tower",
+   "cell": [
+    60,
+    78
+   ],
+   "people": [
+    "archer",
+    "spearman",
+    "warrior"
+   ],
+   "say": {
+    "who": "hunter",
+    "key": "C4_FREE_3"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "say": {
+    "who": "hunter",
+    "key": "C4_SAY_1"
+   },
+   "goals": [
+    {
+     "kind": "free",
+     "key": "C4_SPRING",
+     "tip": "C4_TIP_SPRING",
+     "count": 2,
+     "groups": [
+      "spring"
+     ]
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "herbwoman",
+    "key": "C4_SAY_2"
+   },
+   "goals": [
+    {
+     "kind": "free",
+     "key": "C4_RAVINE",
+     "tip": "C4_TIP_RAVINE",
+     "count": 3,
+     "groups": [
+      "ravine"
+     ]
+    },
+    {
+     "kind": "free",
+     "key": "C4_RUIN",
+     "tip": "C4_TIP_RUIN",
+     "count": 3,
+     "groups": [
+      "tower"
+     ]
+    }
+   ],
+   "more": {
+    "after": 50,
+    "every": 75,
+    "from": [
+     [
+      66,
+      66
+     ],
+     [
+      47,
+      101
+     ]
+    ],
+    "size": 2,
+    "key": "C4_PATROL"
+   }
+  },
+  {
+   "say": {
+    "who": "bard",
+    "key": "C4_SAY_3"
+   },
+   "goals": [
+    {
+     "kind": "raze",
+     "key": "C4_CAMP",
+     "tip": "C4_TIP_CAMP",
+     "id": "bandit_camp"
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "who": "herbwoman",
+   "key": "C4_END_1"
+  },
+  {
+   "who": "hunter",
+   "key": "C4_END_2"
+  },
+  {
+   "who": "bard",
+   "key": "C4_END_3"
+  }
+ ]
+}

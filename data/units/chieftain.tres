@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"chieftain"
+name_key = "UNIT_CHIEFTAIN"
+role_key = "ROLE_CHIEFTAIN"
+visual_ids = PackedStringArray("tarczownik_m")
+visual_genders = PackedStringArray("m")
+face_pool = "bandit"
+stature = 1.22
+yields = 0.2
+max_hp = 800
+speed = 1.9
+radius = 0.32
+sight = 7
+tier = 2
+damage = 20
+attack_range = 0.55
+attack_cooldown = 1.1
+attack_clips = PackedStringArray("Attack_Slash", "Attack_Diagonal", "Shield_Bash")
+bash_clip = "Shield_Bash"
+bash_time = 1.2
+sweep_clip = "Attack_Slash"
+sweep_targets = 2
+armour = 0.35
+flinch_clip = "Block"

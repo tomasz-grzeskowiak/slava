@@ -10,7 +10,7 @@ extends RefCounted
 const VERSION := 1
 const LISTS: Array[StringName] = [&"buildings", &"units", &"companions", &"items"]
 const SKIP: Array[StringName] = [&"world", &"_world", &"view", &"selected", &"marked", &"def", &"config", &"_stage", &"_base_offset", &"_floor", &"_pieces",
-	&"_flash", &"_death_time", &"_figure", &"_flying", &"_notes", &"_growing", &"_levels"]
+	&"_flash", &"_death_time", &"_figure", &"_flying", &"_notes", &"_growing", &"_levels", &"_tale", &"_sprite"]
 ## The variables of the world itself. The rest follows from the map and from what stands on it.
 const WORLD: Array[StringName] = [&"time", &"finished", &"teams", &"_grass_timer", &"_end_check", &"_song_check", &"_music", &"_storms", &"_searches", &"_last_uid", &"_met"]
 # Marks of what plain data cannot say.
@@ -60,7 +60,9 @@ func _take(world: World) -> Dictionary:
 		state[list] = world.get(list).filter(func(n): return not n.dead).map(_record)
 	state["arrows"] = world.arrows.filter(func(a): return World.alive(a.target) and not a.done).map(_fields)
 	state["traps"] = world.traps.map(_fields)
+	state["carts"] = world.carts.map(_fields)
 	state["bandits"] = _fields(world.enemy_ai)
+	state["quest"] = _fields(world.quest) if world.quest != null else {}
 	state["villages"] = world.villages.values().map(_fields)
 	state["objects"] = _objects
 	return state
@@ -156,7 +158,14 @@ func _restore(world: World, state: Dictionary) -> void:
 		trap.world = world
 		_fill(trap, fields)
 		world.put_trap(trap)
+	for fields: Dictionary in state.get("carts", []):  # older saves have none
+		var cart := Cart.new()
+		cart.world = world
+		_fill(cart, fields)
+		world.add_cart(cart)
 	_fill(world.enemy_ai, state["bandits"])
+	if world.quest != null:
+		_fill(world.quest, state["quest"])
 	_fill(world.grass, state["grass"])
 	world.grass.refresh_all()
 	for key: StringName in state["world"]:

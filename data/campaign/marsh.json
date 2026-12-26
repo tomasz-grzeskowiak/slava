@@ -1,0 +1,356 @@
+{
+ "map": "res://data/maps/map_03.json",
+ "brief_key": "C5_BRIEF",
+ "story": [
+  {
+   "who": "witch",
+   "key": "C5_STORY_1"
+  },
+  {
+   "who": "bard",
+   "key": "C5_STORY_2"
+  },
+  {
+   "who": "witch",
+   "key": "C5_STORY_3"
+  }
+ ],
+ "start": {
+  "milk": 90,
+  "honey": 20
+ },
+ "stands": "barn",
+ "raids": {
+  "first": 1000000,
+  "guards": 3,
+  "reinforce": 60
+ },
+ "with": [
+  {
+   "type": "building",
+   "id": "hunters_hut",
+   "cell": [
+    103,
+    149
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "warriors_hut",
+   "cell": [
+    104,
+    154
+   ],
+   "front": "FAR_LEFT",
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    98,
+    153
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 0,
+   "cell": [
+    103,
+    153
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 0,
+   "cell": [
+    101,
+    157
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    113,
+    109
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    108,
+    110
+   ],
+   "ai": "guard"
+  }
+ ],
+ "carts": [
+  {
+   "cell": [
+    72,
+    71
+   ],
+   "waits": true,
+   "size": 4,
+   "archers": 1,
+   "way": [
+    [
+     84,
+     87
+    ],
+    [
+     96,
+     107
+    ],
+    [
+     106,
+     123
+    ],
+    [
+     118,
+     113
+    ],
+    [
+     150,
+     107
+    ],
+    [
+     155,
+     100
+    ]
+   ],
+   "home": [
+    [
+     84,
+     87
+    ],
+    [
+     97,
+     108
+    ],
+    [
+     107,
+     113
+    ]
+   ]
+  }
+ ],
+ "places": {
+  "mound": {
+   "cell": [
+    112,
+    114
+   ],
+   "mark": [
+    111,
+    116
+   ],
+   "radius": 5.5,
+   "seconds": 4,
+   "stage": 2,
+   "key": "C5_MOUND",
+   "ours_key": "C5_MOUND_OURS",
+   "lost_key": "C5_MOUND_LOST"
+  }
+ },
+ "stages": [
+  {
+   "say": {
+    "who": "witch",
+    "key": "C5_SAY_1"
+   },
+   "goals": [
+    {
+     "kind": "fighters",
+     "key": "C5_ARMY",
+     "tip": "C5_TIP_ARMY",
+     "count": 8
+    },
+    {
+     "kind": "people",
+     "key": "C5_HERB",
+     "tip": "C5_TIP_HERB",
+     "ids": [
+      "herbalist",
+      "healer",
+      "witch"
+     ]
+    }
+   ],
+   "raids": [
+    {
+     "after": 70,
+     "from": [
+      108,
+      118
+     ],
+     "size": 2
+    },
+    {
+     "after": 130,
+     "from": [
+      95,
+      97
+     ],
+     "size": 3,
+     "archers": 1
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "witch",
+    "key": "C5_SAY_2"
+   },
+   "goals": [
+    {
+     "kind": "cart",
+     "key": "C5_CART",
+     "tip": "C5_TIP_CART"
+    }
+   ],
+   "more": {
+    "after": 10,
+    "every": 24,
+    "from": [
+     [
+      93,
+      62
+     ],
+     [
+      64,
+      97
+     ],
+     [
+      119,
+      104
+     ]
+    ],
+    "size": 3,
+    "to": "cart",
+    "key": "C5_AFTER_CART"
+   }
+  },
+  {
+   "say": {
+    "who": "bard",
+    "key": "C5_SAY_3"
+   },
+   "goals": [
+    {
+     "kind": "keep",
+     "key": "C5_KEEP",
+     "tip": "C5_TIP_KEEP",
+     "places": [
+      "mound"
+     ],
+     "of": 1,
+     "count": 75
+    }
+   ],
+   "raids": [
+    {
+     "after": 6,
+     "from": [
+      129,
+      111
+     ],
+     "size": 5,
+     "archers": 1,
+     "to": "mound",
+     "key": "C5_FROM_EAST"
+    },
+    {
+     "after": 28,
+     "from": [
+      95,
+      101
+     ],
+     "size": 6,
+     "archers": 1,
+     "to": "mound",
+     "key": "C5_FROM_NORTH"
+    },
+    {
+     "after": 52,
+     "from": [
+      129,
+      111
+     ],
+     "size": 7,
+     "archers": 2,
+     "to": "mound",
+     "key": "C5_FROM_EAST"
+    }
+   ],
+   "more": {
+    "after": 90,
+    "every": 35,
+    "from": [
+     [
+      95,
+      101
+     ],
+     [
+      129,
+      111
+     ]
+    ],
+    "size": 5,
+    "archers": 1,
+    "to": "mound",
+    "key": "C5_AGAIN"
+   }
+  }
+ ],
+ "ending": [
+  {
+   "who": "witch",
+   "key": "C5_END_1"
+  },
+  {
+   "who": "bard",
+   "key": "C5_END_2"
+  },
+  {
+   "who": "witch",
+   "key": "C5_ASK",
+   "choice": [
+    {
+     "id": "returned",
+     "key": "C5_GIVE",
+     "more": "C5_GIVE_MORE"
+    },
+    {
+     "id": "kept",
+     "key": "C5_TAKE",
+     "more": "C5_TAKE_MORE"
+    }
+   ]
+  },
+  {
+   "who": "witch",
+   "key": "C5_GIVEN",
+   "answer": "returned"
+  },
+  {
+   "who": "witch",
+   "key": "C5_TAKEN",
+   "answer": "kept"
+  },
+  {
+   "who": "hunter",
+   "key": "C5_END_3"
+  }
+ ]
+}

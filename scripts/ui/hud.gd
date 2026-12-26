@@ -7,6 +7,7 @@ extends CanvasLayer
 
 signal again_wanted  # the same map from the start
 signal maps_wanted   # back to the choice of maps
+signal mission_wanted(id: String)  # the next one of the campaign
 signal save_wanted
 signal load_wanted
 
@@ -21,6 +22,7 @@ const ROW_WIDTH := 720.0  # buttons that do not fit go to another row
 const BUILD_ORDER: Array[StringName] = [&"barn", &"apiary", &"woodcutters_hut", &"hunters_hut", &"warriors_hut", &"shrine", &"gate", &"watchtower"]
 const MAX_SPEED := 4
 const HINT_TIME := 60.0
+const SOON := 1800.0  # seconds; a raid that is farther away than this never comes
 const ALERT_GAP := 6.0  # seconds between two "under attack" messages
 
 var world: World
@@ -45,6 +47,9 @@ var _refresh := 0.0
 var _theme: Theme
 var _root: Control
 var _objective: Label
+var _goals: GoalList  # in a mission of the campaign
+var _speech: SpeechBox
+var _story: StoryScreen
 var _raid: Label
 var _herd: Label
 var _advice: Label
@@ -68,6 +73,9 @@ func bind(game_world: World, controller: SelectionController) -> void:
 	world.bank.changed.connect(func(_k, _v): _update_counters())
 	selection.selection_changed.connect(func(_s): _rebuild_actions(); _update_info())
 	world.message.connect(show_message)
+	if world.quest != null:
+		world.quest_changed.connect(_on_quest_changed)
+		world.told.connect(func(who, key): _speech.say(who, key))
 	if _net() != null:
 		_net().said.connect(show_message)
 	world.attacked.connect(_on_attacked)
@@ -178,6 +186,12 @@ func _build() -> void:
 	goal_box.add_child(_objective)
 	if world.setup.is_skirmish():
 		goal_box.add_child(_make_villages())
+	if world.quest != null:
+		_objective.visible = false
+		_goals = GoalList.new()
+		_goals.setup(world.quest)
+		_goals.place_wanted.connect(func(point): selection.camera.look_at_point(Iso.grid_to_world(point)))
+		goal_box.add_child(_goals)
 	_raid = Label.new()
 	_raid.add_theme_color_override("font_color", ALERT)
 	goal_box.add_child(_raid)
@@ -272,6 +286,9 @@ func _build() -> void:
 	_hint.position = Vector2(12, 76)  # under the resource bar, clear of the panels
 	_hint.visible = world.time < HINT_TIME
 	root.add_child(_hint)
+	_speech = SpeechBox.new()
+	_speech.position = Vector2(10, 108)
+	root.add_child(_speech)
 	_tempo = big_label("", 18, AMBER)
 	_tempo.position = Vector2(16, 106)
 	root.add_child(_tempo)
@@ -446,7 +463,12 @@ func _update_goal() -> void:
 	_update_villages()
 	var ai := world.enemy_ai
 	var parts: PackedStringArray = []
-	if ai.camp() != null:
+	var stage_left := world.quest.time_left() if world.quest != null else -1.0
+	if stage_left >= 0.0:
+		parts.append(tr(world.quest.current()["until_key"]) % [int(ceil(stage_left)) / 60, int(ceil(stage_left)) % 60])
+	if _goals != null:
+		_goals.refresh()
+	if ai.camp() != null and ai.time_to_raid < SOON:
 		var left := maxi(0, int(ceil(ai.time_to_raid)))
 		parts.append(tr("HUD_NEXT_RAID") % [left / 60, left % 60])
 	var raiders := ai.raiders_alive()
@@ -831,7 +853,7 @@ func _on_recruit(b: Building, unit_id: StringName) -> void:
 
 ## The game waits while the menu is open, unless others play too.
 func open_menu() -> void:
-	if _end != null or menu != null:
+	if _end != null or menu != null or _story != null:
 		return
 	_was_paused = world.paused
 	world.paused = _net() == null
@@ -854,17 +876,58 @@ func close_menu() -> void:
 	menu = null
 
 
+# --- the story of the campaign -----------------------------------------------------
+
+func _on_quest_changed() -> void:
+	_goals.rebuild()
+
+
+## The people of the story say what this mission is about; the village waits.
+func tell_beginning() -> void:
+	world.paused = true
+	_tell(world.quest.mission()["story"], tr("STORY_START"), func():
+		world.paused = false
+		say_again())
+
+
+## The words of this stage, for somebody who has just come to the screen.
+func say_again() -> void:
+	var words: Dictionary = world.quest.current().get("say", {})
+	if not words.is_empty():
+		_speech.say(words["who"], words["key"])
+
+
+func _tell(pages: Array, last_word: String, after: Callable) -> void:
+	_story = StoryScreen.open(pages, tr(world.map.title_key), last_word)
+	_story.chosen.connect(func(answer): Campaign.choose(world.quest.id, answer))
+	_story.finished.connect(func():
+		_story.queue_free()
+		_story = null
+		after.call())
+	_root.add_child(_story)
+
+
 # --- end of the game --------------------------------------------------------------
 
-func _on_game_over(_victory: bool) -> void:
+func _on_game_over(victory: bool) -> void:
 	selection.cancel_placement()
 	if menu != null:
 		close_menu()
 	_paused.visible = false
+	_speech.visible = false
+	if victory and world.quest != null:
+		Campaign.finish(world.quest.id, Campaign.candidates(world).slice(0, Campaign.PARTY).map(Campaign.remember), Campaign.met(world))
+		_tell(world.quest.mission()["ending"], tr("STORY_NEXT"), _show_end)
+	else:
+		_show_end()
+
+
+func _show_end() -> void:
 	_end = EndScreen.new()
 	_end.setup(world, _net() == null)
 	_end.again_wanted.connect(func(): again_wanted.emit())
 	_end.maps_wanted.connect(func(): maps_wanted.emit())
+	_end.mission_wanted.connect(func(id): mission_wanted.emit(id))
 	_root.add_child(_end)
 
 

@@ -1,4 +1,18 @@
 {
+ "amber_cart": {
+  "anchor": [
+   235,
+   271
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/amber_cart.png",
+  "scale": 0.44,
+  "source": "SLAVA-Zabudowa/Otoczenie/woz_bursztynu.png (cut out of its tuft of grass)",
+  "source_sha256": "668d5af92dcb085332c8c50cc41fa8d644d711b4354e2241b497e7be627e0c49"
+ },
  "apiary": {
   "anchor": [
    191,

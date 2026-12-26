@@ -32,6 +32,8 @@ static var held := -1.0  # an hour from the command line, for pictures
 func setup(game_world: World) -> void:
 	world = game_world
 	_fixed = String(world.terrain.look["sky"])
+	if world.quest != null:
+		lead = world.quest.first_hour() - START
 	_process(0.0)
 
 

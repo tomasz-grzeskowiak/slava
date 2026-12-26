@@ -43,6 +43,7 @@ QUALITY = {  # folder of pictures -> how much of them is kept, 1 = all that WebP
     "assets/people": 0.88,
     "assets/world": 0.9,
     "assets/portraits": 0.9,
+    "assets/heroes": 0.9,
     "assets/maps": 0.85,
 }
 AT_ONCE = {"cow", "brzoza", "wstazka"}  # the cows behind the first screen; the page fetches the others later

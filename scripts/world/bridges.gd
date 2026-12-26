@@ -2,6 +2,9 @@ class_name Bridges
 extends Node2D
 ## Wooden bridges over the cells where a road crosses water. Cells that touch make one bridge.
 ## It follows them from one bank to the other, so a long one over a swamp may bend.
+## A bridge is cut into short parts, each with all its triangles in one array: the engine leaves out
+## the parts that nobody sees and draws the others with one command each. As lines and polygons the
+## bridges of the marshes were 2800 commands in every frame, which a browser needs 40 ms for.
 
 const DECK := Color("b98a58")
 const LIGHT := Color("d2a672")
@@ -10,9 +13,43 @@ const INK := Color("2f211d")
 const WIDE := 0.62  # half the width of a deck in cells
 const RAIL := 17.0  # height of the rail in pixels
 const PLANK := 0.2  # cells
+const PART := 20      # planks in one part
+const FEATHER := 1.25  # pixels over which an edge fades out
 const AROUND := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 var _map: MapData
+
+
+## Triangles that are drawn together, one over the other in the order in which they came.
+class Part:
+	extends Node2D
+	var points := PackedVector2Array()
+	var colours := PackedColorArray()
+	var corners := PackedInt32Array()
+
+	func _draw() -> void:
+		if not corners.is_empty():
+			RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), corners, points, colours)
+
+	func quad(a: Vector2, b: Vector2, c: Vector2, d: Vector2, near: Color, far: Color) -> void:
+		var first := points.size()
+		points.append_array([a, b, c, d])
+		colours.append_array([near, near, far, far])
+		corners.append_array([first, first + 1, first + 2, first, first + 2, first + 3])
+
+	## A piece of a line with soft edges, from one point of it to another.
+	func stroke(line: PackedVector2Array, from: int, to: int, colour: Color, width: float) -> void:
+		var clear := Color(colour, 0.0)
+		for i in range(from, to):
+			var a := _across(line, i)
+			var b := _across(line, i + 1)
+			var half := width * 0.5
+			quad(line[i] - a * half, line[i + 1] - b * half, line[i + 1] + b * half, line[i] + a * half, colour, colour)
+			for side: float in [-1.0, 1.0]:
+				quad(line[i] + a * half * side, line[i + 1] + b * half * side, line[i + 1] + b * (half + FEATHER) * side, line[i] + a * (half + FEATHER) * side, colour, clear)
+
+	func _across(line: PackedVector2Array, i: int) -> Vector2:
+		return (line[mini(i + 1, line.size() - 1)] - line[maxi(i - 1, 0)]).normalized().orthogonal()
 
 
 func _init(map: MapData) -> void:
@@ -23,7 +60,7 @@ func _is_bridge(c: Vector2i) -> bool:
 	return _map.in_bounds(c) and _map.terrain_at(c) == MapData.Terrain.BRIDGE
 
 
-func _draw() -> void:
+func _ready() -> void:
 	var seen := {}
 	for i in _map.terrain.size():
 		var c := Vector2i(i % _map.width, i / _map.width)
@@ -102,21 +139,37 @@ func _deck(line: PackedVector2Array) -> void:
 		right.append(Iso.grid_to_world(at + side) - arch)
 	# The side that can be seen is the one lower on the screen.
 	var near := left if left[steps / 2].y > right[steps / 2].y else right
-	draw_polyline(Transform2D(0.0, Vector2(0.0, 5.0)) * near, INK, 11.0, true)
-	draw_polyline(Transform2D(0.0, Vector2(0.0, 4.0)) * near, DARK, 8.0, true)
-	for i in steps:
-		var plank := PackedVector2Array([left[i], left[i + 1], right[i + 1], right[i]])
-		draw_colored_polygon(plank, LIGHT if absi(i * 7919 + int(line[0].x)) % 3 == 0 else DECK)
-		draw_line(plank[1], plank[2], Color(INK, 0.75), 1.4, true)
-	for side: PackedVector2Array in ([left, right] if near == right else [right, left]):
-		draw_polyline(side, INK, 1.6, true)
-		for i in range(0, steps + 1, 4):
-			var post := side[mini(i, steps)]
-			draw_line(post, post - Vector2(0.0, RAIL + 4.0), INK, 7.4, true)
-			draw_line(post - Vector2(0.0, 1.0), post - Vector2(0.0, RAIL + 2.6), DECK, 4.4, true)
+	var far := right if near == left else left
+	for from in range(0, steps, PART):
+		var to := mini(from + PART, steps)
+		var part := _part()
+		part.stroke(Transform2D(0.0, Vector2(0.0, 5.0)) * near, from, to, INK, 11.0)
+		part.stroke(Transform2D(0.0, Vector2(0.0, 4.0)) * near, from, to, DARK, 8.0)
+		for i in range(from, to):
+			var wood := LIGHT if absi(i * 7919 + int(line[0].x)) % 3 == 0 else DECK
+			part.quad(left[i], left[i + 1], right[i + 1], right[i], wood, wood)
+			part.stroke(PackedVector2Array([left[i + 1], right[i + 1]]), 0, 1, Color(INK, 0.75), 1.4)
+	for side: PackedVector2Array in [far, near]:  # over all the planks, the nearer rail last
+		for from in range(0, steps, PART):
+			var to := mini(from + PART, steps)
+			var posts := _part()
+			posts.stroke(side, from, to, INK, 1.6)
+			for i in range(from, to + int(to == steps), 4):
+				var post := side[i]
+				posts.stroke(PackedVector2Array([post, post - Vector2(0.0, RAIL + 4.0)]), 0, 1, INK, 7.4)
+				posts.stroke(PackedVector2Array([post - Vector2(0.0, 1.0), post - Vector2(0.0, RAIL + 2.6)]), 0, 1, DECK, 4.4)
 		var rail := Transform2D(0.0, Vector2(0.0, -RAIL)) * side
-		draw_polyline(rail, INK, 6.4, true)
-		draw_polyline(rail, LIGHT, 3.4, true)
+		for from in range(0, steps, PART):  # over the posts of its neighbours, too
+			var to := mini(from + PART, steps)
+			var part := _part()
+			part.stroke(rail, from, to, INK, 6.4)
+			part.stroke(rail, from, to, LIGHT, 3.4)
+
+
+func _part() -> Part:
+	var part := Part.new()
+	add_child(part)
+	return part
 
 
 func _along(line: PackedVector2Array, far: float) -> Vector2:

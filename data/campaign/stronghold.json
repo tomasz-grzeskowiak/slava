@@ -1,0 +1,1012 @@
+{
+ "map": "res://data/maps/map_05.json",
+ "brief_key": "C8_BRIEF",
+ "story": [
+  {
+   "who": "bard",
+   "key": "C8_STORY_1"
+  },
+  {
+   "who": "rider",
+   "key": "C8_STORY_2"
+  },
+  {
+   "who": "witch",
+   "key": "C8_STORY_GIVEN",
+   "if": "returned"
+  },
+  {
+   "who": "domowik",
+   "key": "C8_STORY_TAKEN",
+   "if": "kept"
+  }
+ ],
+ "start": {
+  "milk": 140,
+  "honey": 40
+ },
+ "gifts": [
+  {
+   "if": "kept",
+   "kind": "milk",
+   "count": 120
+  },
+  {
+   "if": "kept",
+   "kind": "honey",
+   "count": 50
+  }
+ ],
+ "stands": "barn",
+ "raids": {
+  "first": 1000000
+ },
+ "without": [
+  "bandits"
+ ],
+ "with": [
+  {
+   "type": "building",
+   "id": "hunters_hut",
+   "cell": [
+    115,
+    177
+   ],
+   "front": "LEFT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "warriors_hut",
+   "cell": [
+    118,
+    180
+   ],
+   "front": "FAR_LEFT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "apiary",
+   "cell": [
+    106,
+    183
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    121,
+    188
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 0,
+   "cell": [
+    116,
+    181
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 0,
+   "cell": [
+    118,
+    184
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 0,
+   "cell": [
+    117,
+    183
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    78,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    79,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "gate",
+   "cell": [
+    80,
+    81
+   ],
+   "front": "LEFT",
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    83,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    84,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "watchtower",
+   "cell": [
+    87,
+    83
+   ],
+   "front": "RIGHT",
+   "owner": 1
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    87,
+    83
+   ],
+   "ai": "tower",
+   "tower": [
+    87,
+    83
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    82,
+    85
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    84,
+    86
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 1,
+   "cell": [
+    85,
+    88
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    83,
+    87
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "swordsman",
+   "owner": 1,
+   "cell": [
+    86,
+    86
+   ],
+   "ai": "guard"
+  },
+  {
+   "if": "kept",
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    84,
+    89
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    82,
+    131
+   ]
+  },
+  {
+   "type": "building",
+   "id": "gate",
+   "cell": [
+    82,
+    132
+   ],
+   "front": "RIGHT",
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    82,
+    135
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    82,
+    136
+   ]
+  },
+  {
+   "type": "building",
+   "id": "watchtower",
+   "cell": [
+    83,
+    129
+   ],
+   "front": "RIGHT",
+   "owner": 1
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    83,
+    129
+   ],
+   "ai": "tower",
+   "tower": [
+    83,
+    129
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    86,
+    130
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    87,
+    129
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 1,
+   "cell": [
+    88,
+    128
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    87,
+    131
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    89,
+    130
+   ],
+   "ai": "guard"
+  },
+  {
+   "if": "kept",
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    90,
+    128
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    126,
+    130
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    127,
+    130
+   ]
+  },
+  {
+   "type": "building",
+   "id": "gate",
+   "cell": [
+    128,
+    130
+   ],
+   "front": "LEFT",
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    131,
+    130
+   ]
+  },
+  {
+   "type": "building",
+   "id": "watchtower",
+   "cell": [
+    123,
+    127
+   ],
+   "front": "RIGHT",
+   "owner": 1
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    123,
+    127
+   ],
+   "ai": "tower",
+   "tower": [
+    123,
+    127
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    127,
+    126
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    125,
+    125
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 1,
+   "cell": [
+    124,
+    124
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "swordsman",
+   "owner": 1,
+   "cell": [
+    126,
+    124
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    129,
+    126
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 1,
+   "cell": [
+    123,
+    122
+   ],
+   "ai": "guard"
+  },
+  {
+   "if": "kept",
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    128,
+    124
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    128,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    129,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    130,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    131,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "gate",
+   "cell": [
+    132,
+    81
+   ],
+   "front": "LEFT",
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "owner": 1,
+   "cell": [
+    135,
+    81
+   ]
+  },
+  {
+   "type": "building",
+   "id": "watchtower",
+   "cell": [
+    129,
+    84
+   ],
+   "front": "RIGHT",
+   "owner": 1
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    129,
+    84
+   ],
+   "ai": "tower",
+   "tower": [
+    129,
+    84
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    131,
+    86
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    129,
+    87
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 1,
+   "cell": [
+    128,
+    88
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "warrior",
+   "owner": 1,
+   "cell": [
+    131,
+    88
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "shieldbearer",
+   "owner": 1,
+   "cell": [
+    130,
+    90
+   ],
+   "ai": "guard"
+  },
+  {
+   "if": "kept",
+   "type": "unit",
+   "id": "spearman",
+   "owner": 1,
+   "cell": [
+    128,
+    90
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "chieftain",
+   "owner": 1,
+   "cell": [
+    94,
+    106
+   ],
+   "ai": "guard",
+   "name": "CHIEF_NAME"
+  },
+  {
+   "type": "unit",
+   "id": "swordsman",
+   "owner": 1,
+   "cell": [
+    92,
+    107
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "shieldbearer",
+   "owner": 1,
+   "cell": [
+    95,
+    108
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "guard",
+   "owner": 1,
+   "cell": [
+    97,
+    106
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "marksman",
+   "owner": 1,
+   "cell": [
+    91,
+    106
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "marksman",
+   "owner": 1,
+   "cell": [
+    98,
+    104
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": -1,
+   "cell": [
+    89,
+    107
+   ],
+   "name": "COW_RAMBLER"
+  }
+ ],
+ "places": {
+  "gate_n": {
+   "cell": [
+    81,
+    82
+   ],
+   "radius": 5.0,
+   "seconds": 5,
+   "stage": 1,
+   "keeps": true,
+   "gate": true,
+   "key": "C8_NORTH",
+   "ours_key": "C8_GATE_OURS"
+  },
+  "gate_w": {
+   "cell": [
+    83,
+    133
+   ],
+   "radius": 5.0,
+   "seconds": 5,
+   "stage": 1,
+   "keeps": true,
+   "gate": true,
+   "key": "C8_WEST",
+   "ours_key": "C8_GATE_OURS"
+  },
+  "gate_s": {
+   "cell": [
+    129,
+    129
+   ],
+   "radius": 5.0,
+   "seconds": 5,
+   "stage": 1,
+   "keeps": true,
+   "gate": true,
+   "key": "C8_SOUTH",
+   "ours_key": "C8_GATE_OURS"
+  },
+  "gate_e": {
+   "cell": [
+    133,
+    82
+   ],
+   "radius": 5.0,
+   "seconds": 5,
+   "stage": 1,
+   "keeps": true,
+   "gate": true,
+   "key": "C8_EAST",
+   "ours_key": "C8_GATE_OURS"
+  },
+  "yard": {
+   "cell": [
+    94,
+    107
+   ],
+   "radius": 4,
+   "seconds": 1,
+   "stage": 99,
+   "key": "C8_CHIEF"
+  }
+ },
+ "stages": [
+  {
+   "say": {
+    "who": "bard",
+    "key": "C8_SAY_1"
+   },
+   "goals": [
+    {
+     "kind": "fighters",
+     "key": "C8_ARMY",
+     "tip": "C8_TIP_ARMY",
+     "count": 14
+    },
+    {
+     "kind": "promoted",
+     "key": "C8_BEST",
+     "tip": "C8_TIP_BEST",
+     "count": 4
+    }
+   ],
+   "raids": [
+    {
+     "after": 60,
+     "from": [
+      130,
+      134
+     ],
+     "people": [
+      "warrior",
+      "archer",
+      "spearman"
+     ],
+     "key": "C8_COMING"
+    },
+    {
+     "after": 125,
+     "from": [
+      130,
+      134
+     ],
+     "people": [
+      "warrior",
+      "warrior",
+      "archer",
+      "spearman",
+      "spearman"
+     ],
+     "key": "C8_COMING"
+    },
+    {
+     "after": 190,
+     "from": [
+      78,
+      134
+     ],
+     "people": [
+      "swordsman",
+      "warrior",
+      "archer",
+      "archer",
+      "spearman",
+      "spearman"
+     ],
+     "burn": true,
+     "key": "C8_COMING_WEST"
+    }
+   ],
+   "more": {
+    "after": 260,
+    "every": 80,
+    "from": [
+     [
+      130,
+      134
+     ],
+     [
+      78,
+      134
+     ]
+    ],
+    "people": [
+     "warrior",
+     "warrior",
+     "archer",
+     "spearman",
+     "spearman"
+    ],
+    "key": "C8_COMING"
+   }
+  },
+  {
+   "say": {
+    "who": "rider",
+    "key": "C8_SAY_2"
+   },
+   "arrive": [
+    {
+     "id": "javelineer",
+     "cell": [
+      121,
+      176
+     ],
+     "name": "HERO_RIDER_NAME",
+     "in_story": true
+    },
+    {
+     "id": "spearman",
+     "count": 2,
+     "cell": [
+      122,
+      177
+     ]
+    },
+    {
+     "if": "returned",
+     "id": "swordsman",
+     "count": 2,
+     "cell": [
+      123,
+      176
+     ]
+    },
+    {
+     "if": "returned",
+     "id": "marksman",
+     "count": 2,
+     "cell": [
+      123,
+      178
+     ]
+    }
+   ],
+   "goals": [
+    {
+     "kind": "take",
+     "key": "C8_GATES",
+     "tip": "C8_TIP_GATES",
+     "places": [
+      "gate_s",
+      "gate_w",
+      "gate_e",
+      "gate_n"
+     ],
+     "count": 2
+    }
+   ],
+   "raids": [
+    {
+     "after": 70,
+     "from": [
+      78,
+      134
+     ],
+     "people": [
+      "warrior",
+      "spearman"
+     ],
+     "key": "C8_COMING"
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "chief",
+    "key": "C8_SAY_3"
+   },
+   "goals": [
+    {
+     "kind": "beat",
+     "key": "C8_CHIEF",
+     "tip": "C8_TIP_CHIEF",
+     "id": "chieftain"
+    }
+   ],
+   "raids": [
+    {
+     "after": 14,
+     "from": [
+      104,
+      93
+     ],
+     "people": [
+      "spearman",
+      "warrior",
+      "archer"
+     ],
+     "to": "yard",
+     "key": "C8_HELP"
+    },
+    {
+     "after": 45,
+     "from": [
+      106,
+      107
+     ],
+     "people": [
+      "warrior"
+     ],
+     "to": "yard",
+     "if": "kept",
+     "key": "C8_HELP"
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "who": "chief",
+   "key": "C8_END_1"
+  },
+  {
+   "who": "bard",
+   "key": "C8_END_2"
+  },
+  {
+   "who": "housewife",
+   "key": "C8_END_3"
+  },
+  {
+   "who": "witch",
+   "key": "C8_END_GIVEN",
+   "if": "returned"
+  },
+  {
+   "who": "witch",
+   "key": "C8_END_TAKEN",
+   "if": "kept"
+  },
+  {
+   "who": "rider",
+   "key": "C8_END_4"
+  },
+  {
+   "who": "bard",
+   "key": "C8_END_5"
+  }
+ ]
+}

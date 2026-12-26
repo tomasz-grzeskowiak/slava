@@ -5,13 +5,14 @@ The economy runs on milk: cows walk out to graze, come back to the barn and give
 
 SLAVA is strongly inspired by *Polanie* and *Polanie II*, two Polish strategy games in which milk pays for the army. The code, the maps and the pictures are its own.
 
-**[Play it in the browser](https://tomasz-grzeskowiak.github.io/slava/)** (52 MB, a computer with a mouse and a keyboard, nothing to install)
+**[Play it in the browser](https://tomasz-grzeskowiak.github.io/slava/)** (53 MB, a computer with a mouse and a keyboard, nothing to install)
 
 **Author:** Tomasz Grześkowiak, with AI-assisted coding · [Portfolio](https://tomasz-grzeskowiak.github.io/) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)
 
-**Status:** prototype 0.15.0, for the computer and as a [web page](#play-in-the-browser). There are three ways to play:
+**Status:** prototype 0.17.0, for the computer and as a [web page](#play-in-the-browser). There are four ways to play:
 
-- **Missions:** eleven maps where bandits raid your village and you win by storming their fortified camp.
+- **Campaign:** *The Valley of Seven Meadows*. Eight missions, each with its own goals, told by painted heroes. After a victory you choose three people who go on to the next village, and one decision in the middle changes the missions after it.
+- **Scenarios:** eleven maps where bandits raid your village and you win by storming their fortified camp.
 - **Skirmish:** up to three computer villages on the same map. They keep cows and bees, lay roads, build houses, promote people and go to war by the same rules and at the same prices as you.
 - **Network game:** up to four people in one local network, together or against each other, with computers on the free places.
 
@@ -23,14 +24,20 @@ The herd makes milk, bees make honey, woodcutters lay roads and build, and peopl
 
 - **Computer opponents** keep cows, lay roads, build, promote people and go to war by the same rules and at the same prices as a person ([`village_mind.gd`](scripts/world/village_mind.gd)).
 - **Network game without a game server:** every computer counts the whole game and only orders travel. Once a second the computers compare a fingerprint of their worlds, and one that is out of step is repaired from a snapshot ([`net_game.gd`](scripts/net/net_game.gd)).
-- **From the desktop to a web page:** measuring showed that one question of the engine to the graphics card took 9.5 of the 11.8 ms of work in every frame, and that two programs which the game never uses took 1.8 seconds at the start. Both are gone, and a mission runs at 77 to 84 frames a second on the built-in graphics of a laptop ([how](#play-in-the-browser)).
-- **297 automated tests** play the game without a window: walking, milk and honey, fights, saves, the network game. One of them plays the same war with and without decorations and compares the results.
+- **From the desktop to a web page:** measuring showed that one question of the engine to the graphics card took 9.5 of the 11.8 ms of work in every frame, and that two programs which the game never uses took 1.8 seconds at the start. Both are gone. Missions run at 48 to 84 frames a second on the built-in graphics of a laptop, depending on the map ([how](#play-in-the-browser)). The same measuring found that the bridges of one map were 2,800 drawing commands in every frame: now they are a few dozen, and that map went from 20 to 51 frames a second.
+- **333 automated tests** play the game without a window: walking, milk and honey, fights, the campaign, saves, the network game. One of them plays the same war with and without decorations and compares the results.
 - **Python tools** turn the painted originals into game pictures, draw the ten large maps, compute the sounds and build the web version ([`tools/`](tools)).
-- **107 decisions** are written down with their reasons and their price, in Polish ([`DECISIONS.md`](docs/DECISIONS.md)).
+- **117 decisions** are written down with their reasons and their price, in Polish ([`DECISIONS.md`](docs/DECISIONS.md)).
 
 Made with Godot 4.8, GDScript, shaders, Python and JavaScript.
 
 ## Pictures
+
+![The gusli player begins the story of the second mission](docs/screenshots/53-story.jpg)
+
+![Night on Golden Fields, the third mission: the army meets a raid by the barn, two minutes before dawn](docs/screenshots/54-night-raid.jpg)
+
+![After a victory: who goes on to the next mission?](docs/screenshots/55-who-goes.jpg)
 
 ![Nine lands: a valley with a river, an autumn coast, a marsh at dusk, a snowy pass, a lake, golden fields, a red canyon, a grove in blossom and a midsummer night](docs/screenshots/50-lands.jpg)
 
@@ -56,7 +63,17 @@ In the war pictures computers play all villages, also the yellow one.
 
 ![A village behind a palisade with two gates and a watchtower; four bandits are breaking through](docs/screenshots/17-fort.jpg)
 
-![The menu: ten maps, from a milk valley to a midsummer night island](docs/screenshots/18-maps.jpg)
+![The campaign: eight missions and the three people who have come to the end](docs/screenshots/52-campaign.jpg)
+
+![Perun's Pass: a cart of amber with its guards rolls down a snowy road, and the house spirit gives advice](docs/screenshots/56-cart.jpg)
+
+![Oak Stronghold: an army waits in front of a gate with a tower, and the way is taken by standing there](docs/screenshots/59-stronghold.jpg)
+
+![The witch asks what to do with the amber: give it back to the ancestors or keep it for the village](docs/screenshots/57-choice.jpg)
+
+![Kupala's Island in the evening: people guard a bonfire inside its ring](docs/screenshots/58-bonfires.jpg)
+
+![The scenarios: ten maps, from a milk valley to a midsummer night island](docs/screenshots/18-maps.jpg)
 
 ![A shepherd calls a wild cow into the herd; warriors with swords, spears and shields hold a line; a wolf and a dog attack bandits](docs/screenshots/village.gif)
 
@@ -76,7 +93,7 @@ In the war pictures computers play all villages, also the yellow one.
 
 ## How to play
 
-Choose **Missions** and a map in the menu. **Meadow by the river** is the smallest one, good for the first try. The line of advice in the corner says what the village lacks most, and **F1** shows all keys.
+Choose **Campaign** in the menu: its first mission teaches the game step by step. The goals stand in the corner with a line of advice for the next one, and **F1** shows all keys. When you know the game, **Scenarios** offers eleven maps to choose from.
 
 1. Your cows graze and bring milk to the barn on their own. Milk pays for buildings and recruits.
 2. Double-click a woodcutter to select all of that trade on the screen, press a **Build** button in the bottom panel and click a free plot. The woodcutters walk over and build it; they repair damaged buildings nearby by themselves, and a right click sends them to one farther away.
@@ -90,10 +107,13 @@ Choose **Missions** and a map in the menu. **Meadow by the river** is the smalle
 6. Buy a **falcon**, a **wolf** or a **sheepdog** in the homestead for milk. It waits by the door; select a person and right-click the animal, and it stays with them. **Leave here** in the panel puts it down for somebody else. An archer who stands nearby with nothing to do takes a free falcon or wolf without being told, and a shepherd takes a dog.
    **Artefacts** lie on every map in a golden light. Whoever can use one picks it up when they are near and have nothing better; a right click sends somebody to one farther away.
 7. A hunter can lay three traps: press **Set traps** and click the ground. A good place is on the road from the bandit camp or behind a bridge.
-8. Every 100 seconds, starting at 2:30, the bandits raid. They go for the cows first. Villagers with no order fight enemies in sight by themselves; a hurt cow runs to the barn.
+8. In a scenario the bandits raid every 100 seconds, starting at 2:30; in the campaign every mission has its own raids. They go for the cows first. Villagers with no order fight enemies in sight by themselves; a hurt cow runs to the barn.
 9. To attack, right-click an enemy or the bandit camp, or press **Attack** (**F**) and left-click the target. A red mark shows whom your people are attacking. The camp has a palisade with gates, two watchtowers with archers and three guards, and it calls new ones. Your people break a way through by themselves, and those who walk faster wait for the others, so one order is enough. But go with at least eight promoted people, or with a dozen others.
    People who rest get well slowly, and a herbalist heals them much faster.
-10. You win a mission when the camp burns. You lose when no cow or villager is left.
+10. You win a scenario when the camp burns. You lose when no cow or villager is left.
+
+**Campaign:** a mission is won when its goals are reached, not when the camp burns. The heroes tell what happens in a corner of the screen; a click sends them away. After a victory choose up to three people: they keep their name, face, promotion, artefact and animal, and stand in your next village from the start. Whoever falls does not come back. A mission can be played again at any time from the campaign page.
+Some goals wait somewhere on the map: click the goal and the camera goes there, and the small map shows the place with an amber ring. **To take a place**, stand in its ring until it fills, with no enemy inside. **A cart** rolls while its people walk beside it, stops when it is alone, and belongs to whoever stands next to it without an enemy nearby. **Captives** join you when their guards are gone and you come close.
 
 **Skirmish:** pick one to three opponents, give each a level (easy, normal, hard) and say whether they play alone, with you or with each other. Bandits and fog of war can be switched on or off. A village falls when it loses its last house, and the last team standing wins. To send an army, select it, press **F** and click the ground near the enemy: people walk together, fight whoever they meet and burn the houses they reach.
 
@@ -116,7 +136,29 @@ The barn holds only cows. A promotion never makes anything worse: a test compare
 
 ## What works
 
-New since 0.12: the picture and the browser version. The rules, the prices and the difficulty are those of 0.12, but two faults were mended. On Dragon Lake the middle of the first village was a gap between the barn and the well where nobody could walk, so a computer that played there could not call people home. And after a won skirmish the counters of cows and people broke.
+New in 0.16 and 0.17, the campaign:
+
+- **Eight missions, eight ways to win:**
+
+| | Mission | What it asks for |
+|---|---|---|
+| 1 | Meadow by the river | learn to lead a village, from the fourth cow to the second raid |
+| 2 | Milk Valley | a shepherd brings home at least three of five stolen cows, which all have a name and somebody who missed them |
+| 3 | Golden Fields | a village at a crossroads: time until dusk to prepare, then five raids from four sides until dawn |
+| 4 | Wolf Ravines | no village at all: a handful of people and two wolves free eight captives and burn a camp |
+| 5 | Veles' Marshes | take a cart of amber, lead it to the seventh barrow, hold the hill, and then decide what to do with the amber |
+| 6 | Perun's Pass | six carts go down two winter roads, and at least four have to be stopped |
+| 7 | Kupala's Island | put milk and honey aside for a feast, light four bonfires and keep three of them burning |
+| 8 | Oak Stronghold | an army, two of four gates, and the chief himself |
+
+- **A decision with a price:** whoever gives the amber back gets help from the valley in the last three missions. Whoever keeps it begins them with more milk and honey, and with more enemies. The question cannot be skipped, and the ending remembers the answer.
+- **A chief who can be beaten in parts:** he stuns with his shield and has far more health than anybody else, but his wounds do not heal, so a storm that failed was not for nothing. He gives up and lives.
+- **Goals in stages:** the panel in the corner lists the goals of the present stage, how much is done, and the time until dusk, dawn or the next raid. The advice below follows the goals.
+- **Told by eight painted heroes** with stories before and after a mission and a few sentences in the middle of it, in Polish and in English.
+- **People who go on:** see above. The game remembers the campaign when it is closed, and a mission can be saved and loaded in the middle like any other game.
+- **Missions are data:** the story, goals, raids, carts and people of a mission are one file in [`data/campaign/`](data/campaign), without code.
+
+New since 0.12: the picture and the browser version. The rules, the prices and the difficulty of the scenarios are those of 0.12, but two faults were mended. On Dragon Lake the middle of the first village was a gap between the barn and the well where nobody could walk, so a computer that played there could not call people home. And after a won skirmish the counters of cows and people broke.
 
 - **Day and night:** a day lasts ten minutes. The light turns from white to gold, shadows get long, and at night lamps shine in the windows and doors. Nobody sees less at night, and the hours can be switched off. Veles' Marshes and Kupala's Island keep their evening.
 - **A living land:** gusts of wind run over the grass and the trees, clouds cast shadows, and every season has something in the air: seeds, autumn leaves, petals or snow. Water has waves at the shore, reeds, water lilies or ice floes. In winter snow lies on the roofs.
@@ -132,7 +174,7 @@ From the versions before:
 - **Computer villages:** a computer player looks at its village every second or so, buys the first thing its village lacks, finds a plot and lays a road to it, promotes people, picks up artefacts, sends archers up the towers, calls everybody home when the village is attacked, and sends an army when it is stronger than its target. It gives the same orders as you and gets nothing for free, but it does know the whole map. The levels differ in speed, size and courage, not in rules.
 - **Teams:** up to four villages on each of the ten large maps, alone or allied, each with its own colour. Allies share what they see and do not fight each other.
 - **Network game:** every computer plays the whole game by itself and only orders travel, in turns of a tenth of a second. Every second the computers compare a fingerprint of their worlds; if one is out of step, it gets the state of the host and the game goes on.
-- **Fog of war:** unknown land is blank parchment with a torn, inked edge, and land that nobody watches is hatched and hides strangers. It belongs to skirmishes and network games; the missions keep the open map.
+- **Fog of war:** unknown land is blank parchment with a torn, inked edge, and land that nobody watches is hatched and hides strangers. It belongs to skirmishes and network games; the campaign and the scenarios keep the open map.
 - **Sound and music:** 23 kinds of sounds and three songs, all computed by one script (`tools/make_sounds.py`): plucked strings, a pipe and a drum. The calm song gives way to the war song when people fight near the camera.
 - **Saved games:** F5 saves and F9 loads. The game also saves itself every three minutes and when you leave, and the menu offers to go on.
 - **Charge:** an army sent with **F** and a click on the ground walks together and fights whoever it meets.
@@ -181,7 +223,7 @@ From the versions before:
 - **Combat:** melee and bows (arrows fly to the target), health bars, hit flashes, death. A new order breaks off a swing; stepping out of reach avoids the blow. Units defend themselves and stop chasing after a few cells. A death frees the unit's place in its building, and the end screen names the fallen.
 - **Building:** construction sites cost milk, block their plot and grow as woodcutters work; buildings can be damaged, repaired and destroyed. A ghost shows green or red where a building fits, and the hint says why it does not.
 - **Enemy:** camp guards with a leash, raids that grow wave by wave and get an archer from the third wave, archers in two towers, guards that come back over time. Raid timing comes from the map file.
-- **Mission:** objective panel, next-raid timer, alerts when the herd or village is attacked, pause (P), victory and defeat screen with time, milk, kills and the fallen, and **Play again**.
+- **Scenario:** objective panel, next-raid timer, alerts when the herd or village is attacked, pause (P), victory and defeat screen with time, milk, kills and the fallen, and **Play again**.
 - **Maps are JSON files** with one character per cell: grass, flower meadows, forest, water, bridges, sand, marsh, grain, rock and single trees.
 - **Camera:** WASD or arrow keys, screen-edge scrolling, middle-mouse drag, mouse-wheel zoom towards the cursor.
 - **Selection:** click, double click for a whole trade, drag box, Shift to add. Selection rings, health bars and a panel with portrait, name, health and status.
@@ -267,7 +309,7 @@ To try the network game on one computer, start the game twice: open a game in on
 
 ## Play in the browser
 
-The same game also runs on a [web page](https://tomasz-grzeskowiak.github.io/slava/), with nothing to install: missions, skirmishes, sounds and saved games. Only the network game is missing, because a page cannot open the ports it needs.
+The same game also runs on a [web page](https://tomasz-grzeskowiak.github.io/slava/), with nothing to install: the campaign, scenarios, skirmishes, sounds and saved games. Only the network game is missing, because a page cannot open the ports it needs.
 
 ![The page before the game: the sign, the Play button and the most important keys over a painted village](docs/screenshots/51-web-page.jpg)
 
@@ -280,10 +322,10 @@ python tools/export_web.py --templates C:\path\to\templates --serve 8060
 
 It writes the page to `build/web/` and as `build/slava-<version>-web.zip`, and shows it at http://localhost:8060. The page is a folder of plain files: it needs no special server settings.
 
-- **Size:** a visitor downloads 52 MB before the menu opens, 42 MB of the game and 10 MB of the engine. Six coats of cows, the wolf and the dog, another 23 MB, come while the menu is already open, and a game waits until they are there. The download starts while one reads the page, but not on phones and not in a browser that saves data.
+- **Size:** a visitor downloads 53 MB before the menu opens, 43 MB of the game and 10 MB of the engine. Six coats of cows, the wolf and the dog, another 23 MB, come while the menu is already open, and a game waits until they are there. The download starts while one reads the page, but not on phones and not in a browser that saves data.
 - **Pictures:** the paintings are packed as WebP with a small loss; the version for the computer keeps them exact.
 - **Time:** in Chrome on an imitated line of 50 Mb/s the game was ready after 10 seconds. From the public page, on a slow line of 4 to 9 Mb/s, it took one to two minutes. From "Play" to the menu it takes 4 to 5 seconds.
-- **Speed:** measured in Chrome on the small graphics card of a laptop (Intel UHD) at 1600 x 900: a mission runs at 77 to 84 frames a second, a late skirmish of four villages with 123 people and cows at 49 to 57.
+- **Speed:** measured in Chrome on the small graphics card of a laptop (Intel UHD) at 1600 x 900: a scenario runs at 77 to 84 frames a second, a late skirmish of four villages with 123 people and cows at 49 to 57. The missions of the campaign, measured for 0.17 in their first seconds: 48 (Wolf Ravines) to 69 (Meadow by the river).
 - **What the page does for the engine** (`tools/web/page.js`): it answers a question that stopped every frame until the graphics card was idle, it leaves out two programs for three-dimensional scenes that took 1.8 seconds to build, and on very sharp screens it draws fewer points when a small card cannot keep up. In two of more than 30 test starts the browser took the graphics card away from the game, for a reason not found; the page then starts the game again, or later says what happened and offers a button.
 
 `?lang=pl` or `?lang=en` in the address chooses the language; without it the page asks the browser.
@@ -301,7 +343,7 @@ To run one file only, add `-- --file=test_roads`.
 
 The first import reports missing `ui.pl.translation` and `ui.en.translation` files, with a few lines about `p_image` in between. That is harmless: Godot creates the files during the same import.
 
-297 tests cover (a script error while a test runs counts as a failure too):
+333 tests cover (a script error while a test runs counts as a failure too):
 - the core: grid maths, the resource bank, the four-place limit, grass growth and reservations, pathfinding, the map file, and the cow's decision cycle with a fake body;
 - the whole mission: cows really deliver milk within two minutes, recruitment pays and fills a place, a group order reaches its target, picking and box selection;
 - combat and building: an archer shoots from range, people who storm the camp turn on a guard and then go back to the camp, two woodcutters beat a bandit, a death frees the place, placement rules, two woodcutters finish a hut that then recruits, repair, a site shows its three steps, ruins make room for a new house, a click beside a roof does not hit the house, an enemy behind an own person can be chosen as the target, the mark goes when the attack ends, a hurt cow runs home, the first raid starts on time and reaches the village, guards stay home, victory and defeat;
@@ -321,6 +363,8 @@ The first import reports missing `ui.pl.translation` and `ui.en.translation` fil
 - artefacts, repairs and flags: every effect does what its text says, only a stronger artefact of the right trade is taken, one artefact draws one person, a person whom the player sends always gets it, three archers or axemen come out of a fight in better shape with a stronger artefact, woodcutters repair and go back, recruits stop at the flag;
 - villages: all start with the same things, share nothing, fight or stay friends as the teams say, a gate opens only for its village, a village falls with its last house, and the same start gives the same game;
 - saved games and the network: a game taken in the middle of a war of two villages and restored goes on exactly like the original, two players in one network game have the same world after minutes of play, a player who was put out of step on purpose is noticed and put right, and a computer takes over the village of a player who left;
+- the campaign: every text exists in both languages, every mission can begin on its map and its raiders find the way, the first mission is played from goal to goal, a stolen cow counts when she is home, too few cows or a burnt barn lose the mission, the night ends at dawn, three people come to the next mission with their trade, artefact and wolf while the fallen do not, missions open one after another, and a mission restored in the middle goes on exactly like the original;
+- the second half of the campaign: captives join only when no guard is near, a bonfire goes out when a bandit stands there alone, a gate opens when its place is taken and stays open, a cart changes hands, rolls home or is lost, two carts may get away but not three, the feast really takes the milk, a decision is remembered and changes people, stores, raids and words, the question cannot be skipped, and the chief gives up alive;
 - comfort: people who charge fight on the way and then walk on, groups come back, a broken file is refused, the fog hides strangers, a faster game takes the same steps, and the advice follows what the village lacks;
 - the picture around the game: a game with all decorations is step for step the same as one without them, every house has a roof and lamps in the right places, the light changes without jumps and is never dark, every land has all its colours, small plants never cover a road or look like a flower meadow, the village behind the menu can be loaded, and the camera glides only for a player;
 - motion: every outfit, face and clip in the data exists, the damage and the arrow come on the right frame, a new order stops a swing, steps match the distance covered, the picture looks where the person moves, and no reference in the pose file is broken.
@@ -347,6 +391,9 @@ godot --path . -- --demo=sides --work=0.2,0.5,0.9,2 --screenshot=steps.png
 godot --path . -- --demo=sides --ruins=1 --screenshot=ruins.png
 godot --path . -- --demo=repair --screenshot=repair.png
 godot --path . -- --menu=1 --demo=maps    # from the menu into a game and back; prints what happens
+godot --path . -- --menu=1 --story=1 --demo=campaign    # the first mission of the campaign and the way into the second
+godot --path . -- --chapter=marsh --story=1 --demo=journey    # the cart, the barrow, the question and the end of the campaign
+godot --path . -- --chapter=golden_fields --demo=night --screenshot=night.png
 godot --path . -- --demo=warriors --raid=6 --screenshot=warriors.png
 godot --path . -- --demo=shepherd --stray=1 --wait=6 --screenshot=shepherd.png
 godot --path . -- --demo=pack --raid=3 --screenshot=pack.png
@@ -374,7 +421,31 @@ godot --path . -- --map=res://data/maps/map_02.json --rivals=hard,normal --fog=1
 godot --path . -- --map=res://data/maps/map_02.json --me=hard --rivals=hard,hard --advance=600
 ```
 
-`tests/sim/balance_sim.gd` plays the whole mission with a script and prints what happens; it is a balance check, not a test. Each strategy played 4 games with different random numbers on each of the 11 maps, 44 games in all:
+`tests/sim/campaign_sim.gd` plays the missions of the campaign with a simple player who does what the goals ask for:
+
+| Mission | A player who follows the goals | The same with half of the army | Without the three people from before | Who does nothing |
+|---|---|---|---|---|
+| Meadow by the river | won 8 of 8, 3 minutes | won 8 of 8 | the first mission | never finishes: nobody attacks before the goals are reached |
+| Milk Valley | won 10 of 10, 5 minutes | won 5 of 5 | won 5 of 5 | lost 4 of 4, after about 20 minutes |
+| Golden Fields | won 6 of 6, 7 minutes, up to 5 lost | won 6 of 6, up to 9 lost | won 6 of 6, up to 10 lost | lost 6 of 6 |
+
+Missions 4 to 8, played six times each:
+
+| Mission | A player who follows the goals | The same after keeping the amber | Without the three people from before (3 games) | Who does nothing (2 games) |
+|---|---|---|---|---|
+| Wolf Ravines | won 6 of 6, 4 minutes, up to 6 lost | before the decision | won 3 of 3, up to 10 lost | never finishes |
+| Veles' Marshes | won 6 of 6, 3 minutes, up to 5 lost | before the decision | won 3 of 3 | never finishes |
+| Perun's Pass | won 6 of 6, 5 minutes, up to 2 lost | won 6 of 6, 7 minutes, up to 8 lost | won 3 of 3 | lost 2 of 2 |
+| Kupala's Island | won 6 of 6, 8 minutes, up to 8 lost | won 6 of 6, 7 minutes, up to 9 lost | won 3 of 3, up to 10 lost | never finishes |
+| Oak Stronghold | won 6 of 6, 5 minutes, up to 14 lost | won 6 of 6, 7 to 14 minutes, up to 32 lost, mostly with a second storm | won 3 of 3, 10 minutes, up to 26 lost | lost 2 of 2 |
+
+The script knows what to do and never hesitates, so a person will need more time and lose more.
+
+```powershell
+godot --headless --path . -s res://tests/sim/campaign_sim.gd -- --chapter=golden_fields --runs=3
+```
+
+`tests/sim/balance_sim.gd` plays a whole scenario with a script and prints what happens; it is a balance check, not a test. Each strategy played 4 games with different random numbers on each of the 11 maps, 44 games in all:
 
 | Strategy | Won | Villagers and cows lost per game, from map to map |
 |---|---|---|
@@ -391,7 +462,7 @@ godot --path . -- --map=res://data/maps/map_02.json --me=hard --rivals=hard,hard
 
 A hurried attack almost never works, and every map can be won by a player who prepares. Golden Fields is the hardest one, because the camp is far away and the village is empty while the army walks. The scripts lay no roads, traps or palisades and call no wild animals, and they do not aim the lightning.
 
-Missions are as hard as they were in 0.11, although the game now takes 30 steps a second instead of 60. The first comparison said otherwise: with longer steps an axeman struck 5% less often, because the rest of a step was lost after every blow. Now it goes over to the next blow, and the number of blows does not depend on the length of a step.
+Scenarios are as hard as they were in 0.11, although the game now takes 30 steps a second instead of 60. The first comparison said otherwise: with longer steps an axeman struck 5% less often, because the rest of a step was lost after every blow. Now it goes over to the next blow, and the number of blows does not depend on the length of a step.
 
 `tests/sim/skirmish_sim.gd` lets computer players play each other. In six games with different levels the higher one won every time; twelve games of equal players ended 6 to 4 with two draws after the time limit.
 
@@ -469,10 +540,15 @@ No finished frames are stored. A person is about 21 pictures (head, chest, sleev
 
 ## Limits
 
-These are honest gaps of prototype 0.15:
+These are honest gaps of prototype 0.17:
 
+- The story of the campaign has one fork. The last three missions have the same goals after both answers, and the endings differ by one speech.
+- The difficulty of the campaign was set with tests and a scripted player and accepted by the author. Nobody else has tried it yet, so it may be too easy or too hard for others.
+- The heroes who tell the story are pictures and words, without voices. Only two of them walk on the map, the rider and the chief, and they wear the clothes of an ordinary javelineer and shieldbearer.
+- The cart of amber is one picture: its wheels do not turn and nobody pulls it.
 - The game was seen on one computer only, a laptop with an RTX 4070 and an Intel UHD card. Slower ones may need the plain picture.
 - The browser version was tried in Chrome on Windows only, not in Firefox, Safari or on a Mac. The button for the full screen asks the browser in the right way, but the browsers used for testing do not allow it to any page, so nobody has seen it work yet.
+- On battery the browser version is much slower: the same laptop drew 29 frames a second in the first mission of the campaign and 19 in the menu, instead of about 80.
 - The browser version needs a mouse and a keyboard. On phones the page says so. When the page is closed, up to a minute of a game can be lost, because the game saves itself once a minute.
 - Night is only a look. Nobody sleeps, and nobody sees less.
 - Snow lies on the roofs in one thickness; it neither grows nor melts. Rain and thunderstorms do not exist.
@@ -482,9 +558,9 @@ These are honest gaps of prototype 0.15:
 - Computer players see through the fog. They build no palisades and no traps, and they never move or demolish a house.
 - Skirmishes were tested by computers against each other and by random orders, not by people. Nobody knows yet if "normal" feels normal.
 - The sounds and songs were measured (pitch, loudness, spectrum), but nobody has judged them by ear.
-- The missions have no fog of war, because their difficulty was settled without it.
+- The campaign and the scenarios have no fog of war, because their difficulty was settled without it.
 - Trees cannot be cut and rocks cannot be cleared. The maps are new drawings with the plan of the paintings, not the paintings themselves: a few of their details, such as the windmill, the lighthouse and the stairs in the cliffs, are not there.
-- In the missions every map has one bandit camp and the same plan of raids.
+- In the scenarios every map has one bandit camp and the same plan of raids.
 - Nobody climbs the tower step by step: the person disappears at the ladder and shows up at the top. It holds one person, and a woodcutter up there can only look out.
 - Nobody has ladders or rams. Bandits and villagers hit a palisade with what they have, and only lightning is made for walls.
 - Bandits do not repair their walls and towers, and an archer who fell from a tower is not replaced.
@@ -509,7 +585,7 @@ These are honest gaps of prototype 0.15:
 - All houses share the pictures of the building site and the ruins, painted from one side, so on two sides they are mirrored. An apiary, a tower and a palisade still grow out of the ground from the bottom up.
 - The houses, the people and the animals come from different art sets. One contour brings them together, but up close a house still has finer strokes than a person, because the moving parts of a body were painted small. There is no painted birch or willow in the art set; a script puts them together.
 - The bandits have no strategy beyond "nearest cow first"; guards only defend the camp.
-- The balance of the missions was checked by a scripted simulation only, not by play testers.
+- The balance of the scenarios was checked by a scripted simulation only, not by play testers.
 
 ## Credits
 

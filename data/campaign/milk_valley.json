@@ -1,0 +1,211 @@
+{
+ "map": "res://data/maps/map_01.json",
+ "brief_key": "C2_BRIEF",
+ "story": [
+  {
+   "who": "bard",
+   "key": "C2_STORY_1"
+  },
+  {
+   "who": "housewife",
+   "key": "C2_STORY_2"
+  }
+ ],
+ "raids": {
+  "first": 180,
+  "interval": 100,
+  "sizes": [
+   3,
+   3,
+   4,
+   4,
+   5,
+   5
+  ]
+ },
+ "without": [
+  "cows of others"
+ ],
+ "with": [
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 2,
+   "cell": [
+    114,
+    119
+   ],
+   "name": "COW_RAMBLER"
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 1,
+   "cell": [
+    151,
+    168
+   ],
+   "name": "COW_DUCHESS"
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 1,
+   "cell": [
+    153,
+    170
+   ],
+   "name": "COW_PRINCESS"
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 1,
+   "cell": [
+    173,
+    122
+   ],
+   "name": "COW_BIG_HORN"
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 1,
+   "cell": [
+    168,
+    117
+   ],
+   "name": "COW_BRAWLER"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    150,
+    170
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    154,
+    168
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "owner": 1,
+   "cell": [
+    152,
+    166
+   ],
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "owner": 1,
+   "cell": [
+    152,
+    172
+   ],
+   "ai": "guard"
+  }
+ ],
+ "cows": {
+  "COW_RAMBLER": {
+   "who": "hunter",
+   "key": "C2_COW_1"
+  },
+  "COW_DUCHESS": {
+   "who": "housewife",
+   "key": "C2_COW_2"
+  },
+  "COW_PRINCESS": {
+   "who": "housewife",
+   "key": "C2_COW_3"
+  },
+  "COW_BIG_HORN": {
+   "who": "hunter",
+   "key": "C2_COW_4"
+  },
+  "COW_BRAWLER": {
+   "who": "bard",
+   "key": "C2_COW_5"
+  }
+ },
+ "stages": [
+  {
+   "say": {
+    "who": "housewife",
+    "key": "C2_SAY_1"
+   },
+   "goals": [
+    {
+     "kind": "build",
+     "id": "hunters_hut",
+     "key": "C2_HUT",
+     "tip": "C2_TIP_HUT"
+    },
+    {
+     "kind": "people",
+     "ids": [
+      "shepherd",
+      "head_shepherd",
+      "beekeeper"
+     ],
+     "key": "C2_SHEPHERD",
+     "tip": "C2_TIP_SHEPHERD"
+    },
+    {
+     "kind": "build",
+     "id": "barn",
+     "count": 2,
+     "key": "C2_BARN",
+     "tip": "C2_TIP_BARN"
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "herbwoman",
+    "key": "C2_SAY_2"
+   },
+   "goals": [
+    {
+     "kind": "build",
+     "id": "apiary",
+     "key": "C2_APIARY",
+     "tip": "C2_TIP_APIARY"
+    },
+    {
+     "kind": "promoted",
+     "key": "C2_PROMOTE",
+     "tip": "C2_TIP_PROMOTE"
+    },
+    {
+     "kind": "rescue",
+     "count": 3,
+     "key": "C2_RESCUE",
+     "tip": "C2_TIP_RESCUE"
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "who": "hunter",
+   "key": "C2_END_1"
+  },
+  {
+   "who": "bard",
+   "key": "C2_END_2"
+  }
+ ]
+}

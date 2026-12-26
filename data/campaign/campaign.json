@@ -1,0 +1,87 @@
+{
+ "_note": "The campaign: who tells it and which missions come after each other. A hero has the key of a name, a picture and the part of it for a small frame (x, y, side). Every mission is a file next to this one; scripts/core/quest.gd says what is in it.",
+ "heroes": {
+  "bard": {
+   "name": "HERO_BARD",
+   "picture": "res://assets/heroes/bard.png",
+   "face": [
+    118,
+    2,
+    150
+   ]
+  },
+  "housewife": {
+   "name": "HERO_HOUSEWIFE",
+   "picture": "res://assets/heroes/housewife.png",
+   "face": [
+    85,
+    0,
+    160
+   ]
+  },
+  "herbwoman": {
+   "name": "HERO_HERBWOMAN",
+   "picture": "res://assets/heroes/herbwoman.png",
+   "face": [
+    72,
+    5,
+    160
+   ]
+  },
+  "hunter": {
+   "name": "HERO_HUNTER",
+   "picture": "res://assets/heroes/hunter.png",
+   "face": [
+    125,
+    0,
+    155
+   ]
+  },
+  "rider": {
+   "name": "HERO_RIDER",
+   "picture": "res://assets/heroes/rider.png",
+   "face": [
+    155,
+    40,
+    155
+   ]
+  },
+  "witch": {
+   "name": "HERO_WITCH",
+   "picture": "res://assets/heroes/witch.png",
+   "face": [
+    130,
+    0,
+    190
+   ]
+  },
+  "chief": {
+   "name": "HERO_CHIEF",
+   "picture": "res://assets/heroes/chief.png",
+   "face": [
+    165,
+    2,
+    165
+   ]
+  },
+  "domowik": {
+   "name": "HERO_DOMOWIK",
+   "picture": "res://assets/heroes/domowik.png",
+   "face": [
+    85,
+    0,
+    200
+   ]
+  }
+ },
+ "missions": [
+  "meadow",
+  "milk_valley",
+  "golden_fields",
+  "wolf_ravines",
+  "marsh",
+  "pass",
+  "kupala",
+  "stronghold"
+ ]
+}

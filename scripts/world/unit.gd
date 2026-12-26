@@ -66,8 +66,11 @@ var cursed := 0.0  # seconds left under the curse of a witch: weaker and slower
 var song_rate := 1.0
 var song_pace := 1.0
 var song_guard := 0.0
-## Enemy AI role: "guard" stays near guard_post, "raid" hunts the player's herd.
+## Enemy AI role: "guard" stays near guard_post, "raid" hunts the player's herd, "burn" goes for
+## the houses, "seize" for a place, "escort" walks with a cart. A "captive" waits for us.
 var ai_mode := ""
+## Somebody of the story, who still has something to say: leaves a lost fight wounded, but alive.
+var in_story := false
 var guard_post := Vector2.ZERO
 var kills := 0
 var selected := false:
@@ -228,8 +231,9 @@ func _recover(delta: float) -> void:
 		queue_redraw()
 
 
+## The wounds of a leader stay, so that a storm that failed was not for nothing.
 func is_recovering() -> bool:
-	return hp < def.max_hp and _calm >= world.economy.heal_after
+	return hp < def.max_hp and _calm >= world.economy.heal_after and def.yields <= 0.0
 
 
 ## A blow given or taken: this unit is in a fight.
@@ -256,6 +260,8 @@ func _idle_think() -> void:
 	if owner_id == World.ENEMY:
 		world.enemy_ai.think(self)
 		return
+	if owner_id == World.WILD:
+		return  # a captive waits
 	var foe := world.nearest_enemy(self, sight())
 	if foe != null and (post == null or world.gap(self, foe) <= reach()):
 		attack(foe, true)
@@ -843,11 +849,26 @@ func take_damage(amount: int, attacker: Node2D) -> void:
 	disturb()
 	view.hurt()
 	queue_redraw()
+	if def.yields > 0.0 and hp <= def.max_hp * def.yields:
+		_give_up()
+		return
 	if hp <= 0:
-		world.kill_unit(self, attacker)
+		if in_story:
+			world.send_home(self)
+		else:
+			world.kill_unit(self, attacker)
 		return
 	world.notify_attacked(self)
 	_on_hurt(attacker)
+
+
+## A leader does not fight to the death: the sword goes down, and nobody is an enemy any more.
+func _give_up() -> void:
+	hp = maxi(hp, 1)
+	rest()
+	owner_id = World.WILD
+	ai_mode = "beaten"
+	world.message.emit(tr("MSG_YIELDS") % display_name)
 
 
 ## Fight back when hit while idle or working; raiders leave a cow to face a defender. At a
@@ -958,9 +979,10 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
 		draw_arc(Vector2.ZERO, 24.0, 0.0, TAU * minf(1.0, slowed / 3.0), 32, Color(0.62, 0.42, 0.85, 0.9), 5.0, true)
 		draw_set_transform(Vector2.ZERO)
-	if selected or marked or hp < def.max_hp:
+	var leads := def.yields > 0.0 and _is_foreign()
+	if selected or marked or hp < def.max_hp or leads:
 		var top := -pick_rect().size.y - 10.0
-		var w := 46.0
+		var w := 46.0 if not leads else 88.0
 		if item != null and selected:
 			draw_texture_rect(Item.picture(item.def), Rect2(w / 2 + 3.0, top - 12.0, 26.0, 26.0), false)
 		var fill := Color(0.85, 0.32, 0.24) if _is_foreign() else Color(0.45, 0.75, 0.3)
@@ -989,11 +1011,14 @@ func _is_foreign() -> bool:
 
 ## Everybody of the enemy stands on a thin ring with four teeth in the colour of their side, also
 ## when not selected: with the clothes it tells friend from foe at a glance, and by shape, not
-## only by colour.
+## only by colour. A leader stands on two wider ones, to be found in a crowd.
 func _draw_foe_mark() -> void:
 	var colour := Color(World.colour_of(owner_id), 0.75)
 	var radius := 25.0 if not def.is_animal else 38.0
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
+	if def.yields > 0.0:
+		radius = 42.0
+		draw_arc(Vector2.ZERO, radius - 9.0, 0.0, TAU, 48, colour, 4.0, true)
 	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 36, colour, 2.5, true)
 	for i in 4:
 		var way := Vector2.from_angle(i * PI / 2.0)
@@ -1028,7 +1053,9 @@ func status_text() -> String:
 		Order.ENTER:
 			text = tr("STATE_ENTER")
 		Order.NONE:
-			if post != null:
+			if ai_mode in ["captive", "beaten"]:
+				text = tr("STATE_" + ai_mode.to_upper())
+			elif post != null:
 				text = tr("STATE_ON_TOWER")
 			elif is_recovering():
 				text = tr("STATE_RECOVERING")

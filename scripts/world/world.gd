@@ -27,6 +27,8 @@ signal raid_started(wave: int)
 signal village_fell(side: int)
 signal game_over(won: bool)
 signal message(text: String)
+signal told(who: String, key: String)  # somebody of the story speaks, see Quest
+signal quest_changed  # a goal was reached or a new stage began
 signal sounded(what: StringName, at: Vector2)  # something that can be heard, at a point of the map
 
 const STEP := 1.0 / 30.0  # seconds of the game in one step
@@ -74,6 +76,7 @@ var teams: Dictionary = {}  # side -> team; a side that is not here is on its ow
 var setup: MatchSetup  # what was started
 var orders := OrderDesk.new(self)  # what people at the keyboard tell their villages
 var enemy_ai := EnemyDirector.new()
+var quest: Quest  # the goals of a mission of the campaign, null in every other game
 var units: Array[Unit] = []
 var buildings: Array[Building] = []
 var walls: Dictionary = {}  # cell -> Wall, also those under construction
@@ -81,6 +84,7 @@ var arrows: Array[Arrow] = []
 var companions: Array[Companion] = []
 var items: Array[Item] = []  # artefacts, on the ground and with people
 var traps: Array[Trap] = []
+var carts: Array[Cart] = []  # amber on wheels, only in the campaign
 var rng := RandomNumberGenerator.new()
 var _met := {}  # faces that have come to this world; a ready-made character comes only once
 var start_camera := Vector2.ZERO
@@ -150,6 +154,9 @@ func start(match_setup: MatchSetup, roads := PackedByteArray()) -> void:
 	map = MapData.load_file(setup.map_path)
 	for e in map.errors:
 		push_error(e)
+	if setup.is_campaign():
+		quest = Quest.create(self, setup.chapter)
+		quest.change(map)
 	if not roads.is_empty():
 		map.roads = roads
 	pathfinder.setup(map.width, map.height)
@@ -188,6 +195,8 @@ func start(match_setup: MatchSetup, roads := PackedByteArray()) -> void:
 	woods.plant(self)
 	start_camera = Iso.grid_to_world(map.start_camera)
 	enemy_ai.setup(self, map.raids)
+	if quest != null:
+		quest.show_places()
 	if not roads.is_empty():
 		return
 	_place_entities()
@@ -195,6 +204,8 @@ func start(match_setup: MatchSetup, roads := PackedByteArray()) -> void:
 		for seat in setup.seats:
 			_settle(village(seat["side"]), map.starts[seat["start"]])
 		start_camera = Iso.grid_to_world(mine().start)
+	if quest != null:
+		quest.begin()
 	terrain.catch_up()
 
 
@@ -274,6 +285,7 @@ func _place_entities() -> void:
 			var home := _first_building(def.building, owner) if is_village(owner) else null
 			var u := spawn_unit(def.id, Iso.cell_center(c), owner, home, e.get("look", ""), e.get("name", ""))
 			u.ai_mode = e.get("ai", "")
+			u.in_story = e.get("in_story", false)
 			if e.has("tower"):  # stands guard up there from the beginning
 				enter_tower(u, buildings.filter(func(b): return b is Tower and b.cell == Vector2i(e["tower"][0], e["tower"][1]))[0])
 		elif e.get("type", "") == "item":
@@ -457,6 +469,39 @@ func spawn_unit(id: StringName, at: Vector2, owner: int, home: Building = null, 
 	entities.add_child(unit)
 	unit_spawned.emit(unit)
 	return unit
+
+
+## Somebody comes over to a side of their own will, with their name and face.
+func join(u: Unit, side: int) -> void:
+	u.owner_id = side
+	u.ai_mode = ""
+	u.guard_post = u.grid_pos
+	u.view.change_side()
+	u.queue_redraw()
+
+
+## Somebody of the story is hurt and goes away, to be there again in the next chapter.
+func send_home(u: Unit) -> void:
+	_lose(u)
+	u.leave_for_good()
+	_dead_units.append(u)
+	say(u.owner_id, tr("MSG_WOUNDED") % u.display_name)
+
+
+func add_cart(cart: Cart) -> void:
+	carts.append(cart)
+	entities.add_child(cart)
+
+
+## A cart and its guards leave the map.
+func leave_with(cart: Cart) -> void:
+	carts.erase(cart)
+	cart.queue_free()
+	for u in units.duplicate():
+		if u.uid in cart.guards and not u.dead:
+			_lose(u)
+			u.leave_for_good()
+			_dead_units.append(u)
 
 
 func spawn_companion(id: StringName, at: Vector2, owner: int, home: Building = null) -> Companion:
@@ -1922,6 +1967,8 @@ func tick(delta: float) -> void:
 			a.hit()
 	for a in companions:
 		a.tick(delta)
+	for c in carts.duplicate():
+		c.tick(delta)
 	for i in items:
 		i.tick(delta)
 	for t in traps:
@@ -1970,6 +2017,11 @@ func _flush() -> void:
 ## A mission ends when the camp of the bandits burns or when nobody of the village is left. In a
 ## skirmish a village falls with its last house, and the last team wins.
 func _check_end() -> void:
+	if quest != null:
+		var outcome := quest.look()
+		if outcome != Quest.Outcome.NONE:
+			_finish(outcome == Quest.Outcome.WON)
+		return
 	if not setup.is_skirmish():
 		if enemy_ai.camp() == null:
 			_finish(true)

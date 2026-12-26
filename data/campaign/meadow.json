@@ -1,0 +1,115 @@
+{
+ "map": "res://data/maps/meadow_01.json",
+ "brief_key": "C1_BRIEF",
+ "story": [
+  {
+   "who": "bard",
+   "key": "C1_STORY_1"
+  },
+  {
+   "who": "housewife",
+   "key": "C1_STORY_2"
+  }
+ ],
+ "raids": {
+  "first": 1000000
+ },
+ "stages": [
+  {
+   "say": {
+    "who": "housewife",
+    "key": "C1_SAY_1"
+   },
+   "goals": [
+    {
+     "kind": "cows",
+     "count": 4,
+     "key": "C1_COWS",
+     "tip": "C1_TIP_COWS"
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "housewife",
+    "key": "C1_SAY_2"
+   },
+   "goals": [
+    {
+     "kind": "road",
+     "count": 5,
+     "key": "C1_ROAD",
+     "tip": "C1_TIP_ROAD"
+    },
+    {
+     "kind": "build",
+     "id": "hunters_hut",
+     "key": "C1_HUT",
+     "tip": "C1_TIP_HUT"
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "hunter",
+    "key": "C1_SAY_3"
+   },
+   "goals": [
+    {
+     "kind": "people",
+     "count": 4,
+     "key": "C1_ARMY",
+     "tip": "C1_TIP_ARMY",
+     "ids": [
+      "archer",
+      "marksman",
+      "hunter"
+     ]
+    }
+   ]
+  },
+  {
+   "say": {
+    "who": "hunter",
+    "key": "C1_SAY_4"
+   },
+   "goals": [
+    {
+     "kind": "repel",
+     "count": 2,
+     "key": "C1_REPEL",
+     "tip": "C1_TIP_REPEL"
+    }
+   ],
+   "raids": [
+    {
+     "after": 12,
+     "from": [
+      21,
+      33
+     ],
+     "size": 2
+    },
+    {
+     "after": 75,
+     "from": [
+      21,
+      33
+     ],
+     "size": 3,
+     "archers": 1
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "who": "housewife",
+   "key": "C1_END_1"
+  },
+  {
+   "who": "bard",
+   "key": "C1_END_2"
+  }
+ ]
+}

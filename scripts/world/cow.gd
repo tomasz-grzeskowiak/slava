@@ -50,7 +50,8 @@ func join_herd(owner: int, barn: Building) -> void:
 	owner_id = owner
 	home = barn
 	barn.slots.occupy(uid)
-	display_name = Library.random_name(gender, world.rng, String(def.id))
+	if world.quest == null or not uid in world.quest.stolen:  # those have their names already
+		display_name = Library.random_name(gender, world.rng, String(def.id))
 	pasture_point = barn.rally if barn.rally != Building.NOWHERE else barn.door_point()
 	brain.interrupt()
 	(view as AnimalView).call_out()

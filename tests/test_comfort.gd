@@ -182,7 +182,7 @@ func test_a_web_page_offers_only_what_works_there() -> void:
 	check(MapMenu.Page.NETWORK in MapMenu.ways(), "on a computer there is the game over the network")
 	Browser.here = true
 	check(not MapMenu.Page.NETWORK in MapMenu.ways(), "a page cannot open a port")
-	check(MapMenu.Page.MISSIONS in MapMenu.ways() and MapMenu.Page.SKIRMISH in MapMenu.ways(), "the rest is there")
+	check(MapMenu.Page.SCENARIOS in MapMenu.ways() and MapMenu.Page.SKIRMISH in MapMenu.ways(), "the rest is there")
 	var menu := MapMenu.new()
 	add_node(menu)
 	var words := menu.find_children("*", "Button", true, false).filter(func(b): return b.visible).map(func(b): return b.text)

@@ -53,6 +53,11 @@ func promoted() -> void:
 	pass
 
 
+## The unit belongs to somebody else now.
+func change_side() -> void:
+	pass
+
+
 func self_flash(_on: bool) -> void:
 	pass
 

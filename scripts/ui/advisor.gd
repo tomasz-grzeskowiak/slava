@@ -24,6 +24,8 @@ static func advice(world: World) -> String:
 	var has := func(id: StringName) -> bool: return ours.any(func(b): return b.def.id == id)
 	if not fighters.is_empty() and _is_raided(world, ours):
 		return "ADVICE_DEFEND"
+	if world.quest != null:
+		return world.quest.tip()
 	if ours.any(func(b): return not b.constructed) and not people.any(func(u): return u.order == Unit.Order.BUILD):
 		return "ADVICE_SITE"
 	if world.count_units(&"cow") + _expected(ours, &"cow") < HERD:

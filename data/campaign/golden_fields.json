@@ -1,0 +1,273 @@
+{
+ "map": "res://data/maps/map_07.json",
+ "brief_key": "C3_BRIEF",
+ "story": [
+  {
+   "who": "hunter",
+   "key": "C3_STORY_1"
+  },
+  {
+   "who": "bard",
+   "key": "C3_STORY_2"
+  }
+ ],
+ "camera": [
+  114,
+  113
+ ],
+ "hour": 0.26,
+ "start": {
+  "milk": 60,
+  "honey": 40
+ },
+ "stands": "barn",
+ "without": [
+  "bandits",
+  "village"
+ ],
+ "with": [
+  {
+   "type": "building",
+   "id": "barn",
+   "cell": [
+    119,
+    112
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "woodcutters_hut",
+   "cell": [
+    113,
+    107
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "hunters_hut",
+   "cell": [
+    107,
+    114
+   ],
+   "front": "RIGHT",
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "warriors_hut",
+   "cell": [
+    117,
+    117
+   ],
+   "front": "LEFT",
+   "owner": 0
+  },
+  {
+   "type": "decor",
+   "visual": "well",
+   "cell": [
+    116,
+    110
+   ],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "trough",
+   "cell": [
+    122,
+    109
+   ],
+   "blocks": true
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    123,
+    115
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    122,
+    113
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    119,
+    116
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 0,
+   "cell": [
+    117,
+    109
+   ]
+  },
+  {
+   "type": "unit",
+   "id": "woodcutter",
+   "owner": 0,
+   "cell": [
+    114,
+    111
+   ],
+   "look": "c02",
+   "name": "Dobromił"
+  },
+  {
+   "type": "unit",
+   "id": "woodcutter",
+   "owner": 0,
+   "cell": [
+    115,
+    113
+   ],
+   "look": "c07",
+   "name": "Bogna"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "owner": 0,
+   "cell": [
+    111,
+    114
+   ],
+   "look": "c11",
+   "name": "Gniewosz"
+  },
+  {
+   "type": "unit",
+   "id": "spearman",
+   "owner": 0,
+   "cell": [
+    113,
+    116
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "say": {
+    "who": "housewife",
+    "key": "C3_SAY_1"
+   },
+   "until": 264,
+   "until_key": "C3_DUSK_IN",
+   "goals": [
+    {
+     "kind": "guarded",
+     "key": "C3_TOWER",
+     "tip": "C3_TIP_TOWER"
+    },
+    {
+     "kind": "fighters",
+     "count": 8,
+     "key": "C3_ARMY",
+     "tip": "C3_TIP_ARMY"
+    }
+   ],
+   "tip": "C3_TIP_WALL"
+  },
+  {
+   "say": {
+    "who": "hunter",
+    "key": "C3_SAY_2"
+   },
+   "until": 444,
+   "until_key": "C3_DAWN_IN",
+   "goals": [
+    {
+     "kind": "hold",
+     "key": "C3_HOLD",
+     "tip": "C3_TIP_HOLD"
+    }
+   ],
+   "raids": [
+    {
+     "after": 8,
+     "from": [
+      76,
+      150
+     ],
+     "size": 6,
+     "archers": 1,
+     "key": "C3_FROM_WEST"
+    },
+    {
+     "after": 42,
+     "from": [
+      148,
+      72
+     ],
+     "size": 9,
+     "archers": 2,
+     "key": "C3_FROM_EAST"
+    },
+    {
+     "after": 78,
+     "from": [
+      74,
+      75
+     ],
+     "size": 11,
+     "archers": 1,
+     "burn": true,
+     "key": "C3_FROM_NORTH"
+    },
+    {
+     "after": 112,
+     "from": [
+      150,
+      149
+     ],
+     "size": 12,
+     "archers": 3,
+     "key": "C3_FROM_SOUTH"
+    },
+    {
+     "after": 122,
+     "from": [
+      76,
+      150
+     ],
+     "size": 10,
+     "archers": 1,
+     "burn": true,
+     "key": "C3_FROM_WEST"
+    }
+   ]
+  }
+ ],
+ "ending": [
+  {
+   "who": "housewife",
+   "key": "C3_END_1"
+  },
+  {
+   "who": "rider",
+   "key": "C3_END_2"
+  },
+  {
+   "who": "bard",
+   "key": "C3_END_3"
+  }
+ ]
+}

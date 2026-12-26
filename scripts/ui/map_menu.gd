@@ -1,19 +1,22 @@
 class_name MapMenu
 extends CanvasLayer
 ## The first screen: the sign of the game and what one can play, over a living village (TitleScene).
-## Then a page: missions against the bandits, a skirmish against other villages or a game over the
-## network, with a card for every map. A click on a card starts the game there. In a game over the
+## Then a page: the campaign with its missions, single scenarios against the bandits, a skirmish
+## against other villages or a game over the network, with a card for every map. A click on a card starts the game there. In a game over the
 ## network the host chooses the map, see NetGame.
 
 signal resumed(slot: String)  # go on with a saved game
 signal chosen(setup: MatchSetup)
 
-enum Page { MISSIONS, SKIRMISH, NETWORK, FRONT }
+enum Page { CAMPAIGN, SCENARIOS, SKIRMISH, NETWORK, FRONT }
 
 const PAINTED := "res://data/maps/map_%02d.json"
 const SMALL_MAP := "res://data/maps/meadow_01.json"
 const CARD_WIDTH := 292.0
 const GAP := 14
+const MISSION_WIDTH := 232.0
+const MISSION_HEIGHT := 246.0
+const MISSION_GAP := 10
 const RIVALS := 3
 const NOBODY := -1
 
@@ -21,7 +24,8 @@ const NOBODY := -1
 static var quiet := false
 
 var page := Page.FRONT
-var cards: Array[Button] = []
+var cards: Array[Button] = []  # of the maps
+var missions: Dictionary = {}  # of the campaign: id -> its card
 var tabs: Array[Button] = []
 ## Three possible rivals: "level" (MatchSetup.Level or NOBODY) and "with": 0 alone, 1 with the
 ## player, 2 with the other rivals.
@@ -43,12 +47,14 @@ var _front: Control
 var _pages: Control
 var _hint: Label
 var _skirmish: Container
+var _campaign: Control
+var _maps: Array[Control] = []  # what shows the maps
 var _paths: Array[String] = []
 
 
 ## The pages that can be opened here.
 static func ways() -> Array[Page]:
-	var out: Array[Page] = [Page.MISSIONS, Page.SKIRMISH]
+	var out: Array[Page] = [Page.CAMPAIGN, Page.SCENARIOS, Page.SKIRMISH]
 	if not Browser.here:
 		out.append(Page.NETWORK)
 	return out
@@ -113,6 +119,8 @@ func _ready() -> void:
 	column.add_child(_network)
 	_skirmish = _make_options()
 	column.add_child(_skirmish)
+	_campaign = _make_campaign()
+	column.add_child(_campaign)
 	var grid := HFlowContainer.new()
 	grid.alignment = FlowContainer.ALIGNMENT_CENTER
 	grid.add_theme_constant_override("h_separation", GAP)
@@ -127,6 +135,7 @@ func _ready() -> void:
 	small.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(small)
 	_add_card(small, SMALL_MAP)
+	_maps = [grid, small]
 	open(Page.FRONT)
 
 
@@ -239,7 +248,7 @@ func open(which: int) -> void:
 
 ## The game that a click on the card of this map starts.
 func make_setup(path: String) -> MatchSetup:
-	if page == Page.MISSIONS:
+	if page == Page.SCENARIOS:
 		return MatchSetup.mission(path)
 	var setup := MatchSetup.new()
 	setup.mode = MatchSetup.Mode.SKIRMISH
@@ -290,7 +299,7 @@ func _make_saved() -> Container:
 		var button := Button.new()
 		button.name = slot
 		var time := int(saved["time"])
-		button.text = tr("MENU_RESUME_" + slot.to_upper()) % [tr(saved["title"]), tr("MENU_SKIRMISH" if saved["skirmish"] else "MENU_MISSION"), time / 60, time % 60]
+		button.text = tr("MENU_RESUME_" + slot.to_upper()) % [tr(saved["title"]), tr(saved["kind"]), time / 60, time % 60]
 		button.custom_minimum_size.y = 44
 		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		button.pressed.connect(func(): resumed.emit(slot))
@@ -493,6 +502,9 @@ func _update() -> void:
 		NetGame.current.tell({"rivals": rivals.duplicate(true), "bandits": bandits, "fog": fog})
 	_network.visible = page == Page.NETWORK and people.is_empty()
 	_skirmish.visible = page == Page.SKIRMISH or not people.is_empty()
+	_campaign.visible = page == Page.CAMPAIGN
+	for part in _maps:
+		part.visible = page != Page.CAMPAIGN
 	_leave.visible = not people.is_empty()
 	_me.get_parent().visible = not people.is_empty()
 	for i in people.size():
@@ -506,8 +518,10 @@ func _update() -> void:
 		button.modulate.a = 1.0 if shown else 0.0
 		button.disabled = not shown or is_guest
 	# Somebody has to be there to play against.
-	var seats: Array = make_setup("").seats if page != Page.MISSIONS else []
+	var is_match := page == Page.SKIRMISH or page == Page.NETWORK
+	var seats: Array = make_setup("").seats if is_match else []
 	var rivals_there := seats.any(func(s): return s["team"] != seats[0]["team"])
+	_hint.visible = page != Page.CAMPAIGN
 	_hint.text = tr("MENU_CHOOSE")
 	if page == Page.SKIRMISH:
 		_hint.text = tr("MENU_SKIRMISH_HINT" if rivals_there else "MENU_NO_RIVAL")
@@ -520,11 +534,11 @@ func _update() -> void:
 		if _news != "":
 			_hint.text = _news
 	for i in cards.size():
-		var room := MapData.load_file(_paths[i]).starts.size() if page != Page.MISSIONS else 9
-		var closed := page != Page.MISSIONS and (not rivals_there or room < seats.size())
+		var room := MapData.load_file(_paths[i]).starts.size() if is_match else 9
+		var closed := is_match and (not rivals_there or room < seats.size())
 		cards[i].disabled = closed or is_guest or (page == Page.NETWORK and people.is_empty())
 		if cards[i].has_meta("picture"):
-			cards[i].get_meta("picture").texture = cards[i].get_meta("pictures")[int(page != Page.MISSIONS)]
+			cards[i].get_meta("picture").texture = cards[i].get_meta("pictures")[int(is_match)]
 		cards[i].modulate = Color(1, 1, 1, 0.45) if cards[i].disabled else Color.WHITE
 
 
@@ -537,20 +551,78 @@ static func own_addresses() -> PackedStringArray:
 	return out
 
 
-func _card(map: MapData) -> Button:
+# --- the campaign -------------------------------------------------------------------------------
+
+## Who tells the story, the missions in their order and the people who go on to the next one.
+func _make_campaign() -> Control:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 26)
+	var teller := TextureRect.new()
+	teller.texture = StoryScreen.picture("bard")
+	teller.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	teller.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	teller.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	teller.custom_minimum_size = Vector2(330, 590)
+	teller.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(teller)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 12)
+	row.add_child(column)
+	var title := _label(tr("CAMPAIGN_TITLE"), 40, Hud.AMBER)
+	title.theme_type_variation = Carving.HEADING
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	column.add_child(title)
+	var intro := _label(tr("CAMPAIGN_INTRO"), 19, Hud.LINEN)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	intro.custom_minimum_size.x = 4 * MISSION_WIDTH + 3 * MISSION_GAP
+	column.add_child(intro)
+	var list := GridContainer.new()
+	list.columns = 4
+	list.add_theme_constant_override("h_separation", MISSION_GAP)
+	list.add_theme_constant_override("v_separation", MISSION_GAP)
+	column.add_child(list)
+	for id: String in Campaign.missions():
+		var map := MapData.load_file(Campaign.mission(id)["map"])
+		var number := tr("CAMPAIGN_NUMBER") % (Campaign.missions().find(id) + 1)
+		if Campaign.is_done(id):
+			number += " · " + tr("CAMPAIGN_DONE")
+		var card := _card(map, number, tr(Campaign.mission(id)["brief_key"] if Campaign.is_open(id) else "CAMPAIGN_LOCKED"), Campaign.mission(id).has("camera"), Vector2(MISSION_WIDTH, MISSION_HEIGHT))
+		card.disabled = not Campaign.is_open(id)
+		card.modulate = Color(1, 1, 1, 0.5) if card.disabled else Color.WHITE
+		card.pressed.connect(func(): chosen.emit(Campaign.setup_for(id)))
+		list.add_child(card)
+		missions[id] = card
+	var next := Campaign.next_open()
+	var party: Array = Campaign.setup_for(next).party if next != "" else Campaign.progress()[Campaign.missions()[-1]]["party"]
+	var last := HBoxContainer.new()
+	last.add_theme_constant_override("separation", 12)
+	column.add_child(last)
+	if not party.is_empty():
+		last.add_child(_label(tr("CAMPAIGN_PARTY" if next != "" else "CAMPAIGN_TO_THE_END"), 18, Hud.MUTED))
+		for person: Dictionary in party:
+			var who := EndScreen.card(person, 64.0)
+			who.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			last.add_child(who)
+	return row
+
+
+## A map with its name and a few words, by default those of the map itself.
+func _card(map: MapData, second_line := "", words := "", empty := false, room := Vector2(CARD_WIDTH, 336)) -> Button:
 	var card := Button.new()
-	card.custom_minimum_size = Vector2(CARD_WIDTH, 336)
+	card.custom_minimum_size = room
 	var box := VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_constant_override("separation", 2)
 	card.add_child(box)
 	var picture := TextureRect.new()
-	picture.texture = map.small_picture()
+	picture.texture = map.small_picture(empty)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	picture.custom_minimum_size = Vector2(CARD_WIDTH - 16, (CARD_WIDTH - 16) * 2.0 / 3.0)
+	picture.custom_minimum_size = Vector2(room.x - 16, room.y - 148.0)
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(picture)
 	card.set_meta("pictures", [map.small_picture(), map.small_picture(true)])
@@ -558,8 +630,8 @@ func _card(map: MapData) -> Button:
 	var title := _label(tr(map.title_key), 22, Hud.AMBER)
 	title.theme_type_variation = Carving.HEADING
 	box.add_child(title)
-	box.add_child(_label(tr(map.subtitle_key), 14, Hud.MUTED))
-	var brief := _label(tr(map.brief_key), 13, Hud.LINEN)
+	box.add_child(_label(second_line if second_line != "" else tr(map.subtitle_key), 14, Hud.MUTED))
+	var brief := _label(words if words != "" else tr(map.brief_key), 13, Hud.LINEN)
 	brief.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	brief.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(brief)

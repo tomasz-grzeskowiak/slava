@@ -375,6 +375,14 @@ def grain() -> Image.Image:
     return Image.fromarray((np.dstack(out) * 255).astype("uint8"), "RGBA")
 
 
+def heroes(raw: Path, out: Path) -> None:
+    """Those who tell the story of the campaign, for the screens and not for the map. They are shown
+    about as large as they are painted."""
+    out.mkdir(exist_ok=True)
+    for path in sorted(raw.glob("*.png")):
+        ink.draw(Image.open(path), 1.1).save(out / path.name, optimize=True)
+
+
 def main() -> None:
     raw = json.loads((RAW / "manifest.json").read_text(encoding="utf-8"))
     only = tuple(sys.argv[1:])
@@ -402,6 +410,7 @@ def main() -> None:
     (ROOT / "assets" / "land").mkdir(exist_ok=True)
     grain().save(ROOT / "assets" / "land" / "grain.png")
     bits(RAW / "world").save(ROOT / "assets" / "land" / "bits.png", optimize=True)
+    heroes(RAW / "heroes", ROOT / "assets" / "heroes")
     print(f"Drew {len(jobs)} pictures")
 
 

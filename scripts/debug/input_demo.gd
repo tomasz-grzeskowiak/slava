@@ -63,12 +63,17 @@ extends Node
 ##   --demo=fire          all houses of the village are damaged and burn; --fall=1 brings one down
 ##   --demo=day           a whole day goes by in --wait=5 seconds
 ##   --demo=birds         a flock flies over the village
+##   --demo=campaign      with --menu=1: the first mission from the menu to the choice of who goes on,
+##                        and into the second one; --shots=folder saves a picture of every screen
+##   --demo=night         with --chapter=golden_fields: a village with an army and a tower in the
+##                        second raid of the night
 ##   --demo=saves         remembers a group, saves with F5, lets an hour of the village pass, loads with F9
 ##   --demo=charge        everybody charges to the bandit camp with "Attack" and a click on the ground
 ##   --demo=victory       burn the bandit camp at once to show the end screen
 
 var main: Node
 var done := false
+var _shots := ""  # a folder for pictures on the way
 
 
 func run(game_main: Node) -> void:
@@ -121,6 +126,12 @@ func run(game_main: Node) -> void:
 			await _fort()
 		"maps":
 			await _maps()
+		"journey":
+			await _journey()
+		"campaign":
+			await _campaign()
+		"night":
+			await _night()
 		"herd":
 			await _herd()
 		"shepherd":
@@ -184,7 +195,7 @@ func run(game_main: Node) -> void:
 func _maps() -> void:
 	reparent(get_tree().root)  # survives the change of scenes
 	var menu: MapMenu = main.get_children().filter(func(n): return n is MapMenu)[0]
-	menu.open(MapMenu.Page.MISSIONS)
+	menu.open(MapMenu.Page.SCENARIOS)
 	await _frames(5)  # the cards find their places
 	var cards := menu.cards
 	print("Cards in the menu: ", cards.size())
@@ -204,6 +215,198 @@ func _maps() -> void:
 	main = get_tree().current_scene
 	print("Back in the menu: %s" % (main.world == null))
 	get_tree().quit()
+
+
+## Clicks everything a player would click; only the time between the goals is skipped.
+func _campaign() -> void:
+	reparent(get_tree().root)  # survives the change of scenes
+	Campaign.forget()
+	var menu: MapMenu = main.get_children().filter(func(n): return n is MapMenu)[0]
+	await _press_button(menu._front.find_children("*", "Button", true, false).filter(func(b): return b.text == tr("MENU_CAMPAIGN"))[0])
+	await _shot("1-campaign")
+	await _press_button(menu.missions["meadow"])
+	await _frames(20)
+	main = get_tree().current_scene
+	var world: World = main.world
+	print("Playing: %s, the village waits: %s" % [tr(world.map.title_key), world.paused])
+	await _shot("2-story")
+	while main.hud._story != null:
+		await _press_button(main.hud._story._next)
+	print("After the story the village waits: %s" % world.paused)
+	await _frames(20)
+	await _shot("3-first-goal")
+	world.enemy_ai.time_to_raid = 1e9
+	world.bank.add(&"milk", 400)
+	main.selection.set_selection([world._first_building(&"barn", World.PLAYER)])
+	await _frames(5)
+	await _press_button(main.hud._actions.find_children("*", "Button", true, false)[0])
+	_pass(world, func(): return world.quest.stage == 1, 60.0)
+	world.plan_road(world.road_line(Vector2i(15, 18), Vector2i(20, 18)))
+	world.order_road(world.idle_builders())
+	_pass(world, func(): return world.quest.reached[0], 60.0)
+	await _frames(20)
+	await _shot("4-road-done")
+	world._build_near(&"hunters_hut", Vector2(20, 20), World.PLAYER)
+	for i in 5:
+		world.spawn_unit(&"archer", Vector2(16.5 + i * 0.7, 20.5), World.PLAYER)
+	_pass(world, func(): return world.quest.sent == 1, 60.0)
+	await _frames(20)
+	await _shot("5-raid")
+	while not world.finished and world.time < 600.0:
+		_pass(world, func(): return world.finished, 10.0)
+		var foes := world.units.filter(func(u): return EnemyDirector.is_raider(u))
+		if not foes.is_empty():
+			world.order_charge(world.units.filter(func(u): return u.owner_id == World.PLAYER and u.def.damage > 0 and not u.def.is_animal), foes[0].grid_pos)
+		await _frames(1)
+	print("Mission over after %d s, won: %s" % [world.time, world.won])
+	await _frames(20)
+	await _shot("6-ending")
+	while main.hud._story != null:
+		await _press_button(main.hud._story._next)
+	await _frames(10)
+	await _shot("7-who-goes")
+	var people: Array = main.hud._end.people
+	await _press_button(people[0])
+	await _press_button(people[people.size() - 1])
+	var party: Array = Campaign.progress()["meadow"]["party"].map(func(p): return p["name"])
+	print("They go on: ", party)
+	await _press_button(main.hud._end.find_children("*", "Button", true, false).filter(func(b): return b.text.begins_with(tr("CAMPAIGN_NEXT").get_slice("%", 0)))[0])
+	await _frames(20)
+	main = get_tree().current_scene
+	world = main.world
+	while main.hud._story != null:
+		await _press_button(main.hud._story._next)
+	await _frames(20)
+	print("Playing: %s, with us: %s" % [tr(world.map.title_key), world.units.filter(func(u): return u.owner_id == World.PLAYER and u.display_name in party).map(func(u): return u.display_name)])
+	await _shot("8-second-mission")
+	get_tree().quit()
+
+
+## The second half of the campaign, clicked: a cart, a mound, a question and the end.
+## Start with --chapter=marsh --story=1
+func _journey() -> void:
+	reparent(get_tree().root)  # survives the change of scenes
+	Campaign.forget()
+	for id: String in ["meadow", "milk_valley", "golden_fields", "wolf_ravines"]:
+		Campaign.finish(id, [], [])
+	var world: World = main.world
+	await _read_on()
+	for id: StringName in [&"herbalist", &"swordsman", &"swordsman", &"shieldbearer", &"marksman", &"marksman", &"guard", &"axeman", &"healer", &"swordsman", &"marksman"]:
+		world.spawn_unit(id, world.map.start_camera, World.PLAYER)
+	_pass(world, func(): return world.quest.stage == 1, 10.0)
+	await _frames(20)
+	var goal: Control = main.hud._goals.get_child(0)
+	var before: Vector2 = main.camera.position
+	_mouse_motion(goal.get_global_rect().get_center())
+	await _click(goal.get_global_rect().get_center())
+	await _frames(40)
+	var cart: Cart = world.carts[0]
+	print("A click on the goal: the camera went %d and is %d from the cart" % [main.camera.position.distance_to(before), main.camera.position.distance_to(Iso.grid_to_world(cart.grid_pos))])
+	await _shot("1-cart")
+	var army := world.units.filter(func(u): return u.owner_id == World.PLAYER and not u.def.is_animal and Library.trade(u.def) != &"woodcutter")
+	var go := func(at: Vector2, near: float):
+		var idle := army.filter(func(u): return World.alive(u) and u.order == Unit.Order.NONE and u.grid_pos.distance_to(at) > near)
+		if not idle.is_empty():
+			world.order_charge(idle, at)
+	while world.quest.stage == 1 and not world.finished and world.time < 600.0:
+		go.call(cart.grid_pos, 3.0)
+		_pass(world, func(): return world.quest.stage != 1, 2.0)
+		await _frames(1)
+	print("The cart is home after %d s: %s" % [world.time, cart.arrived])
+	while not world.finished and world.time < 900.0:
+		go.call(Quest.point(world.quest.places()["mound"]["cell"]), 4.0)
+		_pass(world, func(): return world.finished, 2.0)
+		await _frames(1)
+	print("Mission over after %d s, won: %s" % [world.time, world.won])
+	await _frames(20)
+	await _press_button(main.hud._story._skip)
+	await _frames(5)
+	await _shot("2-question")
+	await _press_button(main.hud._story._answers.get_children().filter(func(b): return b is Button)[1])
+	await _shot("3-answer")
+	await _read_on()
+	print("Decided: ", Campaign.choice("marsh"))
+	await _press_button(_end_button(tr("CAMPAIGN_NEXT").get_slice("%", 0)))
+	await _frames(20)
+	main = get_tree().current_scene
+	world = main.world
+	print("Playing: %s, choices: %s, milk: %d" % [tr(world.map.title_key), world.setup.choices, world.bank.get_amount(&"milk")])
+	await _read_on()
+	for id: String in ["pass", "kupala"]:
+		Campaign.finish(id, [], [])
+	main._play(Campaign.setup_for("stronghold"))
+	await _frames(20)
+	main = get_tree().current_scene
+	world = main.world
+	await _read_on()
+	while world.quest.stage < 2:
+		world.quest._enter(world.quest.stage + 1)
+	await _frames(5)
+	world.units.filter(func(u): return u.def.yields > 0.0)[0].take_damage(5000, null)
+	_pass(world, func(): return world.finished, 3.0)
+	await _frames(20)
+	print("The last mission is won: ", world.won)
+	await _shot("4-chief")
+	await _read_on()
+	await _frames(20)
+	await _shot("5-everybody")
+	await _press_button(_end_button(tr("MENU_CAMPAIGN")))
+	await _frames(20)
+	main = get_tree().current_scene
+	var menu: MapMenu = main.get_children().filter(func(n): return n is MapMenu)[0]
+	print("Back in the menu, missions open: %d of %d" % [menu.missions.values().filter(func(b): return not b.disabled).size(), menu.missions.size()])
+	await _shot("6-menu")
+	get_tree().quit()
+
+
+func _read_on() -> void:
+	while main.hud._story != null:
+		await _press_button(main.hud._story._next)
+
+
+func _end_button(text: String) -> Button:
+	return main.hud._end.find_children("*", "Button", true, false).filter(func(b): return b.text.begins_with(text))[0]
+
+
+func _night() -> void:
+	var world: World = main.world
+	var barn := world._first_building(&"barn", World.PLAYER)
+	var home := barn.door_point()
+	var tower: Tower = world._build_near(&"watchtower", home + Vector2(-5, -6), World.PLAYER)
+	var people := []
+	for id: StringName in [&"swordsman", &"shieldbearer", &"warrior", &"guard", &"javelineer", &"marksman", &"archer", &"healer", &"swordsman", &"axeman", &"marksman"]:
+		people.append(world.spawn_unit(id, home + Vector2(-3 + people.size() % 4, 1 + people.size() / 4), World.PLAYER))
+	world.order_enter([people.pop_at(6)], tower)
+	var raiders := func(): return world.units.filter(func(u): return EnemyDirector.is_raider(u) and not u.dead)
+	var close := func(): return raiders.call().any(func(u): return u.grid_pos.distance_to(home) < 11.0)
+	while world.quest.sent < 2 or not close.call():
+		_pass(world, func(): return world.quest.sent == 2 and close.call(), 5.0)
+		if not raiders.call().is_empty() and world.quest.sent < 2:
+			world.order_charge(people.filter(func(u): return World.alive(u) and u.order == Unit.Order.NONE), raiders.call()[0].grid_pos)
+		elif world.quest.sent < 2:
+			world.order_move(people.filter(World.alive), home + Vector2(-2, 1))
+	var near: Unit = raiders.call().filter(func(u): return u.grid_pos.distance_to(home) < 11.0)[0]
+	world.order_charge(people.filter(World.alive), near.grid_pos)
+	_pass(world, func(): return raiders.call().any(func(u): return u.hp < u.def.max_hp), 12.0)
+	main.hud._speech.visible = false
+	main.camera.position = Iso.grid_to_world(near.grid_pos.lerp(home, 0.4))
+	await get_tree().create_timer(2.0).timeout
+	print("Night: %d s, raiders %d, ours %d" % [world.time, raiders.call().size(), people.filter(World.alive).size()])
+
+
+func _pass(world: World, until: Callable, seconds: float) -> void:
+	for i in int(seconds / World.STEP):
+		if until.call():
+			return
+		world.tick(World.STEP)
+
+
+func _shot(picture: String) -> void:
+	if not main._args.has("shots") and _shots == "":
+		return
+	_shots = _shots if _shots != "" else String(main._args["shots"])
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_shots.path_join(picture + ".png"))
 
 
 func _saves() -> void:

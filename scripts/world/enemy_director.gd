@@ -70,23 +70,40 @@ func launch_raid() -> Array[Unit]:
 	if home == null:
 		return raiders
 	var size := int(sizes[mini(wave, sizes.size() - 1)])
-	var door := home.door_point()
-	for i in size:
-		var id := &"bandit_archer" if wave >= archers_from and i == 0 else &"bandit"
-		var offset := Vector2(world.rng.randf_range(-0.6, 0.6), world.rng.randf_range(-0.6, 0.6))
-		var u := world.spawn_unit(id, door + offset, World.ENEMY)
-		u.ai_mode = "raid"
-		raiders.append(u)
+	raiders = send(home.door_point(), band(size, 1 if wave >= archers_from else 0))
 	wave += 1
 	world.raid_started.emit(wave)
 	world.message.emit(world.tr("MSG_RAID") % size)
 	return raiders
 
 
+## So many bandits, the first of them with bows.
+static func band(size: int, archers: int) -> Array:
+	return range(size).map(func(i): return "bandit_archer" if i < archers else "bandit")
+
+
+## People of these trades set out from a point at once. "raid" goes for the herd, "burn" for the
+## houses, "seize" for a place, and "escort" stays with a cart. `post`: the place or the cart.
+func send(from: Vector2, people: Array, mode := "raid", post := Vector2.INF) -> Array[Unit]:
+	var out: Array[Unit] = []
+	for id: String in people:
+		var offset := Vector2(world.rng.randf_range(-0.6, 0.6), world.rng.randf_range(-0.6, 0.6))
+		var u := world.spawn_unit(StringName(id), from + offset, World.ENEMY)
+		u.ai_mode = mode
+		if post != Vector2.INF:
+			u.guard_post = post
+		out.append(u)
+	return out
+
+
+static func is_raider(u: Unit) -> bool:
+	return u.ai_mode in ["raid", "burn", "seize"]
+
+
 func raiders_alive() -> int:
 	var n := 0
 	for u in world.units:
-		if not u.dead and u.owner_id == World.ENEMY and u.ai_mode == "raid":
+		if not u.dead and u.owner_id == World.ENEMY and is_raider(u):
 			n += 1
 	return n
 
@@ -98,12 +115,17 @@ func think(u: Unit) -> void:
 		if target != null and world.gap(u, target) <= u.reach():
 			u.attack(target, true)
 		return
-	if u.ai_mode == "raid":
-		var foe := world.nearest_enemy(u, u.def.sight, true)
+	if u.ai_mode == "seize":
+		_seize(u)
+		return
+	if is_raider(u):
+		var foe := world.nearest_enemy(u, u.def.sight, u.ai_mode == "raid")
 		if foe != null:
 			u.attack(foe)
 			return
-		var goal := world.raid_objective(u)
+		var goal: Node2D = world.nearest_enemy_house(u, INF) if u.ai_mode == "burn" else null
+		if goal == null:
+			goal = world.raid_objective(u)
 		if goal != null:
 			u.attack(goal)
 		return
@@ -113,3 +135,16 @@ func think(u: Unit) -> void:
 		u.attack(near, true)
 	elif u.grid_pos.distance_to(u.guard_post) > 1.5:
 		u.command_move(u.guard_post)
+
+
+## On the way to a place that they want: whoever is in sight comes first, then a wall that closes
+## the way.
+func _seize(u: Unit) -> void:
+	var foe := world.nearest_enemy(u, u.def.sight)
+	if foe != null:
+		u.attack(foe, true)
+	elif u.order == Unit.Order.NONE and u.grid_pos.distance_to(u.guard_post) > Unit.THERE:
+		u.command_charge(u.guard_post)
+		var wall: Wall = world.walls.get(world.pathfinder.wall_ahead)
+		if wall != null and u.grid_pos.distance_to(Iso.cell_center(world.pathfinder.wall_ahead)) < Unit.AT_THE_WALL:
+			u.attack(wall, true)

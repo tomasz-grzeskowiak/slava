@@ -495,3 +495,65 @@ Krótkie wpisy: co postanowiliśmy, dlaczego i czego to dotyczy. Nowe decyzje do
 **Podtytuł:** „Mlekiem i miodem” zamiast „Mleko, miód i topór”.
 **Utrata karty graficznej:** dwa z ponad 30 startów w Chrome skończyły się tym, że przeglądarka odebrała grze kartę. Silnik pokazuje wtedy tylko surowe okienko po angielsku. Przyczyny nie udało się odtworzyć: nie są nią programy nieznane sterownikowi (start trwa tyle samo) ani cztery gry uruchomione naraz. Przy starcie strona próbuje jeszcze raz sama, a później wraca z wyjaśnieniem i przyciskiem.
 **Zmierzone na publicznej stronie:** misja 85 klatek na sekundę (Chrome, Intel UHD, 1600×900).
+
+## D108. Kampania obok scenariuszy (0.16.0, decyzja Tomka)
+**Decyzja Tomka (26 grudnia 2026):** „kampania / pojedyncze scenariusze”, a na początek trzy misje.
+**Menu:** Kampania · Scenariusze · Potyczka · Gra w sieci. Dawne „misje” nazywają się teraz scenariuszami. Mają te same zasady, mapy i trudność co wcześniej.
+**Dlaczego trzy, a nie osiem:** Tomek najpierw gra i ocenia opowieść oraz trudność. Pomyłka w trzech misjach kosztuje mniej niż w ośmiu.
+**Kto opowiada:** pięcioro malowanych bohaterów z paczki Wizualizacje, przepuszczonych przez ten sam kontur co reszta gry.
+
+## D109. Misja to dane, a cele sprawdza jedna klasa
+**Decyzja:** misja to jeden plik w `data/campaign/`: opowieść, etapy, cele, napady, ludzie i krowy. Zna je klasa `Quest`, która dwa razy na sekundę patrzy na świat i niczego w nim nie zmienia poza wysłaniem napadu.
+**Dlaczego tak:** nową misję pisze się bez kodu, o ile wystarczą istniejące rodzaje celów (krowy, budynek, droga, ludzie, wojsko, awans, obsadzona wieża, ratunek, odparcie napadów, przetrwanie). Testy przechodzą po wszystkich plikach i sprawdzają teksty w obu językach, wolne pola i drogę każdego napadu.
+**Cel raz osiągnięty zostaje osiągnięty.** Śmierć pastuszka nie cofa celu „zwerbuj pastuszka”. Inaczej lista skakałaby w środku walki.
+**Pułapka Godota:** funkcja statyczna o nazwie `reload` w `Settings` była przesłonięta przez wbudowaną funkcję każdego skryptu, która ustawia zmienne statyczne od nowa. Test pisał przez to do prawdziwych ustawień gracza. Funkcja nazywa się teraz `read_again`, a testy sprawdzają, że pracują na własnym pliku.
+**Zapis gry:** stan celów jest częścią migawki świata. Misja wczytana w połowie toczy się dalej dokładnie tak samo; pilnuje tego test.
+
+## D110. Troje ludzi idzie dalej
+**Decyzja:** po zwycięstwie gracz wybiera do trzech osób. Gra od razu proponuje najbardziej doświadczone i zapisuje wybór przy każdym kliknięciu, więc zamknięcie okna niczego nie gubi.
+**Dlaczego trzy:** tylu ludzi ma wieś na początku. Więcej osób wygrywałoby następną misję za gracza. Każdą misję da się wygrać także bez nich (symulacja poniżej).
+**Co przechodzi:** imię, twarz, zawód z awansem, przedmiot i zwierzę. Przedmiot, który ktoś przyniósł, nie leży drugi raz na mapie. Twarze już spotkane nie wracają jako obcy ludzie, a polegli nie wracają wcale.
+
+## D111. Trudność trzech pierwszych misji
+**Pomiar:** `tests/sim/campaign_sim.gd` gra prostym graczem, który robi to, o co proszą cele.
+- **Łąka nad rzeką:** wygrane 8 z 8 w 3 minuty, strat 0–4. To nauka i ma być łatwa.
+- **Mleczna Dolina:** wygrane 10 z 10 w 5 minut, bez pomocy trojga ludzi 5 z 5 w 6–7 minut. Napady zaczynają się w 180. sekundzie i rosną od 3 do 5 zbójów. Pierwsza wersja (napady po 2) nie zmuszała do niczego.
+- **Złote Łany:** pierwszą wersję (19 zbójów) wygrywał nawet gracz, który nic nie robił. Teraz przychodzi 48 zbójów w pięciu napadach. Kto się przygotuje, wygrywa 6 z 6 i traci do 5 osób i krów; z połową wojska 6 z 6 i do 9 strat; bez trojga ludzi 6 z 6 i do 10 strat. Kto nic nie robi, przegrywa 6 z 6. Przy 67 zbójach zaczynają się porażki, a przy 80 przegrywa każdy z tych graczy.
+**Czego to nie mówi:** skrypt zna misję i się nie waha. Człowiek będzie wolniejszy, więc prawdziwą trudność pokaże dopiero gra Tomka.
+**Kwestie bohaterów:** kto czeka, czeka najwyżej 5 sekund. Wcześniej stara podpowiedź wisiała jeszcze przy następnym celu.
+
+## D112. Pięć następnych misji i każda o czymś innym (0.17.0, decyzja Tomka)
+**Decyzja Tomka (26 grudnia 2026):** „Pasuje, rób dalsze”, po ocenie fabuły i trudności trzech pierwszych misji. Tamte trzy zostają bez zmian; inaczej kończy się tylko ostatnie zdanie misji 3, żeby prowadziło do czwartej.
+**Zasada:** żadna misja nie powtarza celu innej. Bez wsi (Wilcze Jary), eskorta i obrona wzgórza (Mokradła), zatrzymywanie wozów na dwóch drogach (Przełęcz), gospodarka i podział wojska (Wyspa), szturm (Gród).
+**Mapy:** te same duże mapy co w scenariuszach, z własnymi ludźmi, domami i murami zapisanymi w pliku misji. Scenariusze się nie zmieniły.
+**Nowe rodzaje celów:** jeńcy, zapasy, miejsca do zdobycia i utrzymania, wóz do odprowadzenia, wozy do zatrzymania, pokonanie jednej osoby. Każdy sprawdza ta sama klasa `Quest`, a miejsca rysuje `Spot`, wozy prowadzi `Cart`.
+
+## D113. Jedna decyzja, która coś kosztuje
+**Decyzja:** po piątej misji gracz oddaje bursztyn przodkom albo zatrzymuje go dla wsi. Oddany daje w misjach 6–8 pomoc ludzi z doliny. Zatrzymany daje zapas mleka i miodu, ale też więcej wrogów.
+**Dlaczego gra mówi o skutkach wprost:** drobny napis pod przyciskiem zapowiada, co się zmieni. Ukryta kara za decyzję uczyłaby tylko wczytywania zapisu.
+**Dlaczego nie ma złego zakończenia:** zatrzymanie bursztynu to trudniejsza droga, a nie błąd. W obu wariantach dolina jest wolna, a różni się to, kto odnosi bursztyn.
+**Jak to jest zapisane:** części misji mają pole `"if"`. `Quest` układa z nich misję na początku, więc reszta gry nie wie nic o decyzjach. Kto gra dalszą misję bez odpowiedzi, ten „oddał”.
+**Czego nie robię:** trzeciej możliwości (oddać bogom). Bogowie są odłożeni decyzją Tomka.
+
+## D114. Wóz, który gracz prowadzi, stojąc obok
+**Decyzja:** wozu się nie zaznacza i nie wydaje mu rozkazów. Jedzie za tym, kto przy nim jest, i zna swoją drogę.
+**Dlaczego:** osobny rodzaj rozkazu dla jednego przedmiotu w dwóch misjach trzeba by tłumaczyć. „Idź obok” tłumaczy się samo, a zbóje używają tej samej zasady: kto zostawi wóz, temu go zabiorą.
+**Rysunek:** wóz Tomka z paczki Zabudowa, wycięty z kępy trawy. Jest jednym obrazkiem, więc koła się nie kręcą.
+
+## D115. Wódz, którego rany się nie goją
+**Problem:** w pierwszej wersji wódz miał 420 punktów życia i padał w kilka sekund. Z 900 punktami i gojeniem się ran nieudany szturm nie dawał niczego: prosty gracz atakował w kółko i w 5 z 10 gier trudniejszego wariantu kończył po ponad 20 minutach albo wcale.
+**Decyzja:** 800 punktów życia, a rany przywódcy zostają. Zasada dotyczy tylko tych, którzy się poddają (pole `yields`), a rada w rogu ekranu mówi o niej graczowi.
+**Poddaje się zamiast ginąć:** opowieść potrzebuje go żywego, bo sam odnosi bursztyn do kurhanów. Ratibor, który też mówi dalej, zamiast ginąć odchodzi ranny.
+**Widoczny w tłumie:** większy, podwójny krąg i zawsze widoczny pasek życia.
+
+## D116. Trudność misji 4–8
+**Pomiar:** `tests/sim/campaign_sim.gd`, po 6 gier na misję i na wariant decyzji. Kto robi to, o co proszą cele, wygrał 48 z 48. Bez trojga ludzi z poprzednich misji 15 z 15. Kto nic nie robi, nie wygrał ani razu (0 z 10).
+**Straty:** od 0–8 osób w misjach 4–6, przez 2–9 na wyspie, do 9–14 w finale. Finał z zatrzymanym bursztynem kosztuje 18–32 osoby i zwykle potrzebuje drugiego szturmu.
+**Co poprawiły pomiary:** napady na wyspie narastały bez końca, więc nowe czekają, gdy na mapie jest ich już dwanaścioro. W finale zostało mniej straży przy dworze. Prosty gracz przegrywał też dlatego, że zostawiał oborę bez opieki; rada mówi teraz, żeby ktoś w niej został.
+**Czego to nie mówi:** to samo co w D111. Skrypt zna misję i się nie waha.
+
+## D117. Mosty rysowane odcinkami
+**Problem:** Mokradła Welesa miały w przeglądarce 20 klatek na sekundę, a inne mapy 50–70. Było tak już w wersji 0.15, tylko nikt nie zmierzył tej mapy. Wszystkie deski, kreski i słupki wszystkich mostów były jednym obiektem: 2800 poleceń rysowania w każdej klatce, także wtedy, gdy na ekranie nie było żadnego mostu.
+**Decyzja:** most dzieli się na odcinki po 20 desek. Każdy odcinek ma jedną tablicę trójkątów, więc jest jednym poleceniem, a silnik pomija odcinki poza ekranem.
+**Wynik:** 2957 poleceń w klatce zmieniło się w 159, praca strony na klatkę z 48 ms w 4 ms, a 20 klatek na sekundę w 51 (Chrome). Rysunek mostów jest ten sam.
+**Na przyszłość:** test pilnuje długości odcinków, a liczba poleceń na wszystkich dziesięciu mapach jest sprawdzona: od 105 do 188.
