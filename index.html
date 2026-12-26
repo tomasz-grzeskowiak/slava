@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAVA: play in the browser</title>
+<meta name="description" content="A real-time strategy game in a Slavic fantasy world: graze cows, keep bees, build a village and defend it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23b3262b' d='M16 1l4 7 8-4-4 8 7 4-7 4 4 8-8-4-4 7-4-7-8 4 4-8-7-4 7-4-4-8 8 4z'/></svg>">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<main id="page">
+  <div class="board">
+    <h1><img src="sign.png" width="550" height="232" alt="SLAVA"></h1>
+    <p class="motto" data-en="Milk and honey" data-pl="Mlekiem i miodem"></p>
+    <p class="lead"
+      data-en="A real-time strategy game in a Slavic fantasy world. Graze cows, keep bees, build a village and defend it."
+      data-pl="Strategia czasu rzeczywistego w świecie słowiańskiej fantastyki. Wypasaj krowy, hoduj pszczoły, zbuduj wioskę i jej broń."></p>
+    <button id="play" type="button"></button>
+    <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" hidden><span></span></div>
+    <p id="note" role="status"></p>
+    <dl>
+      <dt data-en="Left click, drag" data-pl="Lewy przycisk, ramka"></dt><dd data-en="select" data-pl="zaznacz"></dd>
+      <dt data-en="Right click" data-pl="Prawy przycisk"></dt><dd data-en="move, attack, build" data-pl="idź, atakuj, buduj"></dd>
+      <dt data-en="WASD, wheel" data-pl="WSAD, kółko"></dt><dd data-en="camera and zoom" data-pl="kamera i zoom"></dd>
+      <dt>F1</dt><dd data-en="menu and all keys" data-pl="menu i wszystkie klawisze"></dd>
+    </dl>
+    <p class="small"><span data-en="Author:" data-pl="Autor:"></span><a href="https://tomasz-grzeskowiak.github.io/" target="_blank" rel="noopener">Tomasz Grześkowiak</a><a href="https://github.com/tomasz-grzeskowiak/slava" target="_blank" rel="noopener" data-en="Code on GitHub" data-pl="Kod na GitHubie"></a></p>
+    <p class="small" data-en="Strongly inspired by the Polish games Polanie and Polanie II" data-pl="Gra bardzo silnie inspirowana grami Polanie i Polanie II"></p>
+    <p class="small">
+      <span id="version"></span>
+      <button type="button" class="tongue" data-tongue="en" lang="en">English</button>
+      <button type="button" class="tongue" data-tongue="pl" lang="pl">Polski</button>
+      <a href="credits.txt" data-en="Credits" data-pl="Licencje"></a>
+    </p>
+  </div>
+</main>
+<script>const FACTS = {"version": "0.15.0", "parts": [{"name": "slava.0.bin", "size": 42309860}], "herd": [{"name": "dog.bin", "size": 2112002}, {"name": "jagoda.bin", "size": 2947602}, {"name": "kalina.bin", "size": 3011041}, {"name": "pieguska.bin", "size": 2710620}, {"name": "siwka.bin", "size": 3610537}, {"name": "smietanka.bin", "size": 2660507}, {"name": "wolf.bin", "size": 3075304}, {"name": "zlotka.bin", "size": 3114042}], "engine": 32012415, "download": 51848303};</script>
+<script src="engine.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
