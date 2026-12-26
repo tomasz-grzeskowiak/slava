@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"warrior"
+name_key = "UNIT_WARRIOR"
+role_key = "ROLE_WARRIOR"
+visual_ids = PackedStringArray("woj_m", "woj_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 60
+speed = 2.1
+sight = 6
+recruit_time = 9.0
+cost = {
+"milk": 50
+}
+building = &"warriors_hut"
+specializations = Array[StringName]([&"swordsman", &"shieldbearer"])
+damage = 9
+attack_range = 0.5
+attack_cooldown = 1.1
+attack_clips = PackedStringArray("Blade_Slash", "Blade_Cut")

@@ -1,0 +1,23 @@
+{
+ "_note": "The side of the roof that can be seen in each picture of a house: left and right end of the ridge, right and left end of the eaves, in pixels of the file. Snow lies there in winter, smoke comes out of the ridge and a damaged house burns there.",
+ "woodcutters_hut_se": [[122, 57], [447, 137], [331, 360], [9, 250]],
+ "woodcutters_hut_sw": [[135, 137], [465, 53], [587, 244], [266, 365]],
+ "woodcutters_hut_ne": [[133, 136], [466, 53], [587, 242], [262, 369]],
+ "woodcutters_hut_nw": [[122, 56], [453, 136], [332, 369], [4, 245]],
+ "hunters_hut_se": [[127, 36], [450, 105], [331, 326], [8, 232]],
+ "hunters_hut_sw": [[129, 105], [458, 33], [563, 230], [248, 329]],
+ "hunters_hut_ne": [[130, 105], [448, 33], [570, 230], [249, 326]],
+ "hunters_hut_nw": [[115, 33], [446, 106], [326, 339], [4, 233]],
+ "warriors_hut_se": [[117, 46], [443, 146], [312, 355], [11, 249]],
+ "warriors_hut_sw": [[130, 145], [463, 46], [568, 245], [266, 356]],
+ "warriors_hut_ne": [[133, 147], [450, 46], [557, 251], [260, 364]],
+ "warriors_hut_nw": [[119, 46], [443, 146], [317, 362], [10, 247]],
+ "shrine_se": [[144, 40], [396, 98], [259, 320], [6, 253]],
+ "shrine_sw": [[162, 98], [406, 43], [555, 256], [317, 319]],
+ "shrine_ne": [[145, 129], [376, 57], [535, 272], [287, 350]],
+ "shrine_nw": [[157, 57], [408, 132], [270, 356], [4, 269]],
+ "barn_se": [[144, 49], [418, 121], [291, 361], [6, 266]],
+ "barn_sw": [[148, 121], [432, 46], [565, 259], [277, 359]],
+ "barn_ne": [[143, 123], [425, 50], [562, 268], [271, 370]],
+ "barn_nw": [[141, 49], [410, 122], [288, 368], [4, 270]]
+}

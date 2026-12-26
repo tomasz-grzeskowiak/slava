@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"shepherd"
+name_key = "UNIT_SHEPHERD"
+role_key = "ROLE_SHEPHERD"
+visual_ids = PackedStringArray("pasterz_m", "pasterz_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 35
+speed = 2.1
+sight = 6
+recruit_time = 8.0
+cost = {
+"milk": 35
+}
+building = &"hunters_hut"
+specializations = Array[StringName]([&"head_shepherd", &"beekeeper"])
+aura_radius = 5.0
+aura_appetite = 2.0
+tames = true

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"witch"
+name_key = "UNIT_WITCH"
+role_key = "ROLE_WITCH"
+visual_ids = PackedStringArray("wiedzma_k")
+visual_genders = PackedStringArray("f")
+max_hp = 40
+speed = 2.2
+sight = 6
+tier = 2
+upgrade_cost = {
+"honey": 12
+}
+damage = 4
+attack_range = 4.0
+attack_rate = 1.4
+ranged = true
+missile = "wisp"
+attack_clips = PackedStringArray("Cast_Staff")
+heal = 3
+heal_reach = 3.0
+heal_rest = 1.0
+curse_reach = 5.0
+curse_radius = 1.8
+curse_weaken = 0.4
+curse_slow = 0.4
+curse_time = 6.0
+curse_rest = 6.0
+building = &"woodcutters_hut"
+attack_cooldown = 1.6

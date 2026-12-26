@@ -1,0 +1,854 @@
+{
+ "apiary": {
+  "anchor": [
+   191,
+   391
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/apiary.png",
+  "scale": 0.6286,
+  "source": "01_Swiat/PNG/04_Zabudowania/02_Pasieka.png",
+  "source_sha256": "59e1875f064e2ea931a87c32d1d3cef4bd82766bddb5e2e6b61d3b4b4a50daac"
+ },
+ "bandit_camp": {
+  "anchor": [
+   223,
+   384
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/bandit_camp.png",
+  "scale": 0.6683,
+  "source": "01_Swiat/PNG/10_Miejsca/04_Zrujnowana_chata.png",
+  "source_sha256": "9f00b8a52729452fa8d54cec0fdf630ddf26009b49dce7d5891cc3dd7ab7246f"
+ },
+ "barn_ne": {
+  "anchor": [
+   279,
+   566
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/barn_ne.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/obora/obora_NE.png",
+  "source_sha256": "7bf4f7237cf70cd86a839faef64d90cec602ddcb0bb964d748781b6b99533cc9"
+ },
+ "barn_nw": {
+  "anchor": [
+   277,
+   563
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/barn_nw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/obora/obora_NW.png",
+  "source_sha256": "6a31d23b4101f37ee58b8aea9af3db64950f8b28d79ab02753eea3ffa0b8fee3"
+ },
+ "barn_se": {
+  "anchor": [
+   279,
+   560
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/barn_se.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/obora/obora_SE.png",
+  "source_sha256": "bf4dffebeb6c064d07698972a4258b5ac54a5741b9c99ef68ad9a27744e53252"
+ },
+ "barn_sw": {
+  "anchor": [
+   279,
+   558
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/barn_sw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/obora/obora_SW.png",
+  "source_sha256": "294e4d6f05f35912931b9deb52acb7d68a11e8a77685be3b105ac9dccc367031"
+ },
+ "burial_mound": {
+  "anchor": [
+   229,
+   389
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/burial_mound.png",
+  "scale": 0.5024,
+  "source": "01_Swiat/PNG/10_Miejsca/03_Kurhan.png",
+  "source_sha256": "1a2368c90243562228e7d0926a06dd960a6189ae4c048a467ef4483e2c7fee79"
+ },
+ "bush_berries": {
+  "anchor": [
+   69,
+   120
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/bush_berries.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/08_Przyroda/05_Podszyt_z_jagodami.png",
+  "source_sha256": "f46f12dbc685f5a06f01ba8a1b4012380b5b6e8391e3ba12c24706d0c9b82e67"
+ },
+ "churn": {
+  "anchor": [
+   88,
+   186
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/churn.png",
+  "scale": 0.5,
+  "shadow": [
+   0,
+   -30
+  ],
+  "source": "SLAVA-Zabudowa/Otoczenie/maselnica.png",
+  "source_sha256": "8c1c12ebda567df22749f4555ca1a73d51ed6638a19ed8345b69a386b04a01db"
+ },
+ "cottage": {
+  "anchor": [
+   216,
+   421
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/cottage.png",
+  "scale": 0.6623,
+  "source": "01_Swiat/PNG/04_Zabudowania/03_Chata_mieszkalna.png",
+  "source_sha256": "e5b54bbff3b093a7f422cb45a3e3d85c17e2bb2f836d26e85e908157a0c60059"
+ },
+ "defence_gate": {
+  "anchor": [
+   158,
+   426
+  ],
+  "path": "res://assets/world/defence_gate.png",
+  "portrait": [
+   0,
+   0,
+   304,
+   488
+  ],
+  "scale": 0.826,
+  "size": [
+   304,
+   488
+  ],
+  "source": "01_Swiat/PNG/02_Grod/04_Brama_grodu.png"
+ },
+ "defence_palisade": {
+  "ground": 214,
+  "path": "res://assets/world/defence_palisade.png",
+  "portrait": [
+   262,
+   0,
+   196,
+   206
+  ],
+  "post": [
+   200,
+   0,
+   62,
+   284
+  ],
+  "post_foot": [
+   31.0,
+   266
+  ],
+  "scale": 0.64,
+  "source": "01_Swiat/PNG/09_Infrastruktura/04_Palisada.png",
+  "tile": [
+   50,
+   250
+  ],
+  "variants": 3
+ },
+ "defence_tower": {
+  "anchor": [
+   157,
+   541
+  ],
+  "floor": [
+   43,
+   -312
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/defence_tower.png",
+  "scale": 0.78,
+  "source": "01_Swiat/PNG/02_Grod/03_Wieza_straznicza.png"
+ },
+ "defence_tower_back": {
+  "anchor": [
+   157,
+   541
+  ],
+  "floor": [
+   43,
+   -312
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/defence_tower_back.png",
+  "scale": 0.78,
+  "source": "01_Swiat/PNG/02_Grod/03_Wieza_straznicza.png"
+ },
+ "defence_tower_front": {
+  "anchor": [
+   157,
+   541
+  ],
+  "floor": [
+   43,
+   -312
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/defence_tower_front.png",
+  "scale": 0.78,
+  "source": "01_Swiat/PNG/02_Grod/03_Wieza_straznicza.png"
+ },
+ "defence_tower_front_back": {
+  "anchor": [
+   157,
+   541
+  ],
+  "floor": [
+   43,
+   -312
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/defence_tower_front_back.png",
+  "scale": 0.78,
+  "source": "01_Swiat/PNG/02_Grod/03_Wieza_straznicza.png"
+ },
+ "fallen_log": {
+  "anchor": [
+   68,
+   116
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/fallen_log.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/08_Przyroda/06_Powalony_pien.png",
+  "source_sha256": "d2ca60c1787c28ca0fdcdb2a7f9649dc85997e09950b9fbe249cc0aaf9fccaf8"
+ },
+ "flag": {
+  "anchor": [
+   9,
+   246
+  ],
+  "path": "res://assets/world/flag.png",
+  "scale": 0.384,
+  "source": "01_Swiat/PNG/02_Grod/03_Wieza_straznicza.png"
+ },
+ "herbalist": {
+  "anchor": [
+   218,
+   411
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/herbalist.png",
+  "scale": 0.6561,
+  "source": "01_Swiat/PNG/04_Zabudowania/06_Chata_zielarki.png",
+  "source_sha256": "782ad5c03fc5023ad70c6863acb021eecf730fd072cf7f3e21add2ac6f32439f"
+ },
+ "hunters_hut_ne": {
+  "anchor": [
+   283,
+   537
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/hunters_hut_ne.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_lowcow/chata_lowcow_NE.png",
+  "source_sha256": "50266f5cec3b1692722766b51c1001d11321223331145dc4f5fd7a75ea0dd422"
+ },
+ "hunters_hut_nw": {
+  "anchor": [
+   283,
+   539
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/hunters_hut_nw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_lowcow/chata_lowcow_NW.png",
+  "source_sha256": "6280e0aed80ad09194c00e0200179d0d80e289744ad418f207a246b7870fc58a"
+ },
+ "hunters_hut_se": {
+  "anchor": [
+   284,
+   536
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/hunters_hut_se.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_lowcow/chata_lowcow_SE.png",
+  "source_sha256": "752bade0e9cb5b54337a90381f7cc826e9fbc8a095ef2a351bab8f34d253869f"
+ },
+ "hunters_hut_sw": {
+  "anchor": [
+   279,
+   537
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/hunters_hut_sw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_lowcow/chata_lowcow_SW.png",
+  "source_sha256": "7b703b39742beebc0c83dbaf6e681bc12f62ffef5533689b417a94a71ff8090e"
+ },
+ "idol": {
+  "anchor": [
+   162,
+   381
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/idol.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/10_Miejsca/02_Drewniany_posag.png",
+  "source_sha256": "7466bade5ea009590efa96b725026b6c784b6b66e423238e57a57216e6f75837"
+ },
+ "item_doe_bow": {
+  "path": "res://assets/items/doe_bow.png",
+  "source": "Ikony/128/luk_lani.png",
+  "source_sha256": "a196eb3abd048da8225e963f4ebaa9ab2cac2f1b7661bf91cec3ffc3f7373004"
+ },
+ "item_forest_axe": {
+  "path": "res://assets/items/forest_axe.png",
+  "source": "Ikony/128/siekiera_borowa.png",
+  "source_sha256": "79ebac578a1ab697bb13fdc08cf2d946594a26f2cdbd9a8fd269714081dcb368"
+ },
+ "item_master_hammer": {
+  "path": "res://assets/items/master_hammer.png",
+  "source": "Ikony/128/mlotek_ciesli.png",
+  "source_sha256": "89a047954e28173173caf7be151d94de9f320b4295fc85d203d73d351781183c"
+ },
+ "item_oak_cleaver": {
+  "path": "res://assets/items/oak_cleaver.png",
+  "source": "Ikony/128/debowy_topor.png",
+  "source_sha256": "81d32fbae2c8fd7d3dd2abd6ed6c9f60788302b5b34abd6bb549a59b3b42fc5b"
+ },
+ "item_perun_axe": {
+  "path": "res://assets/items/perun_axe.png",
+  "source": "Ikony/128/topor_peruna.png",
+  "source_sha256": "658e01b2a952244dfd3ae2a9371c593923f67a561481ec6af750f6af1637a9e7"
+ },
+ "item_raven_bow": {
+  "path": "res://assets/items/raven_bow.png",
+  "source": "Ikony/128/kruczy_luk.png",
+  "source_sha256": "6fe777eef2c54aba6ab5b14b77c1f9d2377e3bc8b3c734ffed14b60613fcf138"
+ },
+ "item_svarog_hammer": {
+  "path": "res://assets/items/svarog_hammer.png",
+  "source": "Ikony/128/mlot_swaroga.png",
+  "source_sha256": "818b06ba031a39968b9c6664cfa41632ebe1729fb8f34c669347707bbaf2b2e0"
+ },
+ "manor": {
+  "anchor": [
+   243,
+   487
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/manor.png",
+  "scale": 0.7824,
+  "source": "01_Swiat/PNG/02_Grod/05_Dwor_w_palisadzie.png",
+  "source_sha256": "1b0165586c55802a72edfb338b7eb09b089aabbe4488e9852817f159aaa12cc3"
+ },
+ "portrait_dog": {
+  "anchor": [
+   75,
+   160
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/portrait_dog.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/01_Osada/06_Pies_pasterski.png",
+  "source_sha256": "57a9c79a90ecdaed24037a69052011adf49ad3c50d6ccc583426c7c86926a944"
+ },
+ "portrait_wolf": {
+  "anchor": [
+   85,
+   160
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/portrait_wolf.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/12_Zwierzeta/01_Wilk.png",
+  "source_sha256": "6420ee342bbf143c562d40f24a7190368a0dc32b0614adfa5e600c2abbcbf934"
+ },
+ "rocks": {
+  "anchor": [
+   124,
+   192
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/rocks.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/08_Przyroda/04_Omszale_glazy.png",
+  "source_sha256": "6536c1c7dd9633aafbea1ec871633604e900558c487df022a2151ccf5b5bd571"
+ },
+ "ruined_tower": {
+  "anchor": [
+   180,
+   513
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/ruined_tower.png",
+  "scale": 0.5888,
+  "source": "01_Swiat/PNG/10_Miejsca/05_Ruina_wiezy.png",
+  "source_sha256": "cbfa1ed5cc8b8e50109aefdbdb3bea7bd862874efcdefb8d0e1ba3bd2d05dcf8"
+ },
+ "ruins": {
+  "anchor": [
+   289,
+   378
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/ruins.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budowa/zgliszcza.png",
+  "source_sha256": "6e1a96f1c1afa5215186ad1bde4e9f82e32ff05eff81bbd0d5fc3697aeed9757"
+ },
+ "sacred_oak": {
+  "anchor": [
+   242,
+   542
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/sacred_oak.png",
+  "scale": 0.5535,
+  "source": "01_Swiat/PNG/10_Miejsca/01_Swiety_dab.png",
+  "source_sha256": "7acf1ad2e9a1eb4d1cad4f2074faa4e5347ca7e735b9d6f9e919a8db9709df92"
+ },
+ "shrine_ne": {
+  "anchor": [
+   265,
+   580
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/shrine_ne.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chram/chram_NE.png",
+  "source_sha256": "7e7bada3b807ba371ea60a01e1251febf1f23e66b66b74fe5199ee6a6533915d"
+ },
+ "shrine_nw": {
+  "anchor": [
+   267,
+   580
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/shrine_nw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chram/chram_NW.png",
+  "source_sha256": "edccff1365c76870853a5301ad0b14adbf40962f60de08fdea7306330613d212"
+ },
+ "shrine_se": {
+  "anchor": [
+   274,
+   559
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/shrine_se.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chram/chram_SE.png",
+  "source_sha256": "f1a04de162b9a8505fbbb597daab86adde4e89caf4461e62d9c05f9dfe3b7324"
+ },
+ "shrine_sw": {
+  "anchor": [
+   275,
+   557
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/shrine_sw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chram/chram_SW.png",
+  "source_sha256": "a7b1e8387b6cbc230c3764443e6f60dcec8b390d3730b7e4300ef04b5e733145"
+ },
+ "site_foundation": {
+  "anchor": [
+   274,
+   320
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/site_foundation.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budowa/fundament.png",
+  "source_sha256": "d02df52bd90dc020eea1655db5d4ef2811f64b84be0698bdc7a7ded3b680ca08"
+ },
+ "site_frame": {
+  "anchor": [
+   286,
+   525
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/site_frame.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budowa/wiezba.png",
+  "source_sha256": "d8385234e88382123920308ae048beca9288bb443ff62ecaeb4088a5bf9d2bed"
+ },
+ "site_walls": {
+  "anchor": [
+   285,
+   438
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/site_walls.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budowa/zrab.png",
+  "source_sha256": "90dcfd900817feb486af70cc3b8932bab41d57f484c3717e28efa1afed62e8a0"
+ },
+ "smithy": {
+  "anchor": [
+   200,
+   424
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/smithy.png",
+  "scale": 0.6579,
+  "source": "01_Swiat/PNG/04_Zabudowania/05_Kuznia.png",
+  "source_sha256": "a4e5f13c05f99eb7b03a90eef8f580ac0486131108fd7972a04faa8a6bdd932d"
+ },
+ "spring": {
+  "anchor": [
+   228,
+   445
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/spring.png",
+  "scale": 0.595,
+  "source": "01_Swiat/PNG/10_Miejsca/06_Lesne_zrodelko.png",
+  "source_sha256": "2b24a81a1b2899c0ad634a66bb330b1ef149d5ddcb6a4b81367d92631171f27f"
+ },
+ "stall": {
+  "anchor": [
+   199,
+   413
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/stall.png",
+  "scale": 0.6419,
+  "source": "01_Swiat/PNG/04_Zabudowania/04_Stoisko_kupieckie.png",
+  "source_sha256": "d8c5647db02c9f7ed508f68d3dc510f245751ee46583772291a243562b8a02b8"
+ },
+ "temple": {
+  "anchor": [
+   184,
+   460
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/temple.png",
+  "scale": 0.6667,
+  "source": "01_Swiat/PNG/02_Grod/06_Chram_z_posagami.png",
+  "source_sha256": "0df47998dd9991a4b1b38a97257f0df430cef6f15fc12b48dbb0a4ff8ae9dd46"
+ },
+ "tree_oak": {
+  "anchor": [
+   214,
+   460
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/tree_oak.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/08_Przyroda/01_Drzewo_lisciaste.png",
+  "source_sha256": "5520c98c5152c3321fd7cef9ded7dae2226837e3b847c4c38a8439589309435a"
+ },
+ "tree_spruce": {
+  "anchor": [
+   185,
+   480
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/tree_spruce.png",
+  "scale": 0.5,
+  "source": "01_Swiat/PNG/08_Przyroda/02_Swierki.png",
+  "source_sha256": "24dc00fa2162ae0d9d2247d2cba3e1802520caaea387d1f6ddc02cfc9f18d023"
+ },
+ "trough": {
+  "anchor": [
+   81,
+   186
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/trough.png",
+  "scale": 0.5,
+  "shadow": [
+   0,
+   -30
+  ],
+  "source": "SLAVA-Zabudowa/Otoczenie/poidlo.png",
+  "source_sha256": "dd56efdff07b74f32756f264686e1b9375c1108f303ab0c685b27bb597a6fc5f"
+ },
+ "warriors_hut_ne": {
+  "anchor": [
+   280,
+   560
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/warriors_hut_ne.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_wojow/chata_wojow_NE.png",
+  "source_sha256": "d877c7c9e58906f0452a79aeae13b2f6ff1ac6c011a7b284f634ce091cd6feb6"
+ },
+ "warriors_hut_nw": {
+  "anchor": [
+   277,
+   557
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/warriors_hut_nw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_wojow/chata_wojow_NW.png",
+  "source_sha256": "5df4acf865a77e9b9e761b96c7fe335f71dfe3ea6c79f98fec8a037867e1a784"
+ },
+ "warriors_hut_se": {
+  "anchor": [
+   284,
+   555
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/warriors_hut_se.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_wojow/chata_wojow_SE.png",
+  "source_sha256": "274fe354ee118395a39e9a97a45bc440c41bace36d816cf059d65119857b1723"
+ },
+ "warriors_hut_sw": {
+  "anchor": [
+   285,
+   553
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/warriors_hut_sw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_wojow/chata_wojow_SW.png",
+  "source_sha256": "ef0cb54d3ce485a06a258325846860b4b617c226cfffdd2abc9da84891a6dc72"
+ },
+ "well": {
+  "anchor": [
+   91,
+   267
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "path": "res://assets/world/well.png",
+  "scale": 0.5,
+  "shadow": [
+   0,
+   -30
+  ],
+  "source": "SLAVA-Zabudowa/Otoczenie/studnia.png",
+  "source_sha256": "73cf9221c8a17430b0e3202ec837480ea74156375eb09b6f5f29229e1111077c"
+ },
+ "woodcutters_hut_ne": {
+  "anchor": [
+   290,
+   573
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/woodcutters_hut_ne.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_drwali/chata_drwali_NE.png",
+  "source_sha256": "6563d5842b523ec341399fc7f265a28063e9387e434acf4c4cefc7766eeecb63"
+ },
+ "woodcutters_hut_nw": {
+  "anchor": [
+   286,
+   573
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/woodcutters_hut_nw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_drwali/chata_drwali_NW.png",
+  "source_sha256": "619f8f1626329ac69c084c754267190b58813cc516609cb39577fdcae9ef916b"
+ },
+ "woodcutters_hut_se": {
+  "anchor": [
+   303,
+   579
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/woodcutters_hut_se.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_drwali/chata_drwali_SE.png",
+  "source_sha256": "d1e499dd5f6a21a623a21d7f83375332d6be8c202c62c3e3d3fc19bc467c6030"
+ },
+ "woodcutters_hut_sw": {
+  "anchor": [
+   291,
+   577
+  ],
+  "frames": [
+   1,
+   1
+  ],
+  "grass": 62,
+  "path": "res://assets/world/woodcutters_hut_sw.png",
+  "scale": 0.5224,
+  "source": "SLAVA-Zabudowa/Budynki/chata_drwali/chata_drwali_SW.png",
+  "source_sha256": "260a74fbbe6b49f9808d684bdc1545ec11279ab6fa15950c3fea24028c257a07"
+ }
+}

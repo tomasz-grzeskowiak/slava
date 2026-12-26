@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/building_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"churn"
+name_key = "BUILDING_CHURN"
+role_key = "ROLE_CHURN"
+visual_id = "churn"
+footprint = Vector2i(1, 1)
+needs_road = false
+slots = 0
+max_hp = 60
+decor = true

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"woodcutter"
+name_key = "UNIT_WOODCUTTER"
+role_key = "ROLE_WOODCUTTER"
+visual_ids = PackedStringArray("drwal_m", "drwal_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 45
+speed = 2.2
+sight = 6
+recruit_time = 6.0
+cost = {
+"milk": 35
+}
+building = &"woodcutters_hut"
+specializations = Array[StringName]([&"axeman", &"carpenter"])
+damage = 7
+attack_range = 0.45
+attack_cooldown = 1.1
+build_rate = 1.0
+attack_clips = PackedStringArray("Attack_Diagonal", "Attack_Slash", "Attack_Overhead")

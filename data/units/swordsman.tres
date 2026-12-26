@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"swordsman"
+name_key = "UNIT_SWORDSMAN"
+role_key = "ROLE_SWORDSMAN"
+visual_ids = PackedStringArray("miecznik_m", "miecznik_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 75
+speed = 2.1
+sight = 6
+tier = 2
+building = &"warriors_hut"
+upgrade_cost = {
+"honey": 12
+}
+damage = 15
+attack_range = 0.7
+attack_cooldown = 1.1
+attack_clips = PackedStringArray("Sword_Sweep", "Sword_Chop")
+sweep_clip = "Sword_Sweep"
+sweep_targets = 2

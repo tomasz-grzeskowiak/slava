@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"hunter"
+name_key = "UNIT_HUNTER"
+role_key = "ROLE_HUNTER"
+visual_ids = PackedStringArray("lowca_m", "lowca_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 40
+speed = 2.4
+sight = 9
+tier = 2
+building = &"hunters_hut"
+upgrade_cost = {
+"honey": 10
+}
+damage = 7
+attack_range = 5.0
+attack_cooldown = 1.5
+ranged = true
+attack_clips = PackedStringArray("Attack_Bow")
+attack_rate = 1.25
+trap_limit = 3
+trap_damage = 18
+trap_hold = 4.0
+companion_bonus = 2.0

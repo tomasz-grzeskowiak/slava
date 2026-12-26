@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"archer"
+name_key = "UNIT_ARCHER"
+role_key = "ROLE_ARCHER"
+visual_ids = PackedStringArray("lucznik_m", "lucznik_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 35
+speed = 2.3
+sight = 8
+recruit_time = 7.0
+cost = {
+"milk": 45
+}
+building = &"hunters_hut"
+specializations = Array[StringName]([&"marksman", &"hunter"])
+damage = 6
+attack_range = 5.0
+attack_cooldown = 1.6
+ranged = true
+attack_clips = PackedStringArray("Attack_Bow")
+attack_rate = 1.25

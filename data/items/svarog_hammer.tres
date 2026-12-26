@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"svarog_hammer"
+name_key = "ITEM_SVAROG_HAMMER"
+effect_key = "ITEM_SVAROG_HAMMER_EFFECT"
+trades = Array[StringName]([&"carpenter"])
+power = 3
+repair_bonus = 0.3
+ward_share = 0.3
+ward_time = 15.0
+ward_reach = 8.0
+ward_rest = 45.0

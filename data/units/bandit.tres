@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"bandit"
+name_key = "UNIT_BANDIT"
+role_key = "ROLE_BANDIT"
+visual_ids = PackedStringArray("zboj_m", "zboj_k")
+visual_genders = PackedStringArray("m", "f")
+face_pool = "bandit"
+max_hp = 40
+speed = 2.0
+sight = 6
+building = &"bandit_camp"
+damage = 6
+attack_range = 0.45
+attack_cooldown = 1.2
+attack_clips = PackedStringArray("Attack_Diagonal", "Attack_Overhead", "Attack_Slash")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"storyteller"
+name_key = "UNIT_STORYTELLER"
+role_key = "ROLE_STORYTELLER"
+visual_ids = PackedStringArray("bajarz_m", "bajarz_k")
+max_hp = 46
+speed = 2.2
+tier = 2
+upgrade_cost = {
+"honey": 12
+}
+song_radius = 5.0
+song_rate = 1.25
+song_guard = 0.25
+idle_clip = "Play"
+visual_genders = PackedStringArray("m", "f")
+sight = 6
+building = &"shrine"

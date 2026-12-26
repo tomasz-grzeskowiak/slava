@@ -1,0 +1,461 @@
+{
+ "id": "meadow_01",
+ "title_key": "MAP_MEADOW_01",
+ "start_camera": [14, 14],
+ "rows": [
+  "TTTTSTSSTTSTSTSSTSSSTSSSSSTSSTTSTTSSSTTTSTSS",
+  "TSTTSSTTSTSSSSSSSTTTSTTSTSSTTTSTTTTTSTSSTTTT",
+  "SS.S.T..TT.SSSSST.T.....T.TT.T....S..ST.SSTT",
+  "TTT.TTSS..S..TST.SSTSSTS...TT.T.T..S.T.TTSSS",
+  "TSTS.............................f......STSS",
+  "ST.T.f.........l.................TTT....SSTS",
+  "TSS.TSf...........,,,.........SSfTfTTSS.Ss~~",
+  "STTTSfTT.........,,,,,........TTSTTSSfs~~~~~",
+  "SS.SSTST........,,,,,,,......TffTTfSSs~~~~SS",
+  "SSSSTTTS........,,,,,,,.....fSTTTTTfs~~~sSTS",
+  "ST.SST..........,,,,,,,......TSSTSSs~~~sTSST",
+  "SSS..S...........,,,,,.......TSTfSfs~~sTfSSS",
+  "____________________,.........SfTTs~~~TT.TTS",
+  "ST.S..........._..._..........SSTTs~~sf...TT",
+  "SS.T...,,......_..._...........ffS~~~T...STT",
+  "TTS...,,,......_....,,,.........fs~~sT....TS",
+  "SS.T.,,,,,,,..._...,,,,,.........s~~s.....TS",
+  "ST...,,,,,,,..._...,,,,,.........~~~.....SST",
+  "TS...,,,,,,,..._...,,,,,........==~s..b..TTS",
+  "SSS...,,,,,...._....,,,........r~==.....SSSS",
+  "ST.T...,,,....._............b..s~~~.....S.TS",
+  "TTST........r.._............b.s~~~~......STS",
+  "TS............._............ss~~~s.......SST",
+  "TS............._.........Tss~~~~s.....b...TT",
+  "SS.T..........._.......ss~~~~~~s.........SST",
+  "TSS............_b....s~~~~~~~s..........STSS",
+  "TTS............___.s~~~~~~ss...l........S.ST",
+  "STSS............._s~~~~ss...............STSS",
+  "TSTT..TfS........=~~~ss.................SSST",
+  "SS.T.TTTSTTTS...s=~~s...................TSTS",
+  "TS.TTfTfSSTTf...s==~.r..................TTST",
+  "TSSTTTffTTTSTS..~~=__.....................ST",
+  "ST..STTTSfSTST.s~~s._..............r....TTST",
+  "STSTSTfSTfSTff.~~~..________________________",
+  "TS.SSfSSfTfTTTs~~s.....................l..TT",
+  "SS..fSfSfffST.s~~s......................TTSS",
+  "ST..TSTTSfTT..~~~.......................STTS",
+  "ST....TfSSf..s~~s......r.b......r.......TSTS",
+  "TSTT...fSTT..~~~s.........................TS",
+  "SS.T........s~~s........................T.TS",
+  "TT.SSS.S...s~~~sTT....T...STS...TT.TTS...STT",
+  "TT.T.ST.TTS~~~sT..ST.S..ST.T.TS.T.SSSS.STTST",
+  "STSTSSSTS~~~~SSSSSTTSSSTSSSTSSSTTSSTTSSTSTTT",
+  "TSSSTT~~~~~~SSTTTTSSSTTTTTTTTSSTSTTTSTSTTTSS"
+ ],
+ "entities": [
+  {
+   "type": "building",
+   "id": "barn",
+   "cell": [13, 10],
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "woodcutters_hut",
+   "cell": [17, 13],
+   "owner": 0
+  },
+  {
+   "type": "building",
+   "id": "bandit_camp",
+   "cell": [32, 31],
+   "owner": 1
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "cell": [14, 13],
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "cell": [12, 13],
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "cell": [15, 13],
+   "owner": 0
+  },
+  {
+   "type": "unit",
+   "id": "woodcutter",
+   "cell": [16, 16],
+   "owner": 0,
+   "look": "c01",
+   "name": "Witomir"
+  },
+  {
+   "type": "unit",
+   "id": "woodcutter",
+   "cell": [17, 17],
+   "owner": 0,
+   "look": "c06",
+   "name": "Miłka"
+  },
+  {
+   "type": "unit",
+   "id": "archer",
+   "cell": [12, 15],
+   "owner": 0,
+   "look": "c16",
+   "name": "Dobrawa"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "cell": [31, 34],
+   "owner": 1,
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit",
+   "cell": [34, 32],
+   "owner": 1,
+   "ai": "guard"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "cell": [32, 34],
+   "owner": 1,
+   "ai": "guard"
+  },
+  {
+   "type": "decor",
+   "visual": "sacred_oak",
+   "cell": [22, 5],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "burial_mound",
+   "cell": [24, 30],
+   "blocks": true
+  },
+  {
+   "type": "item",
+   "id": "raven_bow",
+   "cell": [23, 6]
+  },
+  {
+   "type": "item",
+   "id": "oak_cleaver",
+   "cell": [26, 31]
+  },
+  {
+   "type": "item",
+   "id": "master_hammer",
+   "cell": [5, 24]
+  },
+  {
+   "type": "item",
+   "id": "forest_axe",
+   "cell": [38, 25]
+  },
+  {
+   "type": "decor",
+   "visual": "well",
+   "cell": [14, 8],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "churn",
+   "cell": [12, 8],
+   "blocks": true
+  },
+  {
+   "type": "decor",
+   "visual": "trough",
+   "cell": [11, 10],
+   "blocks": true
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 1,
+   "cell": [31, 25]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 1,
+   "cell": [31, 38]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 2,
+   "cell": [24, 18]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 2,
+   "cell": [28, 18]
+  },
+  {
+   "type": "unit",
+   "id": "cow",
+   "owner": 2,
+   "cell": [8, 25]
+  },
+  {
+   "type": "companion",
+   "id": "wolf",
+   "owner": 2,
+   "cell": [26, 6]
+  },
+  {
+   "type": "building",
+   "id": "gate",
+   "cell": [28, 32],
+   "owner": 1,
+   "front": "RIGHT"
+  },
+  {
+   "type": "building",
+   "id": "gate",
+   "cell": [37, 32],
+   "owner": 1,
+   "front": "RIGHT"
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 28],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 29],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 30],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 31],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 35],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [28, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [29, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [29, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [30, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [30, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [31, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [31, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [32, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [32, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [33, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [33, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [34, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [34, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [35, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [35, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [36, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [36, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 27],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 28],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 29],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 30],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 31],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 35],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "palisade",
+   "cell": [37, 36],
+   "owner": 1
+  },
+  {
+   "type": "building",
+   "id": "watchtower",
+   "cell": [29, 31],
+   "owner": 1,
+   "front": "RIGHT"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "cell": [29, 31],
+   "owner": 1,
+   "ai": "tower",
+   "tower": [29, 31]
+  },
+  {
+   "type": "building",
+   "id": "watchtower",
+   "cell": [29, 34],
+   "owner": 1,
+   "front": "RIGHT"
+  },
+  {
+   "type": "unit",
+   "id": "bandit_archer",
+   "cell": [29, 34],
+   "owner": 1,
+   "ai": "tower",
+   "tower": [29, 34]
+  }
+ ],
+ "starts": [[14, 11], [24, 34]],
+ "raids": {
+  "first": 150,
+  "interval": 100,
+  "sizes": [
+   2,
+   3,
+   3,
+   4,
+   4,
+   5
+  ],
+  "archers_from": 2,
+  "guards": 3,
+  "reinforce": 40
+ },
+ "objective_key": "OBJ_MEADOW_01"
+}

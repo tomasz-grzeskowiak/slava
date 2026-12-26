@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"skomorokh"
+name_key = "UNIT_SKOMOROKH"
+role_key = "ROLE_SKOMOROKH"
+visual_ids = PackedStringArray("skomoroch_m", "skomoroch_k")
+max_hp = 44
+speed = 2.4
+tier = 2
+upgrade_cost = {
+"honey": 12
+}
+song_radius = 5.0
+song_rate = 1.45
+song_pace = 1.25
+idle_clip = "Play_Dance"
+visual_genders = PackedStringArray("m", "f")
+sight = 6
+building = &"shrine"

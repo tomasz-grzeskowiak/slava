@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"guard"
+name_key = "UNIT_GUARD"
+role_key = "ROLE_GUARD"
+visual_ids = PackedStringArray("straznik_m", "straznik_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 80
+speed = 2.1
+sight = 6
+tier = 2
+building = &"warriors_hut"
+upgrade_cost = {
+"honey": 12
+}
+damage = 9
+attack_range = 1.3
+attack_cooldown = 1.2
+attack_clips = PackedStringArray("Attack_Thrust")
+armour = 0.3
+flinch_clip = "Block"

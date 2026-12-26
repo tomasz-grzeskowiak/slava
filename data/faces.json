@@ -1,0 +1,11 @@
+{
+ "_note": "Who may look like what. Ids are faces in assets/people/people.json. The people of the village come from data/characters.json; the faces below are for the time when all ten characters of a trade have come. The rough faces belong to the bandits, whose hats, hoods and black clothes come with their trade.",
+ "village": {
+  "m": ["t01", "t02", "t03", "t04", "t05", "t07", "t08", "t09", "t10", "t25", "t26", "t27", "t28", "t29", "t32", "t52", "t53", "t62", "t63", "t67", "t68"],
+  "f": ["t13", "t14", "t15", "t16", "t17", "t19", "t20", "t21", "t23", "t24", "t37", "t38", "t39", "t40", "t41", "t44", "t45", "t56", "t57", "t58", "t59", "t69", "t71", "t72"]
+ },
+ "bandit": {
+  "m": ["t11", "t12", "t30", "t33", "t34", "t49", "t51", "t61", "t64", "t66"],
+  "f": ["t43", "t46", "t47", "t55", "t70"]
+ }
+}

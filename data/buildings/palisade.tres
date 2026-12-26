@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/building_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"palisade"
+name_key = "BUILDING_PALISADE"
+role_key = "ROLE_PALISADE"
+visual_id = "defence_palisade"
+footprint = Vector2i(1, 1)
+needs_road = false
+slots = 0
+max_hp = 140
+buildable = true
+wall = true
+cost = {
+"milk": 3
+}
+build_time = 3.0

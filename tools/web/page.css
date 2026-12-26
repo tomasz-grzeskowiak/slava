@@ -1,0 +1,58 @@
+/* The page before the game: the same village, sign and colours as the first screen inside it. */
+@font-face { font-family: "Bona Nova"; src: url("BonaNova-Bold.ttf"); font-weight: 700; font-display: swap; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #1b120d; color: #f0dfbe; }
+body { font: 17px/1.5 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+[hidden] { display: none !important; }
+
+#canvas { position: fixed; inset: 0; display: block; outline: none; touch-action: none; }
+
+#page {
+  position: fixed; inset: 0; overflow: auto; display: flex; align-items: center;
+  background: linear-gradient(90deg, #140d0aee 0, #140d0ae0 26rem, #140d0a00 58rem), url("village.jpg") 70% center / cover;
+  transition: opacity .6s;
+}
+#page.gone { opacity: 0; pointer-events: none; }
+
+.board { width: min(29rem, 100%); margin: auto 0 auto clamp(0rem, 4vw, 5rem); padding: 1.5rem; text-align: center; }
+h1 { margin: 0; }
+h1 img { width: min(24rem, 100%); height: auto; display: block; margin: auto; }
+.motto { margin: .9rem 0 .5rem; font: 700 1.45rem/1.3 "Bona Nova", Georgia, serif; }
+.lead { margin: 0 0 1.4rem; }
+
+#play {
+  min-width: 19rem; padding: .8rem 1.5rem; cursor: pointer;
+  font: 700 1.35rem/1.2 "Bona Nova", Georgia, serif; color: #fff3d8;
+  background: linear-gradient(#97572f, #74401f); border: 2px solid #3b2013; border-radius: 6px;
+  box-shadow: inset 0 1px #c98a55, 0 4px 14px #0008;
+}
+#play:hover:enabled { background: linear-gradient(#ad6738, #864b25); }
+#play:disabled { cursor: default; opacity: .75; }
+button:focus-visible { outline: 3px solid #f0b34a; outline-offset: 3px; }
+
+#bar { height: 12px; margin: 1.1rem auto 0; max-width: 19rem; background: #2a1a12; border: 1px solid #6b4326; border-radius: 6px; overflow: hidden; }
+#bar span { display: block; height: 100%; width: 0; background: linear-gradient(#f3bd57, #d98a24); transition: width .2s; }
+#note { min-height: 1.5em; margin: .5rem 0 1rem; font-size: .95rem; color: #d9c49c; }
+#note.bad { color: #ffb49c; }
+
+dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: .15rem 1.1rem; margin: 0 0 1.3rem; font-size: .95rem; text-align: left; }
+dt { color: #f0b34a; }
+dd { margin: 0; }
+
+.small { margin: 0; font-size: .85rem; color: #cbb58d; }
+.tongue { margin-left: .6rem; padding: .2rem .5rem; font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+.small a { margin-left: .6rem; color: inherit; }
+.tongue:hover { text-decoration: underline; }
+.tongue[aria-pressed="true"] { border-color: #8a6238; color: #fff3d8; }
+
+@media (max-width: 58rem) {
+  #page { background: linear-gradient(#140d0ad0, #140d0ad0), url("village.jpg") 70% center / cover; }
+  .board { margin: auto; }
+}
+@media (max-height: 44rem) {
+  h1 img { width: 17rem; }
+  .motto { margin-top: .4rem; }
+  .lead { margin-bottom: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

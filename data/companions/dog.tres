@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CompanionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/companion_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"dog"
+name_key = "COMPANION_DOG"
+role_key = "ROLE_DOG"
+skin = "dog"
+portrait = "portrait_dog"
+trades = Array[StringName]([&"shepherd"])
+cost = {
+"milk": 50
+}
+recruit_time = 8.0
+damage = 3
+reach = 4.0
+cooldown = 2.0
+speed = 4.0
+aura_bonus = 3.0
+herd_speed = 1.3

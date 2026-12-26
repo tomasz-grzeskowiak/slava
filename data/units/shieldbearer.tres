@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"shieldbearer"
+name_key = "UNIT_SHIELDBEARER"
+role_key = "ROLE_SHIELDBEARER"
+visual_ids = PackedStringArray("tarczownik_m", "tarczownik_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 90
+speed = 2.1
+sight = 6
+tier = 2
+building = &"warriors_hut"
+upgrade_cost = {
+"honey": 12
+}
+damage = 9
+attack_range = 0.5
+attack_cooldown = 1.1
+attack_clips = PackedStringArray("Attack_Slash", "Attack_Diagonal", "Shield_Bash")
+bash_clip = "Shield_Bash"
+bash_time = 1.5
+armour = 0.4
+flinch_clip = "Block"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/building_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"watchtower"
+name_key = "BUILDING_WATCHTOWER"
+role_key = "ROLE_WATCHTOWER"
+visual_id = "defence_tower"
+front = 1
+door = 1
+slots = 0
+max_hp = 300
+buildable = true
+garrison = 1
+garrison_range = 2.0
+garrison_sight = 3
+cost = {
+"milk": 50
+}
+build_time = 16.0

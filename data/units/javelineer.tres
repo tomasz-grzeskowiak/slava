@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"javelineer"
+name_key = "UNIT_JAVELINEER"
+role_key = "ROLE_JAVELINEER"
+visual_ids = PackedStringArray("oszczepnik_m", "oszczepnik_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 55
+speed = 2.2
+sight = 8
+tier = 2
+building = &"warriors_hut"
+upgrade_cost = {
+"honey": 12
+}
+damage = 8
+attack_range = 4.5
+attack_cooldown = 1.8
+ranged = true
+missile = "throw"
+far_from = 1.3
+far_damage = 9
+attack_clips = PackedStringArray("Attack_Throw")
+melee_to = 1.3
+melee_clips = PackedStringArray("Javelin_Thrust")
+melee_cooldown = 1.2

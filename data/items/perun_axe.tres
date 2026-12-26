@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"perun_axe"
+name_key = "ITEM_PERUN_AXE"
+effect_key = "ITEM_PERUN_AXE_EFFECT"
+trades = Array[StringName]([&"axeman"])
+power = 3
+storm_targets = 2
+storm_share = 2.0
+storm_reach = 4.0
+storm_rest = 8.0

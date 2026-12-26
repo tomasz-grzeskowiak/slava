@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/building_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"apiary"
+name_key = "BUILDING_APIARY"
+role_key = "ROLE_APIARY"
+visual_id = "apiary"
+footprint = Vector2i(2, 2)
+front = 1
+needs_road = false
+slots = 0
+max_hp = 200
+buildable = true
+cost = {
+"milk": 50
+}
+build_time = 14.0
+makes_honey = true

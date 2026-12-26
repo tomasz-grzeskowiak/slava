@@ -1,0 +1,99 @@
+{
+ "_note": "Ready-made people of the village: ten for every trade that a house recruits. A recruit is one of them as long as any is left; then come the faces of data/faces.json with a random name. The game reads the id and the name; the rest is the recipe for tools/import_motion.py and tools/heads.py: numbers of the face and the hair in the pack, colour of the hair, beard (a piece of tools/beards.py), skin, mark, jewel and hat, how broad (bulk) and tall (height) the person is among others of the trade. After a change of a recipe run tools/import_motion.py --looks again.",
+ "woodcutter": [
+  {"id": "c01", "name": "Witomir", "gender": "m", "face": 1, "hair": 4, "colour": "dark", "beard": "k03", "bulk": 1.04},
+  {"id": "c02", "name": "Dobromił", "gender": "m", "face": 10, "hair": 12, "colour": "ginger", "beard": "d03", "skin": 0, "bulk": 1.08},
+  {"id": "c03", "name": "Jarogniew", "gender": "m", "face": 4, "hair": 3, "colour": "honey", "beard": "k09", "hat": "headband"},
+  {"id": "c04", "name": "Boguchwał", "gender": "m", "face": 28, "hair": 31, "colour": "auburn", "beard": "d04", "bulk": 1.12, "height": 0.98},
+  {"id": "c05", "name": "Mścisław", "gender": "m", "face": 29, "hair": 36, "colour": "cocoa", "beard": "d07", "jewel": "gold"},
+  {"id": "c06", "name": "Miłka", "gender": "f", "face": 17, "hair": 53, "colour": "blond", "skin": 0},
+  {"id": "c07", "name": "Bogna", "gender": "f", "face": 41, "hair": 42, "colour": "ginger", "skin": 0, "mark": "freckles"},
+  {"id": "c08", "name": "Dąbrówka", "gender": "f", "face": 14, "hair": 41, "colour": "auburn", "jewel": "coral", "bulk": 1.05},
+  {"id": "c09", "name": "Zora", "gender": "f", "face": 38, "hair": 85, "colour": "honey"},
+  {"id": "c10", "name": "Sława", "gender": "f", "face": 45, "hair": 48, "colour": "dark", "jewel": "gold"}
+ ],
+ "archer": [
+  {"id": "c11", "name": "Gniewosz", "gender": "m", "face": 3, "hair": 70, "colour": "honey", "beard": "k02", "skin": 0, "jewel": "silver"},
+  {"id": "c12", "name": "Lesław", "gender": "m", "face": 2, "hair": 32, "colour": "umber", "beard": "k05"},
+  {"id": "c13", "name": "Dobrogost", "gender": "m", "face": 62, "hair": 65, "colour": "cocoa", "beard": "k01"},
+  {"id": "c14", "name": "Zbigniew", "gender": "m", "face": 27, "hair": 1, "colour": "blond", "skin": 0},
+  {"id": "c15", "name": "Radosław", "gender": "m", "face": 26, "hair": 28, "colour": "black", "beard": "k06", "mark": "brow_scar"},
+  {"id": "c16", "name": "Dobrawa", "gender": "f", "face": 13, "hair": 56, "colour": "auburn", "skin": 0, "mark": "freckles"},
+  {"id": "c17", "name": "Jagna", "gender": "f", "face": 72, "hair": 95, "colour": "copper"},
+  {"id": "c18", "name": "Bożena", "gender": "f", "face": 40, "hair": 87, "colour": "blond", "skin": 0, "mark": "mole"},
+  {"id": "c19", "name": "Żywia", "gender": "f", "face": 57, "hair": 52, "colour": "ash"},
+  {"id": "c20", "name": "Niemira", "gender": "f", "face": 16, "hair": 44, "colour": "black", "jewel": "jade"}
+ ],
+ "warrior": [
+  {"id": "c21", "name": "Borzymir", "gender": "m", "face": 8, "hair": 73, "colour": "dark", "beard": "d12", "bulk": 1.08},
+  {"id": "c22", "name": "Świętopełk", "gender": "m", "face": 67, "hair": 79, "colour": "blond", "beard": "d08"},
+  {"id": "c23", "name": "Ścibor", "gender": "m", "face": 52, "hair": 74, "colour": "ginger", "beard": "w12", "skin": 0},
+  {"id": "c24", "name": "Wojsław", "gender": "m", "face": 7, "hair": 80, "colour": "cocoa", "beard": "k04", "jewel": "silver"},
+  {"id": "c25", "name": "Gromisław", "gender": "m", "face": 63, "hair": 33, "colour": "black", "beard": "d11", "bulk": 1.06},
+  {"id": "c26", "name": "Bogusława", "gender": "f", "face": 69, "hair": 92, "colour": "red", "bulk": 1.04},
+  {"id": "c27", "name": "Wszemiła", "gender": "f", "face": 20, "hair": 21, "colour": "copper", "jewel": "gold", "hat": "circlet"},
+  {"id": "c28", "name": "Gniewka", "gender": "f", "face": 59, "hair": 58, "colour": "umber"},
+  {"id": "c29", "name": "Radomiła", "gender": "f", "face": 44, "hair": 63, "colour": "blond", "skin": 0, "jewel": "silver", "mark": "indigo"},
+  {"id": "c30", "name": "Mirosława", "gender": "f", "face": 24, "hair": 89, "colour": "dark"}
+ ],
+ "spearman": [
+  {"id": "c31", "name": "Sobiesław", "gender": "m", "face": 32, "hair": 66, "colour": "black", "beard": "k08", "height": 1.02},
+  {"id": "c32", "name": "Ziemowit", "gender": "m", "face": 68, "hair": 75, "colour": "honey", "beard": "k10"},
+  {"id": "c33", "name": "Przemysław", "gender": "m", "face": 53, "hair": 84, "colour": "brown", "beard": "w03"},
+  {"id": "c34", "name": "Kazimir", "gender": "m", "face": 26, "hair": 10, "colour": "blond", "beard": "w05", "skin": 0},
+  {"id": "c35", "name": "Władybor", "gender": "m", "face": 5, "hair": 67, "colour": "grey", "beard": "d02", "jewel": "silver", "height": 1.02},
+  {"id": "c36", "name": "Witosława", "gender": "f", "face": 58, "hair": 54, "colour": "black"},
+  {"id": "c37", "name": "Jaromira", "gender": "f", "face": 71, "hair": 94, "colour": "blond", "skin": 0},
+  {"id": "c38", "name": "Ludmiła", "gender": "f", "face": 19, "hair": 16, "colour": "dark"},
+  {"id": "c39", "name": "Stanisława", "gender": "f", "face": 41, "hair": 45, "colour": "honey", "jewel": "pearl"},
+  {"id": "c40", "name": "Czesława", "gender": "f", "face": 56, "hair": 93, "colour": "ginger", "skin": 0}
+ ],
+ "shepherd": [
+  {"id": "c41", "name": "Miłosz", "gender": "m", "face": 9, "hair": 25, "colour": "blond", "skin": 0, "mark": "freckles"},
+  {"id": "c42", "name": "Radomir", "gender": "m", "face": 1, "hair": 9, "colour": "ginger", "beard": "k11", "skin": 0},
+  {"id": "c43", "name": "Lubomir", "gender": "m", "face": 25, "hair": 30, "colour": "cocoa", "bulk": 1.06},
+  {"id": "c44", "name": "Wojmir", "gender": "m", "face": 3, "hair": 72, "colour": "brown", "beard": "w02"},
+  {"id": "c45", "name": "Bogdan", "gender": "m", "face": 27, "hair": 62, "colour": "honey", "beard": "d01", "skin": 0},
+  {"id": "c46", "name": "Mila", "gender": "f", "face": 15, "hair": 47, "colour": "ginger", "skin": 0, "mark": "freckles"},
+  {"id": "c47", "name": "Dobroniega", "gender": "f", "face": 37, "hair": 59, "colour": "blond", "skin": 0},
+  {"id": "c48", "name": "Wanda", "gender": "f", "face": 21, "hair": 86, "colour": "cocoa"},
+  {"id": "c49", "name": "Milena", "gender": "f", "face": 40, "hair": 43, "colour": "copper", "bulk": 1.05, "mark": "freckles", "skin": 0},
+  {"id": "c50", "name": "Luba", "gender": "f", "face": 37, "hair": 51, "colour": "umber", "hat": "wreath"}
+ ],
+ "herbalist": [
+  {"id": "c51", "name": "Kwieta", "gender": "f", "face": 22, "hair": 23, "colour": "honey", "bulk": 0.98},
+  {"id": "c52", "name": "Zielisława", "gender": "f", "face": 39, "hair": 8, "colour": "ginger", "skin": 0, "mark": "freckles"},
+  {"id": "c53", "name": "Rosława", "gender": "f", "face": 42, "hair": 50, "colour": "chestnut", "jewel": "jade"},
+  {"id": "c54", "name": "Drogomiła", "gender": "f", "face": 14, "hair": 20, "colour": "black", "jewel": "gold"},
+  {"id": "c55", "name": "Lutosława", "gender": "f", "face": 19, "hair": 40, "colour": "copper", "height": 1.02},
+  {"id": "c56", "name": "Miłosława", "gender": "f", "face": 37, "hair": 18, "colour": "blond", "skin": 0},
+  {"id": "c57", "name": "Rzepicha", "gender": "f", "face": 18, "hair": 6, "colour": "white", "height": 0.96, "jewel": "amber"},
+  {"id": "c58", "name": "Wielisława", "gender": "f", "face": 44, "hair": 15, "colour": "umber", "jewel": "coral"},
+  {"id": "c59", "name": "Witomiła", "gender": "f", "face": 23, "hair": 46, "colour": "dark", "jewel": "silver"},
+  {"id": "c60", "name": "Jasna", "gender": "f", "face": 48, "hair": 49, "colour": "ash", "bulk": 1.06}
+ ],
+ "priest": [
+  {"id": "c61", "name": "Wielimir", "gender": "m", "face": 54, "hair": 64, "colour": "white", "beard": "d09"},
+  {"id": "c62", "name": "Mściwoj", "gender": "m", "face": 33, "hair": 61, "colour": "grey", "beard": "d05", "height": 1.02},
+  {"id": "c63", "name": "Domarad", "gender": "m", "face": 36, "hair": 71, "colour": "grey", "beard": "d10"},
+  {"id": "c64", "name": "Sulisław", "gender": "m", "face": 35, "hair": 68, "colour": "white", "beard": "d06", "bulk": 1.05},
+  {"id": "c65", "name": "Dalebor", "gender": "m", "face": 6, "hair": 69, "colour": "umber", "beard": "d02", "skin": 2},
+  {"id": "c66", "name": "Dobrochna", "gender": "f", "face": 60, "hair": 88, "colour": "white", "height": 0.98},
+  {"id": "c67", "name": "Sędzimira", "gender": "f", "face": 16, "hair": 90, "colour": "black", "jewel": "gold"},
+  {"id": "c68", "name": "Dobiesława", "gender": "f", "face": 45, "hair": 60, "colour": "auburn", "jewel": "amber"},
+  {"id": "c69", "name": "Wszebora", "gender": "f", "face": 24, "hair": 81, "colour": "dark", "skin": 2, "mark": "ochre"},
+  {"id": "c70", "name": "Jaromiła", "gender": "f", "face": 57, "hair": 57, "colour": "ash"}
+ ],
+ "minstrel": [
+  {"id": "c71", "name": "Bojan", "gender": "m", "face": 4, "hair": 2, "colour": "honey", "beard": "k12", "skin": 0},
+  {"id": "c72", "name": "Lutomir", "gender": "m", "face": 31, "hair": 7, "colour": "brown", "beard": "w06", "bulk": 1.1},
+  {"id": "c73", "name": "Krzesimir", "gender": "m", "face": 26, "hair": 35, "colour": "black", "beard": "k07"},
+  {"id": "c74", "name": "Racław", "gender": "m", "face": 50, "hair": 27, "colour": "copper", "skin": 0, "mark": "freckles", "bulk": 0.95},
+  {"id": "c75", "name": "Siemomysł", "gender": "m", "face": 29, "hair": 77, "colour": "chestnut", "beard": "w09", "jewel": "silver"},
+  {"id": "c76", "name": "Nawojka", "gender": "f", "face": 13, "hair": 5, "colour": "honey", "skin": 0},
+  {"id": "c77", "name": "Krzesława", "gender": "f", "face": 17, "hair": 37, "colour": "red", "mark": "freckles", "skin": 0},
+  {"id": "c78", "name": "Ludosława", "gender": "f", "face": 41, "hair": 82, "colour": "dark", "jewel": "amber"},
+  {"id": "c79", "name": "Wierzchosława", "gender": "f", "face": 56, "hair": 39, "colour": "copper", "jewel": "gold"},
+  {"id": "c80", "name": "Bolemira", "gender": "f", "face": 71, "hair": 38, "colour": "black", "jewel": "pearl"}
+ ]
+}

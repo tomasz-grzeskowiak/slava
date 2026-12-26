@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"volkhv"
+name_key = "UNIT_VOLKHV"
+role_key = "ROLE_VOLKHV"
+visual_ids = PackedStringArray("wolchw_m", "wolchw_k")
+max_hp = 48
+speed = 1.9
+tier = 2
+upgrade_cost = {
+"honey": 14
+}
+damage = 12
+bolt_radius = 1.4
+bolt_house = 70
+bolt_centre = 40
+bolt_centre_house = 110
+visual_genders = PackedStringArray("m", "f")
+sight = 7
+building = &"shrine"
+attack_range = 5.0
+attack_cooldown = 5.0
+attack_rate = 0.6
+ranged = true
+attack_clips = PackedStringArray("Cast_Staff")

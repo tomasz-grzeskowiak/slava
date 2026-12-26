@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"master_hammer"
+name_key = "ITEM_MASTER_HAMMER"
+effect_key = "ITEM_MASTER_HAMMER_EFFECT"
+trades = Array[StringName]([&"carpenter"])
+power = 2
+repair_bonus = 0.3

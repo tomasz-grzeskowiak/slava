@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CompanionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/companion_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"falcon"
+name_key = "COMPANION_FALCON"
+role_key = "ROLE_FALCON"
+trades = Array[StringName]([&"archer"])
+cost = {
+"milk": 40
+}
+recruit_time = 8.0
+sight_bonus = 3
+damage = 5
+reach = 6.5
+cooldown = 5.0
+speed = 9.0

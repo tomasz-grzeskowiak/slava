@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="UnitDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/unit_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"carpenter"
+name_key = "UNIT_CARPENTER"
+role_key = "ROLE_CARPENTER"
+visual_ids = PackedStringArray("ciesla_m", "ciesla_k")
+visual_genders = PackedStringArray("m", "f")
+max_hp = 50
+speed = 2.2
+sight = 6
+tier = 2
+building = &"woodcutters_hut"
+upgrade_cost = {
+"honey": 8
+}
+damage = 7
+attack_range = 0.45
+attack_cooldown = 1.1
+build_rate = 2.0
+attack_clips = PackedStringArray("Attack_Overhead")
+work_clip = "Work_Chisel"

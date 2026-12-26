@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/building_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"gate"
+name_key = "BUILDING_GATE"
+role_key = "ROLE_GATE"
+visual_id = "defence_gate"
+footprint = Vector2i(1, 3)
+door = 1
+needs_road = false
+slots = 0
+max_hp = 300
+buildable = true
+wall = true
+cost = {
+"milk": 20
+}
+build_time = 10.0

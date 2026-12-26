@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"raven_bow"
+name_key = "ITEM_RAVEN_BOW"
+effect_key = "ITEM_RAVEN_BOW_EFFECT"
+trades = Array[StringName]([&"archer"])
+power = 1
+slow_every = 3
+slow_share = 0.4
+slow_time = 3.0

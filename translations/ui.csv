@@ -1,0 +1,462 @@
+keys,pl,en
+RES_MILK,Mleko,Milk
+RES_HONEY,Miód,Honey
+RES_AMBER,Bursztyn,Amber
+UNIT_COW,Krowa,Cow
+UNIT_WOODCUTTER,Drwal,Woodcutter
+UNIT_AXEMAN,Topornik,Axeman
+UNIT_CARPENTER,Cieśla,Carpenter
+UNIT_ARCHER,Łucznik,Archer
+UNIT_HUNTER,Łowca,Hunter
+UNIT_MARKSMAN,Strzelec,Marksman
+COMPANION_FALCON,Sokół,Falcon
+UNIT_BANDIT,Zbój,Bandit
+UNIT_BANDIT_ARCHER,Zbój z łukiem,Bandit archer
+ROLE_COW,Pasie się i daje mleko w oborze.,Grazes and gives milk at the barn.
+ROLE_WOODCUTTER,"Buduje, naprawia i walczy siekierą.","Builds, repairs and fights with an axe."
+ROLE_AXEMAN,"Walczy toporem w każdej ręce. Co trzeci cios zadaje oboma i trafia dwóch wrogów.","Fights with an axe in each hand. Every third blow uses both and hits two enemies."
+ROLE_CARPENTER,Buduje i naprawia dwa razy szybciej niż drwal.,Builds and repairs twice as fast as a woodcutter.
+ROLE_ARCHER,Strzela z dystansu.,Shoots from a distance.
+ROLE_HUNTER,"Zastawia pułapki, a jego zwierzę uderza dwa razy mocniej niż u innych.","Sets traps, and the animal of a hunter strikes twice as hard as with others."
+ROLE_MARKSMAN,"Strzela najdalej, a na dystans trafia mocniej niż łucznik.","Shoots farthest and hits harder from a distance than an archer."
+ROLE_FALCON,"Widzi daleko i co kilka sekund sam atakuje wroga.","Sees far and strikes at an enemy by itself every few seconds."
+ROLE_BANDIT,Napada na stada i osady.,Raids herds and villages.
+BUILDING_BARN,Obora,Barn
+BUILDING_WOODCUTTERS_HUT,Leśna chata,Forest hut
+BUILDING_HUNTERS_HUT,Zagroda,Homestead
+BUILDING_APIARY,Pasieka,Apiary
+BUILDING_BANDIT_CAMP,Obóz zbójów,Bandit camp
+ROLE_BARN,Tu krowy oddają mleko. Mieści 4 krowy.,Cows give milk here. Holds 4 cows.
+ROLE_WOODCUTTERS_HUT,Rekrutuje drwali i zielarki. Mieści 4 osoby.,Recruits woodcutters and herbalists. Holds 4 people.
+ROLE_HUNTERS_HUT,"Rekrutuje łuczników i pastuszków, sprzedaje sokoły, wilki i owczarki. Mieści 4 osoby i 4 zwierzęta.","Recruits archers and shepherds and sells falcons, wolves and sheepdogs. Holds 4 people and 4 animals."
+ROLE_APIARY,Daje miód z kwiatów wokół. Stoi tylko na łące kwietnej.,Makes honey from the flowers around. Stands only on a flower meadow.
+ROLE_BANDIT_CAMP,"Kryjówka zbójów. Kto ją spali, wygrywa. Weź co najmniej ośmiu ludzi po awansach albo kilkunastu bez nich: sami wyłamią przejście w palisadzie.","The bandits' hideout. Whoever burns it wins. Take at least eight promoted people, or a dozen or more others: they break a way through the palisade by themselves."
+COW_IDLE,Rozgląda się,Looking around
+COW_TO_PASTURE,Idzie na pastwisko,Walking to pasture
+COW_GRAZING,Pasie się,Grazing
+COW_TO_BARN,Niesie mleko do obory,Carrying milk to the barn
+COW_DELIVERING,Oddaje mleko,Giving milk
+COW_FLEEING,Ucieka do obory!,Running to the barn!
+HUD_MILK_CARRIED,Mleko w wymieniu: %d / %d,Milk carried: %d / %d
+HUD_SLOTS,Miejsca: %d / %d,Places: %d / %d
+HUD_RECRUIT,Rekrutuj: %s (%d mleka),Recruit: %s (%d milk)
+HUD_RECRUITING,W przygotowaniu: %s,In training: %s
+HUD_BUY,%s (%d mleka),%s (%d milk)
+HUD_ANIMALS,Zwierzęta: %d / %d,Animals: %d / %d
+HUD_PICK_UP,"Zaznacz osobę i kliknij zwierzę prawym przyciskiem, aby je zabrała.",Select a person and right-click the animal to take it along.
+HUD_COMPANION,Towarzysz: %s (siła %d),Companion: %s (strength %d)
+HUD_COMPANION_KIND,Czeka na właściciela,Waiting for an owner
+HUD_COMPANION_TITLE,Zwierzę:,Animal:
+HUD_PUT_DOWN,%s: zostaw tutaj,%s: leave here
+HUD_PUT_DOWN_TIP,Zwierzę zostanie w tym miejscu i zaczeka na kogoś innego.,The animal stays here and waits for somebody else.
+HUD_TRAPS,Pułapki na ziemi: %d / %d,Traps on the ground: %d / %d
+HUD_FIGHT_TITLE,Walka:,Fight:
+HUD_ATTACK,Atakuj (F),Attack (F)
+HUD_ATTACK_TIP,"Potem kliknij wroga albo jego budynek. Kliknięcie w teren: idą tam i walczą z każdym, kogo spotkają. Prawy przycisk na wrogu atakuje od razu.",Then click an enemy or their building. A click on the ground: they go there and fight whoever they meet. A right click on an enemy attacks at once.
+HUD_AIMING,LPM na wrogu: atakuj · LPM na terenie: natarcie w to miejsce · PPM lub Esc: koniec,LMB on an enemy: attack · LMB on the ground: charge there · RMB or Esc: done
+HUD_TARGETS,Cele: %s,Targets: %s
+HUD_TRAP,Zastaw pułapki,Set traps
+HUD_TRAP_TIP,"Pułapka rani i zatrzymuje pierwszego wroga, który w nią wejdzie. Czwarta zastępuje najstarszą.","A trap hurts and holds the first enemy who steps in. A fourth one replaces the oldest."
+HUD_TRAPPING,Wskaż miejsca na pułapki (zostało: %d) · PPM lub Esc: koniec,Choose spots for traps (left: %d) · RMB or Esc: done
+TRAP_SNAPPED,Pułapka!,Trapped!
+HUD_SELECTED_MANY,Zaznaczono: %d,Selected: %d
+HUD_ENEMY,Wróg,Enemy
+HUD_LEVEL,Poziom %d,Level %d
+HUD_PROMOTE_TITLE,Awans:,Promote:
+HUD_PROMOTE,%s · %d miodu,%s · %d honey
+DECIMAL_MARK,",",.
+HUD_FLOWERS,"Kwitnące pola w zasięgu: %d · miód na minutę: %s","Cells in bloom nearby: %d · honey per minute: %s"
+HUD_HINT,LPM: zaznacz · PPM: idź / atakuj / buduj · WSAD: kamera · kółko: zoom · F1: wszystkie klawisze,LMB: select · RMB: move / attack / build · WASD: camera · wheel: zoom · F1: all keys
+ERR_NO_MILK,Za mało mleka.,Not enough milk.
+ERR_NO_HONEY,Za mało miodu.,Not enough honey.
+ERR_CANNOT_PROMOTE,Ta osoba nie może tak awansować.,This person cannot take that promotion.
+ERR_NEEDS_FLOWERS,Pasieka może stać tylko na łące kwietnej.,An apiary can stand only on a flower meadow.
+ERR_NO_SLOT,Brak wolnych miejsc w budynku.,No free places in this building.
+ERR_NO_PERCH,Ta chata ma już komplet zwierząt.,This hut has all the animals it can keep.
+ERR_CANNOT_TRAP,Tu nie można zastawić pułapki.,No trap can be set here.
+ERR_CANNOT_RECRUIT,Ten budynek nie rekrutuje tej jednostki.,This building cannot recruit that unit.
+MSG_RECRUITED,Do osady dołącza: %s,%s joins the village
+MAP_MEADOW_01,Łąka nad rzeką,Meadow by the river
+HUD_BUILD,%s · %d,%s · %d
+HUD_BUILD_TITLE,Zbuduj:,Build:
+HUD_ROAD,Droga,Road
+HUD_ROAD_TIP,"Drwale ułożą drogę tam, gdzie ją narysujesz. Ludzie chodzą po niej o 40% szybciej, zbóje też. Nie kosztuje mleka, ale trawa na niej nie rośnie.","Woodcutters lay a road where you draw it. People walk 40% faster on it, bandits too. It costs no milk, but no grass grows on it."
+HUD_PAVING,Przeciągnij LPM: droga · PPM na drodze: usuń · PPM obok lub Esc: koniec,Drag LMB: road · RMB on a road: remove · RMB elsewhere or Esc: done
+HUD_TURN,Obróć (R),Turn (R)
+HUD_TURN_TIP,"Obraca budynek przodem do następnej strony, przy której jest droga.","Turns the front of the building to the next side that has a road."
+HUD_TURN_FREE_TIP,"Obraca budynek przodem do następnej strony, jednej z czterech.","Turns the front of the building to the next of its four sides."
+HUD_UNDER_CONSTRUCTION,Budowa: %d%%,Under construction: %d%%
+HUD_PLACING,Wybierz miejsce: LPM stawia · R obraca · PPM lub Esc anuluje,Choose a place: LMB builds · R turns · RMB or Esc cancels
+HUD_PLACING_APIARY,Kwitnące pola: %d · miód na minutę: %s · R obraca · PPM lub Esc anuluje,Flowers: %d · honey per minute: %s · R turns · RMB or Esc cancels
+HUD_KILLS,Pokonani wrogowie: %d,Enemies defeated: %d
+HUD_OBJECTIVE,Cel,Objective
+HUD_NEXT_RAID,Następny napad za %d:%02d,Next raid in %d:%02d
+HUD_RAIDERS,Zbóje w napadzie: %d,Raiders on the move: %d
+HUD_PAUSED,PAUZA,PAUSED
+HUD_HERD,Stado: %d krów · Ludzie: %d,Herd: %d cows · People: %d
+STATE_ATTACKING,Cel ataku: %s (%d / %d),Attacking: %s (%d / %d)
+STATE_BUILDING,Buduje: %s,Building: %s
+STATE_REPAIRING,Naprawia: %s,Repairing: %s
+STATE_MOVING,W drodze,On the way
+STATE_ROAD,Buduje drogę,Laying a road
+STATE_TRAP,Zastawia pułapki,Setting traps
+STATE_FETCH,Przywołuje: %s,Calling: %s
+OBJ_MEADOW_01,"Obroń stado i zniszcz obóz zbójów za rzeką.","Protect the herd and destroy the bandit camp across the river."
+ERR_NOT_BUILT,Budynek nie jest jeszcze ukończony.,This building is not finished yet.
+ERR_CANNOT_PLACE,Tu nie można budować.,You cannot build here.
+ERR_SOMEBODY_THERE,Ktoś tu stoi.,Somebody is standing here.
+ERR_ON_ROAD,Budynek nie może stać na drodze.,A building cannot stand on a road.
+ERR_NEEDS_ROAD,Przód chaty musi dotykać drogi.,The front of a hut must touch a road.
+ERR_ROAD_NEEDED,Ten kawałek drogi prowadzi do chaty i musi zostać.,This piece of road leads to a hut and has to stay.
+ERR_CANNOT_ROAD,Tędy nie można poprowadzić drogi.,No road can be laid here.
+MSG_BUILT,Budowa ukończona: %s,Finished: %s
+MSG_PROMOTED,Awans: %s · %s,Promoted: %s · %s
+MSG_FALLEN,Poległ(a): %s,Fallen: %s
+MSG_DESTROYED,Zniszczono: %s,Destroyed: %s
+MSG_RAID,Zbóje ruszają na osadę! (%d),Bandits are raiding the village! (%d)
+MSG_HERD_ATTACKED,Zbóje atakują stado!,Bandits are attacking the herd!
+MSG_VILLAGE_ATTACKED,Osada jest atakowana!,The village is under attack!
+END_VICTORY,Zwycięstwo!,Victory!
+END_DEFEAT,Klęska,Defeat
+END_VICTORY_TEXT,Obóz zbójów spłonął. Stado pasie się spokojnie.,The bandit camp is gone. The herd grazes in peace.
+END_DEFEAT_TEXT,Osada opustoszała.,The village is empty.
+END_TIME,Czas: %d:%02d,Time: %d:%02d
+END_FALLEN,Polegli: %s,Fallen: %s
+END_NONE,nikt,no one
+END_AGAIN,Zagraj ponownie,Play again
+MAP_01,Mleczna Dolina,Milk Valley
+MAP_01_SUB,Cztery pastwiska,Four pastures
+MAP_01_BRIEF,"Święty dąb osłania krótką drogę przez wyspę. Jeśli zbóje zajmą środek, przepraw się północnym albo południowym mostem.","The sacred oak shelters the short way across the island. If bandits hold the middle, cross by the northern or the southern bridge."
+MAP_02,Bursztynowy Brzeg,Amber Coast
+MAP_02_SUB,Dwie zatoki,Two bays
+MAP_02_BRIEF,"Zajmij rozwidlenie nad plażą, by odciąć zbójom krótką drogę. Drugi szlak prowadzi wśród skał, obok świętego dębu.","Hold the fork above the beach to cut off the short way. Another trail leads among the rocks, past the sacred oak."
+MAP_03,Mokradła Welesa,Veles' Marshes
+MAP_03_SUB,Trzy drogi do kurhanu,Three ways to the barrow
+MAP_03_BRIEF,Trzy krótkie mosty zbiegają się na wyspie z kurhanem. Długie drogi po bokach pozwalają zaskoczyć zbójów.,Three short bridges meet on the island with the barrow. The long ways at the sides let you surprise the bandits.
+MAP_04,Przełęcz Peruna,Perun's Pass
+MAP_04_SUB,Trzy przesmyki,Three passes
+MAP_04_BRIEF,"Środkowa droga prowadzi obok świątyni Peruna. Dwoma bocznymi przejściami obejdziesz zbójów, gdy zagrodzą środek.",The middle road runs past Perun's temple. Two side passes lead around the bandits when they block it.
+MAP_05,Dębowy Gród,Oak Stronghold
+MAP_05_SUB,Cztery bramy,Four gates
+MAP_05_BRIEF,Cztery przejścia w skalnym wale prowadzą do grodu. Droga dookoła pozwala zmienić stronę natarcia i ominąć walkę na rynku.,Four gaps in the ring of rock lead into the stronghold. The road around it lets you attack from another side and avoid a fight on the market.
+MAP_06,Żmijowe Jezioro,Dragon Lake
+MAP_06_SUB,Kurhan na wyspie,A barrow on the island
+MAP_06_BRIEF,"Dwa mosty tworzą najkrótsze przejście. Gdy zbóje zajmą wyspę, obejdź jezioro długim szlakiem.","Two bridges make the shortest way. If bandits take the island, walk around the lake on the long trail."
+MAP_07,Złote Łany,Golden Fields
+MAP_07_SUB,Wzdłuż miedz,Along the balks
+MAP_07_BRIEF,"Między polami dojrzałego żyta biegną miedze i trakty. Drogi łączą wszystkie pastwiska, więc zbóje mogą nadejść z kilku stron.","Balks and roads run between fields of ripe rye. The roads join all the pastures, so bandits may come from several sides."
+MAP_08,Wilcze Jary,Wolf Ravines
+MAP_08_SUB,Dwa mosty,Two bridges
+MAP_08_BRIEF,"Od zbójów dzieli cię głęboki jar z rzeką. Na drugi brzeg dotrzesz tylko mostami, więc pilnuj ich obu.","A deep ravine with a river lies between you and the bandits. Only the bridges lead across, so watch them both."
+MAP_09,Gaj Mokoszy,Mokosh's Grove
+MAP_09_SUB,Krąg wstążek,Circle of ribbons
+MAP_09_BRIEF,Dwa skrzyżowania wyznaczają drogę do kamiennego kręgu. Obejście przez kwitnący sad pozwala minąć oba z nich.,Two crossroads mark the way to the stone circle. The way round through the orchard in bloom avoids them both.
+MAP_10,Wyspa Kupały,Kupala's Island
+MAP_10_SUB,Osiem polan,Eight clearings
+MAP_10_BRIEF,"Każda polana ma własne wyjście na wspólny trakt. Rozstaw ludzi na sąsiednich polanach, by zachować drogę odwrotu.",Every clearing has its own way to the common road. Post people in the clearings nearby to keep a way back.
+OBJ_CAMP,Obroń stado i zniszcz obóz zbójów.,Protect the herd and destroy the bandit camp.
+MENU_CHOOSE,"Wybierz krainę, w której powstanie osada",Choose the land for your village
+MENU_SMALL_MAP,%s (mała mapa na próbę),%s (a small map to try things out)
+HUD_STAY,Gram dalej,Keep playing
+END_MAPS,Wybór mapy,Choose a map
+BUILDING_PALISADE,Palisada,Palisade
+BUILDING_GATE,Brama,Gate
+BUILDING_WATCHTOWER,Wieża strażnicza,Watchtower
+ROLE_PALISADE,"Zatrzymuje wszystkich. Zbóje muszą ją rozbić, a to trwa.",Stops everybody. Bandits have to break it and that takes time.
+ROLE_GATE,"Przepuszcza Twoich ludzi i krowy, zbójów nie. Może stać na drodze i w miejscu palisady.",Lets your people and cows through but not bandits. It can stand on a road and replace a piece of palisade.
+ROLE_WATCHTOWER,"Miejsce dla jednej osoby, najlepiej łucznika. Z góry widzi i strzela dalej, a zbóje nie mogą go dosięgnąć, dopóki wieża stoi. Drabina musi dotykać drogi.","Room for one person, best an archer. From up there they see and shoot farther, and bandits cannot reach them while the tower stands. The ladder must touch a road."
+HUD_DEFENCE_TITLE,Obrona:,Defence:
+HUD_WALL,Palisada · %d,Palisade · %d
+HUD_WALL_TIP,"Narysuj palisadę, a drwale ją postawią. Tam, gdzie przetnie drogę, powstanie brama.",Draw a palisade and the woodcutters will build it. Where it crosses a road there will be a gate.
+HUD_WALLING,Przeciągnij LPM: palisada (części: %d · mleko: %d) · PPM na palisadzie: rozbierz · PPM obok lub Esc: koniec,Drag LMB: palisade (pieces: %d · milk: %d) · RMB on a palisade: take down · RMB elsewhere or Esc: done
+HUD_WORKERS,Pracuje osób: %d,People at work: %d
+HUD_PROMOTE_MANY,%s · %d z %d · %d miodu,%s · %d of %d · %d honey
+HUD_PROMOTE_MANY_TIP,"Awansuje tyle osób, na ile wystarczy miodu. Pierwsi są ci, którzy pokonali najwięcej wrogów.",Promotes as many people as the honey is enough for. Those who defeated most enemies go first.
+HUD_COME_DOWN,Zejdź z wieży,Come down
+HUD_COME_DOWN_TIP,Osoba z wieży schodzi na ziemię.,The person in the tower climbs down.
+HUD_TAKE_DOWN,Rozbierz,Take down
+HUD_TAKE_DOWN_TIP,"Usuwa tę część. Wraca połowa mleka, a całe, gdy nie jest jeszcze gotowa.","Removes this piece. Half of the milk comes back, or all of it if it is not finished yet."
+HUD_TOWER_EMPTY,"Wieża jest pusta. Zaznacz człowieka i kliknij ją PPM.",The tower is empty. Select a person and right-click it.
+HUD_TOWER_GUEST,Na wieży: %s (%s),In the tower: %s (%s)
+STATE_ENTER,Wchodzi na wieżę,Climbing the tower
+STATE_ON_TOWER,Stoi na wieży,Standing in the tower
+STATE_RECOVERING,Odpoczywa i wraca do zdrowia,Resting and getting well
+ERR_TOWER_FULL,Na tej wieży już ktoś stoi.,Somebody is already in this tower.
+ERR_CANNOT_WALL,Tędy nie można postawić palisady.,No palisade can stand here.
+MSG_PROMOTED_MANY,Awans dla %d z %d osób: %s,Promoted %d of %d people: %s
+MSG_WALL_SHORT,Mleka starczyło na %d z %d części palisady.,The milk was enough for %d of %d pieces.
+ITEM_FOREST_AXE,Siekiera Borowa,Forest Axe
+ITEM_FOREST_AXE_EFFECT,Drogi powstają o {road_bonus} szybciej.,Roads are laid {road_bonus} faster.
+ITEM_RAVEN_BOW,Kruczy Łuk,Raven Bow
+ITEM_RAVEN_BOW_EFFECT,Co {slow_every}. strzała spowalnia wroga o {slow_share} na {slow_time} s.,One arrow in {slow_every} slows an enemy down by {slow_share} for {slow_time} s.
+ITEM_OAK_CLEAVER,Dębowy Rozłupiec,Oak Cleaver
+ITEM_OAK_CLEAVER_EFFECT,"Co {cleave_every}. cios trafia też {cleave_targets} wrogów obok, za {cleave_share} obrażeń.",One blow in {cleave_every} also hits {cleave_targets} enemies nearby for {cleave_share} of the damage.
+ITEM_DOE_BOW,Łuk Cichej Łani,Bow of the Silent Doe
+ITEM_DOE_BOW_EFFECT,Po {still_time} s bez ruchu strzela o {still_range} dalej i o {still_damage} mocniej.,After {still_time} s without a step shoots {still_range} farther and {still_damage} harder.
+ITEM_MASTER_HAMMER,Młotek Mistrza,Master's Hammer
+ITEM_MASTER_HAMMER_EFFECT,Naprawia budynki o {repair_bonus} szybciej.,Repairs buildings {repair_bonus} faster.
+ITEM_PERUN_AXE,Topór Peruna,Axe of Perun
+ITEM_PERUN_AXE_EFFECT,"Co {storm_rest} s cios przywołuje pioruny na {storm_targets} najbliższych wrogów, każdy za {storm_share} obrażeń.","Every {storm_rest} s a blow calls lightning on the {storm_targets} nearest enemies, each for {storm_share} of the damage."
+ITEM_SVAROG_HAMMER,Młot Swaroga,Hammer of Svarog
+ITEM_SVAROG_HAMMER_EFFECT,Naprawia o {repair_bonus} szybciej. Atakowany budynek w pobliżu dostaje przez {ward_time} s o {ward_share} mniej obrażeń (co {ward_rest} s).,Repairs {repair_bonus} faster. A building attacked nearby takes {ward_share} less damage for {ward_time} s (every {ward_rest} s).
+HUD_ITEM_TITLE,Artefakt:,Artefact:
+HUD_ITEM_NAME,%s  (moc %d z 3),%s  (power %d of 3)
+HUD_ITEM_KIND,Artefakt  ·  moc %d z 3,Artefact  ·  power %d of 3
+HUD_ITEM_FOR,Dla kogo: %s,For: %s
+HUD_ITEM_TIP,"Kto stoi blisko i nie ma lepszego, sam go podniesie. Możesz też wskazać kogoś i kliknąć tu prawym przyciskiem.",Whoever stands near and has nothing better picks it up. You can also select somebody and right-click here.
+HUD_ITEM_LAY,Odłóż,Put down
+HUD_ITEM_LAY_TIP,Artefakt zostanie na ziemi dla kogoś innego. Ta osoba sama go już nie podniesie.,The artefact stays on the ground for somebody else. This person will not pick it up again without an order.
+HUD_FLAG,Flaga,Flag
+HUD_FLAG_TIP,"Wskaż miejsce, do którego pójdą nowe osoby (w oborze: pastwisko nowych krów). To samo robi prawy przycisk na mapie.",Choose where new people will go (for a barn: the pasture of new cows). A right click on the map does the same.
+HUD_NO_FLAG,Zdejmij flagę,Take down the flag
+HUD_NO_FLAG_TIP,Nowe osoby znów będą czekać przed drzwiami.,New people will wait at the door again.
+HUD_FLAGGING,Kliknij miejsce na flagę. PPM lub Esc: anuluj.,Click a place for the flag. RMB or Esc: cancel.
+ERR_CANNOT_FLAG,Tu nikt nie dojdzie. Wybierz inne miejsce na flagę.,Nobody can get there. Choose another place for the flag.
+ERR_ITEM_UNFIT,%s: nikt z zaznaczonych nie umie tego używać.,%s: nobody selected knows how to use it.
+MSG_ITEM_TAKEN,%s podnosi: %s,%s picks up: %s
+MSG_WARD,%s chroni: %s,%s protects: %s
+STATE_TAKE,Idzie po: %s,Going for: %s
+COMPANION_WOLF,Wilk,Wolf
+COMPANION_DOG,Owczarek,Sheepdog
+ROLE_WOLF,"Biegnie przy nodze i gryzie wrogów, którzy podejdą blisko. Ugryziony chwilę kuleje.",Runs at heel and bites enemies who come close. A bitten one limps for a while.
+ROLE_DOG,"Pies dla pastuszka: opieka sięga dalej, krowy chodzą szybciej, a wrogów stada pies gryzie.","A dog for a shepherd: their care reaches farther, cows walk faster and enemies of the herd get bitten."
+HUD_WILD,Dzikie,Wild
+HUD_WILD_NAME,%s bez pana,Stray %s
+HUD_TAME,Nie ma pana. Pastuszek może je oswoić: zaznacz go i kliknij zwierzę prawym przyciskiem.,It has no master. A shepherd can tame it: select one and right-click the animal.
+HUD_GATE_TITLE,Brama:,Gate:
+HUD_GATE_AUTO,Automatyczna,Automatic
+HUD_GATE_OPEN,Zawsze otwarta,Always open
+HUD_GATE_SHUT,Zawsze zamknięta,Always shut
+GATE_AUTO,Otwiera się przed Twoimi ludźmi i krowami. Zbóje muszą ją rozbić.,Opens for your people and cows. Bandits have to break it.
+GATE_OPEN,"Stoi otworem. Przejdzie każdy, zbóje też.","It stands open. Anybody can walk through, bandits too."
+GATE_SHUT,"Zamknięta na głucho. Nie przejdzie nikt, Twoi ludzie i krowy też nie.","Shut for good. Nobody walks through, not even your people and cows."
+ERR_NO_WAY,Nie ma tam dojścia. Może drogę zagradza palisada albo zamknięta brama?,There is no way to get there. Perhaps a palisade or a shut gate blocks it?
+UNIT_WARRIOR,Woj,Warrior
+UNIT_SWORDSMAN,Miecznik,Swordsman
+UNIT_SHIELDBEARER,Tarczownik,Shield-bearer
+UNIT_SPEARMAN,Włócznik,Spearman
+UNIT_JAVELINEER,Oszczepnik,Javelineer
+UNIT_GUARD,Strażnik,Guard
+ROLE_WARRIOR,Walczy mieczem. Bije mocniej i wytrzymuje więcej niż drwal.,Fights with a sword. Hits harder and lasts longer than a woodcutter.
+ROLE_SWORDSMAN,"Wielki miecz w obu rękach: najmocniejsze ciosy, a co drugi trafia też dwóch wrogów obok.","A great sword in both hands: the hardest blows, and every other one also hits two enemies nearby."
+ROLE_SHIELDBEARER,"Miecz i tarcza, która zatrzymuje 40% obrażeń. Co trzeci cios to uderzenie tarczą, po którym wróg stoi ogłuszony.",A sword and a shield that stops 40% of the damage. Every third blow is made with the shield and stuns.
+ROLE_SPEARMAN,"Kłuje włócznią z odległości ponad jednego pola, także zza pleców kolegi.","Thrusts a spear from more than one cell away, also from behind a friend."
+ROLE_JAVELINEER,"Rzuca oszczepami na odległość, a z bliska walczy nimi jak włócznią.",Throws javelins from a distance and fights with them like with a spear up close.
+ROLE_GUARD,"Włócznia i tarcza, która zatrzymuje 30% obrażeń. Trzyma wroga na odległość.",A spear and a shield that stops 30% of the damage. Keeps enemies at a distance.
+BUILDING_WARRIORS_HUT,Chata wojów,Warriors' hut
+ROLE_WARRIORS_HUT,Rekrutuje wojów i włóczników. Mieści 4 jednostki.,Recruits warriors and spearmen. Holds 4 units.
+HUD_ARMOUR,Tarcza zatrzymuje %d%% obrażeń,The shield stops %d%% of the damage
+UNIT_SHEPHERD,Pastuszek,Shepherd
+ROLE_SHEPHERD,"Pilnuje stada. Krowy w jego kręgu pasą się 2 razy szybciej. Nie walczy, ale potrafi przywołać krowę zbójów albo dzikie zwierzę (prawy przycisk).","Looks after the herd. Cows in the circle graze twice as fast. Does not fight, but can call a cow of the bandits or a wild animal (right click)."
+STATE_TAME,Przywołuje: %s,Calling: %s
+HUD_CARE,Krowy w kręgu: %d (pasą się o %d%% szybciej),Cows in the circle: %d (they graze %d%% faster)
+HUD_CARED_FOR,Pastuszek jest blisko: pasie się szybciej,A shepherd is near: it grazes faster
+HUD_STOLEN,Krowa zbójów. Pastuszek może ją przejąć: zaznacz go i kliknij krowę prawym przyciskiem.,A cow of the bandits. A shepherd can take it over: select one and right-click the cow.
+MSG_COW_TAMED,Nowa krowa w stadzie: %s (przywołuje: %s),A new cow in the herd: %s (called by %s)
+MSG_TAMED,%s oswaja zwierzę: %s,%s tames an animal: %s
+ERR_NO_BARN_PLACE,W oborze nie ma już miejsca. Postaw drugą albo zwolnij miejsce.,The barn is full. Build another one or make room.
+ERR_NEEDS_SHEPHERD,Tylko pastuszek potrafi przywołać to zwierzę.,Only a shepherd can call this animal.
+BUILDING_WELL,Studnia,Well
+BUILDING_CHURN,Maselnica,Churn
+BUILDING_TROUGH,Poidło,Trough
+ROLE_WELL,"Zimna woda i świeże plotki. Możesz ją przestawić, kiedy chcesz.",Cold water and fresh gossip. You can move it whenever you like.
+ROLE_CHURN,"Masło samo się nie ubije. Możesz ją przestawić, kiedy chcesz.",Butter does not churn itself. You can move it whenever you like.
+ROLE_TROUGH,"Krowy udają, że to ich pomysł. Możesz je przestawić, kiedy chcesz.",The cows pretend it was their idea. You can move it whenever you like.
+HUD_PLOT_TITLE,Miejsce:,Place:
+HUD_MOVE,Przenieś (M),Move (M)
+HUD_MOVE_TIP,"Przenosi budynek w inne miejsce. Nie kosztuje mleka, ale drwale muszą go postawić od nowa i do tego czasu nie działa. Mieszkańcy zostają.","Moves the building somewhere else. It costs no milk, but woodcutters have to put it up again and until then it does not work. Its people stay."
+HUD_MOVE_DECOR_TIP,"Przestawia od razu, bez pomocy drwali.","Moves it at once, without woodcutters."
+HUD_MOVING,Wskaż nowe miejsce: LPM przenosi · R obraca · PPM lub Esc anuluje,Choose a new place: LMB moves · R turns · RMB or Esc cancels
+HUD_DEMOLISH,Zburz,Demolish
+HUD_DEMOLISH_FOR,Zburz (+%d mleka),Demolish (+%d milk)
+HUD_DEMOLISH_SURE,Na pewno zburzyć?,Really demolish?
+HUD_DEMOLISH_TIP,"Usuwa budynek (Delete). Wraca połowa mleka, a za uszkodzony mniej. Mieszkańcy zostają w osadzie, ale bez domu. Trzeba kliknąć dwa razy.","Removes the building (Delete). Half of the milk comes back, less for a damaged one. Its people stay in the village without a home. Click twice."
+HUD_CLEAR,Usuń drogę,Remove road
+HUD_CLEAR_TIP,"Przeciągnij po drodze albo palisadzie, którą chcesz usunąć. Starego traktu nie da się usunąć.",Drag over a road or a palisade to remove it. The old road of the land cannot be removed.
+HUD_CLEARING,Przeciągnij LPM po drodze lub palisadzie: usuń (części: %d) · PPM lub Esc: koniec,Drag LMB over a road or palisade: remove (pieces: %d) · RMB or Esc: done
+ERR_CANNOT_MOVE,Tego nie da się przenieść.,This cannot be moved.
+ERR_NOTHING_TO_CLEAR,Tu nie ma drogi ani palisady.,There is no road or palisade here.
+MSG_MOVED,%s w nowym miejscu. Drwale już idą budować.,%s has a new place. The woodcutters are on their way.
+MSG_MOVED_ALONE,"%s w nowym miejscu. Poślij drwala, żeby dokończył budowę.",%s has a new place. Send a woodcutter to finish it.
+MSG_DEMOLISHED,Zburzono: %s,Demolished: %s
+MSG_DEMOLISHED_FOR,Zburzono: %s (+%d mleka),Demolished: %s (+%d milk)
+BUILDING_SHRINE,Chram,Shrine
+ROLE_SHRINE,Rekrutuje żerców i gęślarzy. Mieści 4 osoby.,Recruits priests and gusli players. Holds 4 people.
+UNIT_HERBALIST,Zielarka,Herbalist
+ROLE_HERBALIST,"Leczy rannych ludzi i zwierzęta, także w czasie walki. Sama prawie nie bije. Wysłana do ataku z innymi idzie za nimi.","Heals wounded people and animals, also during a fight. Hardly hits. Sent to attack with others, she walks behind them."
+UNIT_HEALER,Uzdrowicielka,Healer
+ROLE_HEALER,Leczy do 4 rannych naraz i z trochę większej odległości.,"Heals up to 4 wounded at once, from a little farther away."
+UNIT_WITCH,Wiedźma,Witch
+ROLE_WITCH,Leczy jak zielarka i rzuca klątwy: wrogowie stojący blisko siebie słabną i zwalniają. Z daleka razi małym płomieniem.,Heals like a herbalist and throws curses: enemies who stand close together get weaker and slower. Hits from afar with a small flame.
+UNIT_HEAD_SHEPHERD,Baca,Head shepherd
+ROLE_HEAD_SHEPHERD,"Ma znacznie większy krąg, a krowy dają w nim o połowę więcej mleka. Przywołuje zwierzęta z daleka i 2 razy szybciej.","Has a much larger circle, and cows in it give half as much milk again. Calls animals from afar and twice as fast."
+UNIT_BEEKEEPER,Bartnik,Beekeeper
+ROLE_BEEKEEPER,Dba o krowy jak pastuszek i o pszczoły: pasieka w jego kręgu daje 2 razy więcej miodu.,"Looks after cows like a shepherd, and after bees: an apiary in the circle makes twice as much honey."
+UNIT_PRIEST,Żerca,Priest
+ROLE_PRIEST,"Modli się i ściąga piorun na mały obszar. Świetny na budynki, ale uderza rzadko i trzeba go osłaniać. Swoim nie szkodzi.","Prays and calls lightning on a small area. Great against buildings, but strikes seldom and needs cover. Does not harm his own side."
+UNIT_VOLKHV,Wołchw,Volkhv
+ROLE_VOLKHV,"Jego piorun bije wybrany cel dużo mocniej, a wszystko dookoła tak samo jak piorun żercy.","His lightning hits the chosen target much harder, and everything around it like that of a priest."
+UNIT_CLOUD_CHASER,Płanetnik,Cloud-chaser
+ROLE_CLOUD_CHASER,Ściąga burzę: większy obszar i jeszcze 2 słabsze pioruny w to samo miejsce.,"Brings a storm: a larger area and 2 more, weaker strikes on the same place."
+UNIT_MINSTREL,Gęślarz,Gusli player
+ROLE_MINSTREL,"Gra na gęślach. Nasi ludzie w jego kręgu biją szybciej. Nie walczy, idzie za walczącymi.","Plays the gusli. Our people in the circle hit faster. Does not fight, walks behind the fighters."
+UNIT_STORYTELLER,Bajarz,Storyteller
+ROLE_STORYTELLER,Jego opowieść także chroni: ludzie w kręgu dostają mniej obrażeń.,The story also protects: people in the circle take less damage.
+UNIT_SKOMOROKH,Skomoroch,Skomorokh
+ROLE_SKOMOROKH,Gra i tańczy. Ludzie w jego kręgu biją jeszcze szybciej i szybciej biegają.,Plays and dances. People in the circle hit even faster and run faster.
+STATE_HEAL,Leczy: %s,Healing: %s
+STATE_GO_HEAL,Idzie pomóc: %s,Going to help: %s
+STATE_CURSE,Rzuca klątwę,Throwing a curse
+STATE_FOLLOW,Idzie za walczącymi: %s,Following the fighters: %s
+HUD_HEAL,Jedno leczenie: %d zdrowia,One treatment: %d health
+HUD_HEAL_MANY,"Jedno leczenie: %d zdrowia, do %d osób naraz","One treatment: %d health, up to %d at once"
+HUD_CURSE,Klątwa: wrogowie biją o %d%% słabiej i chodzą o %d%% wolniej przez %d s,Curse: enemies hit %d%% weaker and walk %d%% slower for %d s
+HUD_CURSED,Pod klątwą: bije o %d%% słabiej,Cursed: hits %d%% weaker
+HUD_LIGHTNING,"Piorun: %d obrażeń, budynkom %d","Lightning: %d damage, %d to buildings"
+HUD_LIGHTNING_CENTRE,"Wybrany cel: %d, budynek %d","The chosen target: %d, a building %d"
+HUD_LIGHTNING_MORE,"Potem jeszcze %d pioruny: po %d, budynkom po %d","Then %d more strikes: %d each, %d to buildings"
+HUD_SONG,Pieśń: %s,Song: %s
+HUD_HEARS,Słyszy pieśń: %s,Hears a song: %s
+SONG_RATE,ciosy szybsze o %d%%,blows %d%% faster
+SONG_PACE,bieg szybszy o %d%%,running %d%% faster
+SONG_GUARD,obrażenia mniejsze o %d%%,%d%% less damage
+HUD_LISTENERS,Słucha teraz: %d,Listening now: %d
+HUD_CARE_MILK,Krowy w kręgu dają o %d%% więcej mleka,Cows in the circle give %d%% more milk
+HUD_CARE_HONEY,Pasieki w kręgu: %d (o %d%% więcej miodu),Apiaries in the circle: %d (%d%% more honey)
+ROLE_PALISADE_ENEMY,"Wroga palisada. Zatrzymuje wszystkich, dopóki ktoś jej nie wyłamie. Pioruny żercy robią to najszybciej.",An enemy palisade. It stops everybody until somebody breaks it. The lightning of a priest does that fastest.
+ROLE_GATE_ENEMY,"Wroga brama. Otwiera się tylko przed swoimi, więc trzeba ją wyłamać.","An enemy gate. It opens only for its own people, so it has to be broken."
+ROLE_WATCHTOWER_ENEMY,"Łucznik na górze strzela daleko i nikt go nie dosięgnie, dopóki wieża stoi.",The archer up there shoots far and nobody can reach them while the tower stands.
+MSG_VILLAGE_FELL,Wioska upadła: %s,A village has fallen: %s
+SIDE_BANDITS,Zbóje,Bandits
+SIDE_WILD,Dzikie,Wild
+SIDE_VILLAGE_0,Dębowa Osada,Oak Hamlet
+SIDE_VILLAGE_1,Lisia Góra,Fox Hill
+SIDE_VILLAGE_2,Wilczy Jar,Wolf Glen
+SIDE_VILLAGE_3,Krucza Dolina,Raven Dale
+MENU_MISSIONS,Misje,Missions
+MENU_SKIRMISH,Potyczka,Skirmish
+MENU_SKIRMISH_HINT,"Inne wioski rozbudowują się tak jak Ty. Wygrywa ten, kto zostanie. Wybierz krainę.",Other villages grow just as yours does. The last one standing wins. Choose a land.
+MENU_NO_RIVAL,Dodaj co najmniej jednego przeciwnika.,Add at least one opponent.
+MENU_NOBODY,puste miejsce,nobody
+LEVEL_EASY,łatwy,easy
+LEVEL_NORMAL,zwykły,normal
+LEVEL_HARD,trudny,hard
+MENU_WITH_0,gra sam,plays alone
+MENU_WITH_1,Twój sojusznik,your ally
+MENU_WITH_2,w drużynie rywali,in the team of rivals
+MENU_BANDITS_ON,Zbóje: są na mapie,Bandits: on the map
+MENU_BANDITS_OFF,Zbóje: nie ma,Bandits: none
+MENU_FOG_ON,Mgła wojny: tak,Fog of war: on
+MENU_FOG_OFF,Mgła wojny: nie,Fog of war: off
+GOAL_SKIRMISH,"Zburz domy wrogich wiosek. Twoja upadnie, gdy straci ostatni dom.",Pull down the houses of enemy villages. Yours falls when it loses the last one.
+HUD_YOU,Ty,you
+HUD_ALLY,sojusznik,ally
+HUD_FELL,upadła,fallen
+END_SKIRMISH_WON,Wrogie wioski upadły. Kraina jest Wasza.,The enemy villages have fallen. The land is yours.
+END_SKIRMISH_LOST,"Ostatni dom osady runął, ludzie odeszli.",The last house of the village is gone and the people have left.
+NET_NO_ANSWER,Nikt nie odpowiada pod tym adresem.,Nobody answers at this address.
+NET_OTHER_VERSION,"Różne wersje gry: gospodarz ma %s, Ty masz %s.","Different versions of the game: the host has %s, you have %s."
+NET_PAUSED,Pauza: %s,Paused: %s
+NET_GOES_ON,Gra toczy się dalej: %s,The game goes on: %s
+NET_LEFT,%s kończy grę. Wioskę prowadzi teraz komputer.,%s has left. A computer leads the village now.
+NET_HOST_LEFT,Gospodarz zamknął grę.,The host has closed the game.
+NET_ALONE,Połączenie z gospodarzem zerwane. Grasz dalej z komputerami.,The connection to the host is lost. You play on with computers.
+MENU_NETWORK,Gra w sieci,Network game
+NET_YOUR_NAME,Twoje imię,Your name
+NET_PLAYER,Gracz,Player
+NET_OPEN,Załóż grę,Open a game
+NET_ADDRESS,Adres gospodarza,Address of the host
+NET_JOIN,Dołącz,Join
+NET_FOUND,Gry w Twojej sieci lokalnej:,Games in your local network:
+NET_LOOKING,Szukam…,Looking…
+NET_GAME_OF,%s  ·  graczy: %d z %d  ·  %s,%s  ·  players: %d of %d  ·  %s
+NET_HINT,Do czterech osób w jednej sieci. Wolne miejsca mogą zająć komputery.,Up to four people in one network. Computers can take the free places.
+NET_HOST_HINT,"Gdy wszyscy będą, wybierz krainę. Twój adres: %s","When everybody is here, choose a land. Your address: %s"
+NET_ALONE_YET,Czekaj na graczy albo dodaj komputer. Twój adres: %s,Wait for players or add a computer. Your address: %s
+NET_WAIT,Połączono. Gospodarz wybiera krainę.,Connected. The host is choosing the land.
+NET_CALLING,Łączę z %s…,Connecting to %s…
+NET_BAD_ADDRESS,"To nie jest adres IP, na przykład 192.168.0.10.",This is not an IP address such as 192.168.0.10.
+NET_CANNOT_OPEN,Nie mogę otworzyć gry: port 24690 jest zajęty.,Cannot open a game: port 24690 is in use.
+NET_LEAVE,Opuść grę,Leave the game
+NET_WAITS_FOR,Czekamy: %s,Waiting for: %s
+STATE_CHARGING,"Naciera: walczy z każdym, kogo spotka.",Charging: fights whoever they meet.
+HUD_MENU,Menu,Menu
+HUD_MENU_TIP,"Zapis, dźwięk, klawisze, wybór mapy (Esc).","Save, sound, keys, choice of maps (Esc)."
+HUD_IDLE,Wolni drwale: %d (N),Idle woodcutters: %d (N)
+HUD_SPEED,Tempo ×%d,Speed ×%d
+MSG_GROUP,Grupa %d: %d,Group %d: %d
+MSG_NO_IDLE,Wszyscy drwale mają co robić.,Every woodcutter has something to do.
+MSG_NET_SPEED,W grze sieciowej tempo jest stałe.,The speed is fixed in a network game.
+MSG_SAVED,Gra zapisana. F9 wczytuje.,Game saved. F9 loads it.
+MSG_NO_SAVE,Nie ma zapisanej gry z tej wersji.,There is no saved game of this version.
+MSG_SOUND_OFF,Dźwięk wyłączony,Sound off
+MSG_SOUND_ON,Dźwięk włączony,Sound on
+MENU_SAVE,Zapisz grę (F5),Save the game (F5)
+MENU_LOAD,Wczytaj zapis (F9),Load the save (F9)
+MENU_VOLUME_SOUNDS,Dźwięki,Sounds
+MENU_VOLUME_MUSIC,Muzyka,Music
+WEB_ANIMALS,"Zwierzęta są jeszcze w drodze: %d","The animals are still on their way: %d"
+WEB_GAME,"Wioska się budzi…","The village is waking up…"
+MENU_FULL_SCREEN,Pełny ekran,Full screen
+MENU_LEAVE_NOTE,Przy wyjściu gra zapisuje się sama i czeka w menu.,"When you leave, the game saves itself and waits in the menu."
+MENU_LEAVE_NET,"Gdy wyjdziesz, Twoją wioskę poprowadzi komputer.","When you leave, a computer leads your village."
+MENU_MISSION,misja,mission
+MENU_RESUME_AUTO,Wróć do gry: %s · %s · %d:%02d,Go on: %s · %s · %d:%02d
+MENU_RESUME_QUICK,Wczytaj zapis: %s · %s · %d:%02d,Load the save: %s · %s · %d:%02d
+END_AND_MORE, i jeszcze %d, and %d more
+END_COL_PEOPLE,Zwerbowani,Recruited
+END_COL_FALLEN,Polegli,Fallen
+END_COL_KILLS,Pokonani,Defeated
+END_COL_BUILT,Budowy,Built
+END_COL_RAZED,Zburzone,Razed
+END_COL_MILK,Mleko,Milk
+END_COL_HONEY,Miód,Honey
+KEY_SELECT,LPM / ramka,LMB / box
+KEY_SELECT_DOES,zaznacz; Shift dokłada,select; Shift adds
+KEY_SAME,2 × LPM,2 × LMB
+KEY_SAME_DOES,wszyscy tego fachu na ekranie,all of this trade on the screen
+KEY_ORDER,PPM,RMB
+KEY_ORDER_DOES,"idź, atakuj, buduj, podnieś, wejdź na wieżę","move, attack, build, pick up, climb a tower"
+KEY_CHARGE,"F + LPM, Ctrl + PPM","F + LMB, Ctrl + RMB"
+KEY_CHARGE_DOES,natarcie: walczą z każdym po drodze,charge: they fight whoever they meet
+KEY_GROUPS,"Ctrl + 1…9, 1…9","Ctrl + 1…9, 1…9"
+KEY_GROUPS_DOES,"zapamiętaj grupę, przywołaj (2×: kamera)","remember a group, bring it back (2×: camera)"
+KEY_IDLE,N,N
+KEY_IDLE_DOES,następny wolny drwal,next idle woodcutter
+KEY_ALARM,Spacja,Space
+KEY_ALARM_DOES,miejsce ostatniego alarmu,place of the last alert
+KEY_HOME,H,H
+KEY_HOME_DOES,do domu,home
+KEY_BUILDING,R · M · Delete,R · M · Delete
+KEY_BUILDING_DOES,budynek: obróć · przenieś · zburz,building: turn · move · demolish
+KEY_CAMERA,"WSAD, kółko","WASD, wheel"
+KEY_CAMERA_DOES,kamera i zoom,camera and zoom
+KEY_SPEED,+ / −,+ / −
+KEY_SPEED_DOES,tempo gry od 1 do 4,speed of the game from 1 to 4
+KEY_PAUSE,P,P
+KEY_PAUSE_DOES,pauza,pause
+KEY_SAVE,F5 / F9,F5 / F9
+KEY_SAVE_DOES,zapisz / wczytaj,save / load
+KEY_SOUND,K,K
+KEY_SOUND_DOES,dźwięk włącz / wyłącz,sound on / off
+HUD_ADVICE,Rada: %s,Advice: %s
+MENU_ADVICE,Rady dla początkujących,Advice for beginners
+ADVICE_SITE,plac budowy czeka. Zaznacz drwala (N) i kliknij go prawym.,a site is waiting. Select a woodcutter (N) and right-click it.
+ADVICE_COWS,kliknij oborę i kup krowę. Mleko płaci za wszystko.,click the barn and buy a cow. Milk pays for everything.
+ADVICE_APIARY,drwalem postaw pasiekę na kwiatach. Miód daje awanse.,let a woodcutter build an apiary among flowers. Honey promotes people.
+ADVICE_HUT,przy drodze postaw Zagrodę albo Chatę wojów.,build a homestead or a warriors' hut by a road.
+ADVICE_ARMY,"kliknij chatę i zwerbuj ludzi, którzy umieją walczyć.",click a hut and recruit people who can fight.
+ADVICE_PROMOTE,zaznacz kogoś i daj mu awans za miód.,select somebody and promote them for honey.
+ADVICE_MORE,na wyprawę zbierz tuzin wojowników; zielarka i gęślarz pomogą.,gather a dozen fighters; a herbalist and a gusli player will help.
+ADVICE_SCOUT,wyślij kogoś na zwiady: wroga kryje biały pergamin.,send a scout: the enemy is somewhere on the blank parchment.
+ADVICE_STORM,"zaznacz wojsko, naciśnij F i kliknij przy wrogich domach.","select the army, press F and click near the enemy houses."
+ADVICE_DEFEND,"wróg we wsi! Zaznacz wojsko, naciśnij F i kliknij obok niego.","enemies in the village! Select the army, press F and click beside them."
+MENU_WITH_THEM,sojusznik: %s,ally of %s
+MENU_DAYS,Pory dnia,Hours of the day
+MENU_DAYS_TIP,Po dniu przychodzi wieczór i noc. To tylko widok: nikt nie widzi wtedy gorzej.,After the day come evening and night. It is only the look: nobody sees less then.
+MENU_SCENERY,Pełne ozdoby,Full decorations
+MENU_SCENERY_TIP,"Ptaki, dym, chmury, ślady i bogatsza łąka. Wyłącz na słabszym komputerze; działa od następnej gry.","Birds, smoke, clouds, footprints and a richer meadow. Switch off on a slower computer; counts from the next game."
+MENU_ADVICE_TIP,"Krótka rada w ramce celu, co warto teraz zrobić.",A short hint under the goal about what to do now.
+MENU_BACK,Wróć,Back
+MENU_QUIT,Wyjdź z gry,Quit
+MENU_MOTTO,"Mlekiem i miodem","Milk and honey"

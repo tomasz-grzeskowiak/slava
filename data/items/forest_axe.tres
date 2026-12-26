@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"forest_axe"
+name_key = "ITEM_FOREST_AXE"
+effect_key = "ITEM_FOREST_AXE_EFFECT"
+trades = Array[StringName]([&"woodcutter"])
+power = 1
+road_bonus = 0.4
