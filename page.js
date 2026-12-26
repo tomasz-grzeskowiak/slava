@@ -19,8 +19,8 @@ const WORDS = {
     lost: "Przeglądarka odebrała grze kartę graficzną i gra stanęła. Uruchom ją ponownie: gra zapisuje się sama co minutę.",
   },
 };
-// What an address may ask of the game, e.g. ?map=map_04&rivals=easy,normal (see scripts/main.gd).
-const ASKED = ["rivals", "bandits", "fog", "seed", "me", "advance", "zoom", "camera", "hour", "menu", "page"];
+// What an address may ask of the game, e.g. ?chapter=marsh or ?map=map_04&rivals=easy,normal (see scripts/main.gd).
+const ASKED = ["chapter", "rivals", "bandits", "fog", "seed", "me", "advance", "zoom", "camera", "hour", "menu", "page"];
 
 const $ = (id) => document.getElementById(id);
 const address = new URLSearchParams(location.search);
