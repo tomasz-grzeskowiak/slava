@@ -282,9 +282,9 @@ It writes the page to `build/web/` and as `build/slava-<version>-web.zip`, and s
 
 - **Size:** a visitor downloads 52 MB before the menu opens, 42 MB of the game and 10 MB of the engine. Six coats of cows, the wolf and the dog, another 23 MB, come while the menu is already open, and a game waits until they are there. The download starts while one reads the page, but not on phones and not in a browser that saves data.
 - **Pictures:** the paintings are packed as WebP with a small loss; the version for the computer keeps them exact.
-- **Time:** in Chrome on a line of 50 Mb/s the game was ready after 10 seconds. From "Play" to the menu it takes 4 to 5 seconds.
+- **Time:** in Chrome on an imitated line of 50 Mb/s the game was ready after 10 seconds. From the public page, on a slow line of 4 to 9 Mb/s, it took one to two minutes. From "Play" to the menu it takes 4 to 5 seconds.
 - **Speed:** measured in Chrome on the small graphics card of a laptop (Intel UHD) at 1600 x 900: a mission runs at 77 to 84 frames a second, a late skirmish of four villages with 123 people and cows at 49 to 57.
-- **What the page does for the engine** (`tools/web/page.js`): it answers a question that stopped every frame until the graphics card was idle, it leaves out two programs for three-dimensional scenes that took 1.8 seconds to build, and on very sharp screens it draws fewer points when a small card cannot keep up.
+- **What the page does for the engine** (`tools/web/page.js`): it answers a question that stopped every frame until the graphics card was idle, it leaves out two programs for three-dimensional scenes that took 1.8 seconds to build, and on very sharp screens it draws fewer points when a small card cannot keep up. In two of more than 30 test starts the browser took the graphics card away from the game, for a reason not found; the page then starts the game again, or later says what happened and offers a button.
 
 `?lang=pl` or `?lang=en` in the address chooses the language; without it the page asks the browser.
 

@@ -8,6 +8,7 @@ const WORDS = {
     phone: "SLAVA needs a mouse and a keyboard, so please open this page on a computer.", anyway: "Try it here anyway ({1} MB)",
     size: "The game is a download of about {1} MB.",
     old: "This browser lacks something the game needs: ", failed: "The game could not be loaded. Please try again. ", again: "Try again",
+    lost: "The browser took the graphics card away from the game, so it stopped. Start it again: the game saves itself once a minute.",
   },
   pl: {
     play: "Graj", waiting: "Gra zaraz się zacznie…", ready: "Gotowe. Nic nie instaluje się na Twoim komputerze.",
@@ -15,6 +16,7 @@ const WORDS = {
     phone: "SLAVA potrzebuje myszy i klawiatury, więc otwórz tę stronę na komputerze.", anyway: "Mimo to spróbuj tutaj ({1} MB)",
     size: "Gra pobiera około {1} MB.",
     old: "Tej przeglądarce brakuje czegoś, czego gra potrzebuje: ", failed: "Nie udało się wczytać gry. Spróbuj jeszcze raz. ", again: "Spróbuj ponownie",
+    lost: "Przeglądarka odebrała grze kartę graficzną i gra stanęła. Uruchom ją ponownie: gra zapisuje się sama co minutę.",
   },
 };
 // What an address may ask of the game, e.g. ?map=map_04&rivals=easy,normal (see scripts/main.gd).
@@ -27,12 +29,19 @@ let tongue = address.get("lang") || remembered() || ((navigator.language || "").
 if (!WORDS[tongue]) tongue = "en";
 let state = "new"; // new, loading, ready, playing, broken
 let wanted = false; // "Play" was pressed
+let begun = 0; // when the game was started, in milliseconds of the page
+const second = took("slava-again"); // the page starts the game again by itself, see watchCard
 let trouble = "";
 let engine = null;
 const got = { parts: FACTS.parts.map(() => 0), engine: 0 };
 
 function remembered() {
   try { return localStorage.getItem("slava-lang"); } catch { return null; }
+}
+
+/** A word left by the page before it was loaded again; it counts once. */
+function took(name) {
+  try { const word = sessionStorage.getItem(name); sessionStorage.removeItem(name); return word !== null; } catch { return false; }
 }
 
 const say = (key) => WORDS[tongue][key].replace("{0}", Math.floor(share() * 100)).replace("{1}", megabytes);
@@ -103,6 +112,7 @@ async function load() {
   rememberScissor(WebGL2RenderingContext.prototype);
   skipSolidScenes(WebGL2RenderingContext.prototype);
   watchSharpness();
+  watchCard();
   state = "loading";
   show();
   engine = new Engine({
@@ -121,15 +131,17 @@ async function load() {
 }
 
 async function start() {
+  begun = performance.now();
   // Two frames, so that the last words are on the screen before the game takes the browser's time.
   await new Promise((next) => requestAnimationFrame(() => requestAnimationFrame(next)));
   const options = [`--locale=${tongue}`];
   if (/^\w+$/.test(address.get("map") || "")) options.push(`--map=res://data/maps/${address.get("map")}.json`);
   for (const key of ASKED) if (address.has(key)) options.push(`--${key}=${address.get(key)}`);
   await engine.start({ args: ["--main-pack", "slava.pck", "--", ...options] });
+  if (state === "broken") return;
   state = "playing";
   $("page").classList.add("gone");
-  setTimeout(() => { $("page").hidden = true; }, 700);
+  setTimeout(() => { $("page").hidden = state === "playing"; }, 700);
   $("canvas").focus();
   herd();
 }
@@ -190,6 +202,7 @@ function watchSharpness() {
   const ask = window.requestAnimationFrame.bind(window);
   let since = 0, frames = 0, work = 0;
   window.requestAnimationFrame = (next) => ask((now) => {
+    if (state === "broken") return; // no picture to draw on, see watchCard
     const from = performance.now();
     next(now);
     work += performance.now() - from;
@@ -205,6 +218,29 @@ function watchSharpness() {
     since = now;
     frames = work = 0;
   });
+}
+
+/** A browser may take the graphics card away, for example when a laptop wakes up. The engine would
+ * only show a bare alert. If it happens while the game starts, the page tries once more by itself;
+ * later it comes back, says what happened and offers a new start. */
+function watchCard() {
+  let sound = null;
+  const Sound = window.AudioContext;
+  if (Sound) window.AudioContext = class extends Sound { constructor(...how) { super(...how); sound = this; } };
+  $("canvas").addEventListener("webglcontextlost", (event) => {
+    event.stopImmediatePropagation();
+    if (!second && performance.now() - begun < 20000) {
+      try { sessionStorage.setItem("slava-again", "1"); location.reload(); return; } catch { /* then the visitor does it */ }
+    }
+    state = "broken";
+    wanted = false;
+    trouble = say("lost");
+    if (sound) sound.suspend();
+    $("page").hidden = false;
+    $("page").classList.remove("gone");
+    show();
+    $("play").focus();
+  }, true);
 }
 
 function fail(error) {
@@ -231,4 +267,5 @@ for (const button of document.querySelectorAll(".tongue")) button.addEventListen
 show();
 // With a mouse and no wish to save data the download starts at once; "Play" waits for the rest of it.
 const saving = navigator.connection && navigator.connection.saveData;
-if (matchMedia("(any-pointer: fine)").matches && !saving) load().catch(fail);
+if (second) { wanted = true; show(); }
+if (second || (matchMedia("(any-pointer: fine)").matches && !saving)) load().catch(fail);
