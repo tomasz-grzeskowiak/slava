@@ -29,8 +29,6 @@ Your cows graze, walk home and give milk. Milk pays for houses and people, bees 
 
 **8** campaign missions · **10** large maps · **24** trades · up to **4** villages in one war · **333** automated tests · Polish and English
 
-**Author:** Tomasz Grześkowiak, with AI support in coding and in making the graphics · [Portfolio](https://tomasz-grzeskowiak.github.io/) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)
-
 SLAVA is strongly inspired by *Polanie* and *Polanie II*, two Polish strategy games in which milk pays for the army. The code, the maps and the pictures are its own.
 
 ## See it in motion
@@ -155,6 +153,8 @@ SLAVA is a prototype, version 0.17.0. The most important gaps:
 
 ## Credits
 
-Author: Tomasz Grześkowiak (concept, game design, art direction and code). Maps, buildings, animals and people come from the SLAVA art set made for this project.
-Engine: [Godot Engine](https://godotengine.org) (MIT licence).
-Font of the headings: Bona Nova by Capitalics, Mateusz Machalski and Andrzej Heidrich, from [Google Fonts](https://fonts.google.com/specimen/Bona+Nova) (SIL Open Font License 1.1, see `assets/fonts/OFL.txt`).
+**Author: Tomasz Grześkowiak** · [Portfolio](https://tomasz-grzeskowiak.github.io/) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)<br>Concept, game design, art direction and code, with AI support in coding and in making the graphics.
+
+- **Graphics:** the SLAVA art set of maps, buildings, animals and people, made for this project.
+- **Engine:** [Godot Engine](https://godotengine.org) (MIT licence).
+- **Font of the headings:** [Bona Nova](https://fonts.google.com/specimen/Bona+Nova) by Capitalics, Mateusz Machalski and Andrzej Heidrich ([SIL Open Font License 1.1](assets/fonts/OFL.txt)).
