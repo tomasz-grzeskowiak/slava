@@ -1,5 +1,6 @@
 SLAVA
-Author: Tomasz Grzeskowiak (concept, game design, art direction and code), with AI-assisted coding
+Author: Tomasz Grzeskowiak (concept, game design, art direction and code),
+with AI support in coding and in making the graphics
 https://tomasz-grzeskowiak.github.io/
 Code of the game: https://github.com/tomasz-grzeskowiak/slava
 

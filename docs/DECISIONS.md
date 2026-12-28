@@ -490,7 +490,7 @@ Krótkie wpisy: co postanowiliśmy, dlaczego i czego to dotyczy. Nowe decyzje do
 **Decyzja:** kod, malowane oryginały i gra są publiczne w repozytorium `slava`. Gra działa pod adresem https://tomasz-grzeskowiak.github.io/slava/.
 **Jak:** gałąź `main` trzyma projekt, a gałąź `gh-pages` tylko gotową stronę z `build/web`, w jednym commicie. Nową wersję strony wysyła się w miejsce starej, żeby repozytorium nie rosło o 76 MB przy każdej zmianie. Poprawki samej strony, bez gry, dochodzą jako małe commity.
 **Końce linii:** `.gitattributes` ustawia LF, tak jak robi to Godot, więc pliki są takie same na każdym systemie.
-**Autor:** Tomek jest jedynym autorem, z pomocą AI przy pisaniu kodu. Mówią o tym README i strona z grą.
+**Autor:** Tomek jest jedynym autorem, a AI wspierało kodowanie i tworzenie grafik. Mówią o tym README i strona z grą. (Grafiki dopisane 28 grudnia 2026 na jego prośbę.)
 **Inspiracja:** README, strona i GDD mówią wprost, że gra jest bardzo silnie inspirowana grami Polanie i Polanie II.
 **Podtytuł:** „Mlekiem i miodem” zamiast „Mleko, miód i topór”.
 **Utrata karty graficznej:** dwa z ponad 30 startów w Chrome skończyły się tym, że przeglądarka odebrała grze kartę. Silnik pokazuje wtedy tylko surowe okienko po angielsku. Przyczyny nie udało się odtworzyć: nie są nią programy nieznane sterownikowi (start trwa tyle samo) ani cztery gry uruchomione naraz. Przy starcie strona próbuje jeszcze raz sama, a później wraca z wyjaśnieniem i przyciskiem.

@@ -29,7 +29,7 @@ Your cows graze, walk home and give milk. Milk pays for houses and people, bees 
 
 **8** campaign missions · **10** large maps · **24** trades · up to **4** villages in one war · **333** automated tests · Polish and English
 
-**Author:** Tomasz Grześkowiak, with AI-assisted coding · [Portfolio](https://tomasz-grzeskowiak.github.io/) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)
+**Author:** Tomasz Grześkowiak, with AI support in coding and in making the graphics · [Portfolio](https://tomasz-grzeskowiak.github.io/) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)
 
 SLAVA is strongly inspired by *Polanie* and *Polanie II*, two Polish strategy games in which milk pays for the army. The code, the maps and the pictures are its own.
 
