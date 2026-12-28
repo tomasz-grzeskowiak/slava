@@ -557,3 +557,9 @@ Krótkie wpisy: co postanowiliśmy, dlaczego i czego to dotyczy. Nowe decyzje do
 **Decyzja:** most dzieli się na odcinki po 20 desek. Każdy odcinek ma jedną tablicę trójkątów, więc jest jednym poleceniem, a silnik pomija odcinki poza ekranem.
 **Wynik:** 2957 poleceń w klatce zmieniło się w 159, praca strony na klatkę z 48 ms w 4 ms, a 20 klatek na sekundę w 51 (Chrome). Rysunek mostów jest ten sam.
 **Na przyszłość:** test pilnuje długości odcinków, a liczba poleceń na wszystkich dziesięciu mapach jest sprawdzona: od 105 do 188.
+
+## D118. Krótkie README, szczegóły w osobnych dokumentach
+**Problem:** README miało prawie 600 linii i ponad 50 obrazów, razem około 70 MB. Najlepsze ujęcia ginęły wśród zrzutów z panelami, a rekruter musiał przewijać całą listę funkcji.
+**Decyzja:** README pokazuje grę w ruchu, a potem krótko: ludzi, krainy, kampanię, budowę programu, uruchomienie i najważniejsze braki. Reszta tekstu jest bez skrótów w `docs/`: `HOW_TO_PLAY`, `FEATURES`, `HOW_IT_IS_MADE`, `TESTING`, `LIMITS` i `GALLERY`.
+**Filmy w WebP zamiast GIF:** pełne kolory i ostry obraz przy 1–3 MB na film, a stare GIF-y miały 256 kolorów i 4–8 MB.
+**Ujęcia:** pochodzą z działającej gry. Panele są schowane, część scen ustawił skrypt, a kilka filmów jest przyspieszonych. README mówi o tym wprost.
